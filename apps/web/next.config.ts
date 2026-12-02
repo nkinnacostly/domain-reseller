@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next'
 import { HTML_LIMITED_BOT_UA_RE } from 'next/dist/shared/lib/router/utils/html-bots'
 import { ADMIN_NOT_FOUND_PATH, STRANGER_HEADER } from './src/features/admin/lib/door'
+import { ANALYTICS_SOURCES } from './src/features/analytics/lib/paths'
 import { siteCsp, supabaseHostOf } from './src/lib/csp'
 
 /**
@@ -20,10 +21,18 @@ export const HTML_LIMITED_BOTS = new RegExp(
 )
 
 /** The site's policy (src/lib/csp.ts), which the proxy also gives a stranger's 404 at /admin. */
-const csp = siteCsp({
+const cspOptions = {
   supabaseHost: supabaseHostOf(process.env.NEXT_PUBLIC_SUPABASE_URL),
   development: process.env.NODE_ENV !== 'production',
-})
+}
+const csp = siteCsp(cspOptions)
+
+/**
+ * Google Analytics is on only while its measurement ID is set (lib/env.ts
+ * reads an empty value as unset). Then the public pages, and only they
+ * (features/analytics/lib/paths.ts), get the policy with Google's hosts.
+ */
+export const analyticsOn = () => Boolean(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim())
 
 /** Every path except `/admin` and below (path-to-regexp group for `source`). */
 export const NOT_ADMIN = '(?!admin(?:/|$)).*'
@@ -109,6 +118,21 @@ const nextConfig: NextConfig = {
         source: `/:path(${NOT_ADMIN})`,
         headers: [{ key: 'content-security-policy', value: csp }],
       },
+      // The public pages, while Google Analytics is on: the last rule a path
+      // matches sets its header, so these replace the policy above there.
+      // Neither /admin nor a 404 at a path no public page starts is among
+      // them, so the two 404s D9 compares still match.
+      ...(analyticsOn()
+        ? ANALYTICS_SOURCES.map((source) => ({
+            source,
+            headers: [
+              {
+                key: 'content-security-policy',
+                value: siteCsp({ ...cspOptions, analytics: true }),
+              },
+            ],
+          }))
+        : []),
     ]
   },
 }

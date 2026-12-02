@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import nextConfig, { NOT_ADMIN } from '../../../next.config'
-import { siteCsp, supabaseHostOf } from '../csp'
+import { ANALYTICS_SOURCES } from '../../features/analytics/lib/paths'
+import { GOOGLE_ANALYTICS_SOURCES, siteCsp, supabaseHostOf } from '../csp'
 
 async function policy(): Promise<Map<string, string>> {
   const rules = (await nextConfig.headers?.()) ?? []
@@ -81,5 +82,52 @@ describe('one site policy for the config and the proxy (ADMIN-SPEC D9)', () => {
     expect(live).not.toContain("'unsafe-eval'")
     expect(dev).toContain("'unsafe-eval'")
     expect(live).toContain("connect-src 'self' https://abc.supabase.co wss://abc.supabase.co")
+  })
+})
+
+describe('Google Analytics opens the policy on the public pages only (SEC-15)', () => {
+  const base = { supabaseHost: 'abc.supabase.co', development: false }
+  // accounts.google.com is there anyway, for "Continue with Google" (form-action).
+  const analyticsHosts = /googletagmanager|google-analytics|analytics\.google/
+
+  it('adds Google’s hosts only when asked, and only where gtag.js needs them', () => {
+    const plain = siteCsp(base)
+    const withGoogle = new Map(
+      siteCsp({ ...base, analytics: true })
+        .split('; ')
+        .map((directive) => {
+          const [name = '', ...sources] = directive.split(' ')
+          return [name, sources.join(' ')]
+        }),
+    )
+    expect(plain).not.toMatch(analyticsHosts)
+    expect(withGoogle.get('script-src')).toContain(GOOGLE_ANALYTICS_SOURCES.script)
+    expect(withGoogle.get('img-src')).toContain(GOOGLE_ANALYTICS_SOURCES.img)
+    expect(withGoogle.get('connect-src')).toContain(GOOGLE_ANALYTICS_SOURCES.connect)
+    for (const directive of ['frame-src', 'form-action', 'default-src', 'style-src']) {
+      expect(withGoogle.get(directive), directive).not.toMatch(analyticsHosts)
+    }
+  })
+
+  it('sends that policy on the public pages alone, and only while the ID is set', async () => {
+    vi.stubEnv('NEXT_PUBLIC_GA_MEASUREMENT_ID', 'G-TEST123')
+    vi.resetModules()
+    try {
+      const { default: config } = await import('../../../next.config')
+      const rules = (await config.headers?.()) ?? []
+      const withCsp = rules.filter((rule) =>
+        rule.headers.some((header) => header.key === 'content-security-policy'),
+      )
+      expect(withCsp.map((rule) => rule.source)).toEqual([
+        `/:path(${NOT_ADMIN})`,
+        ...ANALYTICS_SOURCES,
+      ])
+      const [site, ...publicPages] = withCsp.map((rule) => rule.headers[0]?.value ?? '')
+      expect(site).not.toMatch(analyticsHosts)
+      for (const value of publicPages) expect(value).toContain(GOOGLE_ANALYTICS_SOURCES.script)
+    } finally {
+      vi.unstubAllEnvs()
+      vi.resetModules()
+    }
   })
 })

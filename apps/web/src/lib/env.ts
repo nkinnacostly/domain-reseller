@@ -91,6 +91,14 @@ export const env = createEnv({
     /** SEC-9 — the Turnstile widget's site key; paired with TURNSTILE_SECRET_KEY. */
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
     NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
+    /**
+     * Google Analytics 4's measurement ID (features/analytics). Optional: unset,
+     * no banner shows, no Google script loads, and the privacy notice says so.
+     */
+    NEXT_PUBLIC_GA_MEASUREMENT_ID: z
+      .string()
+      .regex(/^G-[A-Z0-9]+$/)
+      .optional(),
   },
   experimental__runtimeEnv: {
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
@@ -100,6 +108,7 @@ export const env = createEnv({
     NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY: process.env.NEXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY,
     NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
     NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
+    NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID,
   },
   // Lets `pnpm build` run in CI without a full secret set.
   skipValidation: process.env.SKIP_ENV_VALIDATION === 'true',
