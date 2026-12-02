@@ -84,7 +84,7 @@ describe('AddToCartButton — adding', () => {
     await user.click(screen.getByRole('button', { name: 'Add getpaid.com to cart' }))
 
     expect(addToCart).toHaveBeenCalledWith({ domain: 'getpaid.com' })
-    const link = await screen.findByRole('link', { name: 'In your cart: view' })
+    const link = await screen.findByRole('link', { name: 'In your cart' })
     expect(link).toHaveAttribute('href', '/cart')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
