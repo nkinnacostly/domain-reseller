@@ -104,7 +104,7 @@ describe('CheckoutForm — when the order is refused', () => {
     expect(firstName).toHaveAccessibleDescription('Enter a first name')
     expect(screen.getByLabelText('Postcode')).toHaveAccessibleDescription('Enter a postcode')
     expect(within(form).getByRole('alert')).toHaveTextContent(
-      "Some details need fixing — they're marked above.",
+      "Some details need fixing. They're marked above.",
     )
     expect(assign).not.toHaveBeenCalled()
   })
@@ -368,7 +368,7 @@ describe('CheckoutForm — the registrant’s country', () => {
     const list = document.getElementById(state.getAttribute('list') ?? '')
     expect(list?.querySelectorAll('option')).toHaveLength(37)
     expect(screen.getByLabelText('Postcode')).toHaveAccessibleDescription(
-      'Nigerian postcodes are 6 digits — 100001 is central Lagos.',
+      'Nigerian postcodes are 6 digits (100001 is central Lagos).',
     )
   })
 

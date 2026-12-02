@@ -26,9 +26,8 @@ export default function QuickstartPage() {
       <DocsSection id="domain" title="1. Verify the domain you send from">
         <p>
           In the dashboard, under <Link href="/dashboard/domains">Domains</Link>, add the domain
-          your emails come from — <code>acme.ng</code> for <code>receipts@acme.ng</code> — and add
-          the DNS records it shows at your DNS host. You can send from any address at a verified
-          domain.
+          your emails come from (<code>acme.ng</code> for <code>receipts@acme.ng</code>) and add the
+          DNS records it shows at your DNS host. You can send from any address at a verified domain.
         </p>
         <p>
           A new account starts in the sandbox: until we approve it, it sends only to its own
@@ -69,8 +68,8 @@ export default function QuickstartPage() {
         <CodeSample className="mt-2" label="The answer" code={responseExample()} />
         <p>
           It means the email is <strong>queued</strong>: our sender takes it from there. A refusal
-          is JSON too, with a <code>name</code> and a <code>message</code> that says what to change
-          — see <Link href="/docs/errors">Errors</Link>.
+          is JSON too, with a <code>name</code> and a <code>message</code> that says what to change.
+          See <Link href="/docs/errors">Errors</Link>.
         </p>
       </DocsSection>
 

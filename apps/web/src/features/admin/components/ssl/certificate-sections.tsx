@@ -189,8 +189,8 @@ export function SummarySection({
     {
       label: 'Product',
       value: certificate.productName
-        ? `${certificate.productName} (${certificate.productCode ?? '—'})`
-        : (certificate.productCode ?? '—'),
+        ? `${certificate.productName} (${certificate.productCode ?? 'None'})`
+        : (certificate.productCode ?? 'None'),
     },
     { label: 'Name', value: <span className="break-all">{certificate.commonName}</span> },
     { label: 'Wildcard', value: certificate.isWildcard ? 'Yes' : 'No' },
@@ -208,7 +208,7 @@ export function SummarySection({
             {line.data.failureCode ? <Code value={line.data.failureCode} /> : null}
           </span>
         ) : (
-          '—'
+          'None'
         ),
     },
     { label: 'Customer', value: <AccountLink userId={certificate.userId} /> },
@@ -260,7 +260,7 @@ export function TermSection({
       </span>
     </span>
   ) : (
-    '—'
+    'None'
   )
   const items: DlItem[] = [
     {
@@ -476,7 +476,7 @@ const CALL_COLUMNS: Column<CertificateCall>[] = [
     ),
   },
   { key: 'code', header: 'Code', cell: (call) => <Code value={call.errorCode} /> },
-  { key: 'http', header: 'HTTP', numeric: true, cell: (call) => call.httpStatus ?? '—' },
+  { key: 'http', header: 'HTTP', numeric: true, cell: (call) => call.httpStatus ?? 'None' },
   {
     key: 'took',
     header: 'Took',
@@ -492,7 +492,7 @@ const CALL_COLUMNS: Column<CertificateCall>[] = [
           Job {shortId(call.sslJobId)}
         </Link>
       ) : (
-        '—'
+        'None'
       ),
   },
 ]
@@ -507,8 +507,8 @@ export function CallsSection({
   return (
     <SectionCard id="calls" title="Supplier calls">
       <p className="max-w-3xl text-sm/6 text-muted-foreground">
-        Every call made about this certificate since it was ordered — by its jobs, the gateway’s
-        status checks and admins — newest first, up to {shown}.
+        Every call made about this certificate since it was ordered (by its jobs, the gateway’s
+        status checks and admins), newest first, up to {shown}.
       </p>
       {calls.ok ? (
         <DataTable

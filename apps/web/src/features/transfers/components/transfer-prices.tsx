@@ -37,7 +37,7 @@ export async function TransferPrices() {
               What a transfer costs
             </h2>
             <p className="mt-4 text-pretty text-muted-foreground">
-              In naira, before VAT, with the renewal price beside it — the number you will pay every
+              In naira, before VAT, with the renewal price beside it: the number you will pay every
               year after.
             </p>
           </div>

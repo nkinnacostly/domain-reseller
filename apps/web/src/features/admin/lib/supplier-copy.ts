@@ -27,7 +27,7 @@ export const APPLY_SSL_LIST = {
 export const EXPLAIN_CHARGE = {
   trigger: 'Explain this charge',
   title: 'Explain this charge?',
-  body: 'Say what it was — for example, a domain you bought in DomainNameAPI’s own panel. The entry is marked explained and its alert closes. An explanation is kept with the entry and in the audit log, and it can’t be changed afterwards.',
+  body: 'Say what it was, for example a domain you bought in DomainNameAPI’s own panel. The entry is marked explained and its alert closes. An explanation is kept with the entry and in the audit log, and it can’t be changed afterwards.',
   reasonLabel: 'What was it?',
   rows: {
     entry: 'Ledger entry',
@@ -39,7 +39,7 @@ export const EXPLAIN_CHARGE = {
   /** A matched charge whose price is unlike the cost recorded at checkout (migration 70). */
   price: {
     title: 'Explain this price?',
-    body: 'Say why the supplier charged a different price from the cost recorded at checkout — for example, DomainNameAPI raised the price before our price sync caught it. The charge stays matched to its order, and its warning closes. An explanation is kept with the entry and in the audit log, and it can’t be changed afterwards.',
+    body: 'Say why the supplier charged a different price from the cost recorded at checkout. For example, DomainNameAPI raised the price before our price sync caught it. The charge stays matched to its order, and its warning closes. An explanation is kept with the entry and in the audit log, and it can’t be changed afterwards.',
     reasonLabel: 'Why was it different?',
     rows: { warning: 'Warning' },
   },
@@ -72,7 +72,7 @@ export const CORRECT_TOPUP = {
 /** The fields beside a top-up, before its dialog opens. */
 export const TOPUP_FIELDS = {
   paid: 'NGN paid',
-  paidHint: 'What the transfer to DomainNameAPI cost, in naira — for example 58,320.50.',
+  paidHint: 'What the transfer to DomainNameAPI cost, in naira, for example 58,320.50.',
   paidInvalid: 'Enter the naira paid, more than zero, with at most two decimal places.',
   reference: 'Payment reference',
   referenceHint: "The bank or card reference, up to 80 characters. Don't include personal details.",

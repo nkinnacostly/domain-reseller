@@ -129,7 +129,7 @@ describe('bulk changes — nothing starts when a check fails', () => {
   it('says nothing changed when the database refused', async () => {
     started = { data: null, error: { code: '08006' } }
     expect((await setPrivacyInBulk({ domainIds: [A], enabled: true }))?.data).toEqual({
-      error: 'That change could not be started. Nothing was changed — please try again.',
+      error: 'That change could not be started. Nothing was changed. Please try again.',
     })
     expect(revalidatePath).not.toHaveBeenCalled()
   })
@@ -248,7 +248,7 @@ describe('changeNameserversInBulk (FR-N2, FR-D4, SEC-2)', () => {
   it('stops when the domains cannot be read — fails closed', async () => {
     domainsError = { code: '08006' }
     expect((await changeNameserversInBulk(input))?.data).toEqual({
-      error: 'That change could not be started. Nothing was changed — please try again.',
+      error: 'That change could not be started. Nothing was changed. Please try again.',
     })
     expect(bulkCalls()).toEqual([])
   })
@@ -268,7 +268,7 @@ describe('changeNameserversInBulk (FR-N2, FR-D4, SEC-2)', () => {
     const result = await changeNameserversInBulk(input)
     expect(result?.data).toEqual({
       error: 'Some nameservers need fixing before we can use them.',
-      details: ["ns2.vercel-dns.com doesn't exist — check the spelling."],
+      details: ["ns2.vercel-dns.com doesn't exist. Check the spelling."],
     })
     expect(lookupHost).toHaveBeenCalledTimes(2)
     expect(bulkCalls()).toEqual([])

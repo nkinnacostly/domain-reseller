@@ -65,7 +65,7 @@ export function RefundActions({
         <ConfirmAction
           trigger="Approve refund"
           title={approve.title}
-          rows={[...baseRows, { label: 'Held because', value: held ?? '—' }]}
+          rows={[...baseRows, { label: 'Held because', value: held ?? 'Unknown' }]}
           body={approve.body}
           confirmLabel={approve.confirmLabel}
           cancelLabel={approve.cancelLabel}
@@ -90,7 +90,7 @@ export function RefundActions({
         <ConfirmAction
           trigger="Retry refund"
           title={retry.title}
-          rows={[...baseRows, { label: 'Last code', value: refund.lastErrorCode ?? '—' }]}
+          rows={[...baseRows, { label: 'Last code', value: refund.lastErrorCode ?? 'None' }]}
           body={
             <>
               <p>{retry.body}</p>

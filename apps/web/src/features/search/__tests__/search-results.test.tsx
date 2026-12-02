@@ -268,7 +268,7 @@ describe('SearchResults', () => {
 
     const exact = screen.getByRole('article', { name: 'ab.africa' })
     expect(exact).toHaveTextContent('Not available')
-    expect(exact).toHaveTextContent('Too short for .africa (3–63 characters).')
+    expect(exact).toHaveTextContent('Too short for .africa (3 to 63 characters).')
     expect(asked.some((body) => body.tlds.includes('africa') && body.names.includes('ab'))).toBe(
       false,
     )

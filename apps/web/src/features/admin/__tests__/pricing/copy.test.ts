@@ -51,16 +51,16 @@ describe('figures', () => {
   it('writes rates, percentages, moves, the margin and the fee at the display edge', () => {
     expect(formatRate(1330.5689)).toBe('₦1,330.57')
     expect(formatRate(1768)).toBe('₦1,768.00')
-    expect(formatRate(null)).toBe('—')
-    expect(formatRate(Number.NaN)).toBe('—')
+    expect(formatRate(null)).toBe('Unknown')
+    expect(formatRate(Number.NaN)).toBe('Unknown')
     expect(formatPercent(7.5)).toBe('7.5%')
     expect(formatPercent(4)).toBe('4%')
     expect(formatPercent(4.25)).toBe('4.25%')
-    expect(formatPercent(undefined)).toBe('—')
+    expect(formatPercent(undefined)).toBe('Unknown')
     expect(formatMove(20.5674)).toBe('+20.6%')
     expect(formatMove(-4.3896)).toBe('−4.4%')
     expect(formatMove(0.04)).toBe('0.0%')
-    expect(formatMove(null)).toBe('—')
+    expect(formatMove(null)).toBe('None')
     expect(formatMargin(4250)).toBe('₦4,250')
     expect(formatIcannFee(18)).toBe('$0.18')
     expect(rateHeading(1700)).toBe('₦1,700.00 to the dollar')
@@ -98,7 +98,7 @@ describe('the pricing page', () => {
     )
     expect(settingNote('fx_buffer_pct', null)).toBe('Added to each rate the FX job fetches.')
     expect(settingNote('icann_fee_cents', null)).toBe(
-      'A year, on generic extensions only — not on country codes such as .ng, nor on SSL certificates.',
+      'A year, on generic extensions only, not on country codes such as .ng, nor on SSL certificates.',
     )
     expect(settingNote('fx_move_threshold_pct', null)).toBe(
       'A fetched rate that moves further than this from the active one is held for review.',
@@ -109,7 +109,7 @@ describe('the pricing page', () => {
     const active = charged(rateRow())
     expect(buildSteps({ settings: settings(), active })).toEqual([
       "A year's cost from DomainNameAPI's catalogue, which the gateway syncs every day,",
-      'plus the ICANN fee — $0.18 a year — on generic extensions,',
+      'plus the ICANN fee ($0.18 a year) on generic extensions,',
       'at the active rate, ₦1,330.57 to the dollar,',
       'plus the margin, ₦4,250,',
       'rounded up to the next ₦100: one year’s price.',
@@ -120,7 +120,7 @@ describe('the pricing page', () => {
       'at the active rate plus its 4% buffer, ₦1,768.00 to the dollar,',
     )
     expect(buildSteps({ settings: settings(), active: null })[2]).toBe(
-      'at the active exchange rate — there is none, so the site shows no prices —',
+      'at the active exchange rate (there is none, so the site shows no prices),',
     )
   })
 
@@ -293,9 +293,9 @@ describe('the activate and reject dialogs', () => {
     const effect = priceEffect(comSample(), null, pricingInputs(rate, settings()))
     const copy = activateCopy({ rate, active: null, move: null, effect })
     expect(copy.rows).toEqual([
-      { label: 'Current', value: 'None — the site shows no prices' },
+      { label: 'Current', value: 'None, so the site shows no prices' },
       { label: 'New', value: `₦1,523.40 (er-api, quoted ${formatWat(rate.quotedAt)})` },
-      { label: 'Move', value: '—' },
+      { label: 'Move', value: 'None' },
       { label: 'Effect', value: '.com: ₦21,800 first year; renews at ₦22,100/yr (no price today)' },
     ])
   })
@@ -314,7 +314,7 @@ describe('the activate and reject dialogs', () => {
       success: 'Rejected. Prices are unchanged.',
     })
     expect(rejectCopy({ rate, reviewReason: null, active: null })).toMatchObject({
-      rows: [expect.anything(), { label: 'Held because', value: '—' }],
+      rows: [expect.anything(), { label: 'Held because', value: 'No reason given' }],
       body: "The site keeps showing no prices until a rate is activated. The rejected rate stays in the history, marked rejected, and can't be activated from the dashboard.",
     })
   })
@@ -330,7 +330,7 @@ describe('the activate and reject dialogs', () => {
 
 describe('rates held for review', () => {
   it('says why Activate is not offered, in the spec’s and the wrapper’s words', () => {
-    expect(TOO_OLD).toBe('Too old to activate — the daily job will fetch a fresh one.')
+    expect(TOO_OLD).toBe('Too old to activate. The daily job will fetch a fresh one.')
     expect(ADMIN_ERROR_WORDS.RATE_TOO_OLD).toBe(TOO_OLD)
     expect(BLOCK_DETAIL).toEqual({
       too_old: 'Quoted 48 hours ago or more.',

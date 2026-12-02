@@ -51,7 +51,7 @@ describe('why a refund is held, from the limits the database holds', () => {
 
   it('quotes the daily limit and what went out in 24 hours', () => {
     expect(heldBecause('OVER_DAILY_LIMIT', LIMITS, 4_321_050)).toBe(
-      'Over the ₦987,654 daily automatic limit — ₦43,210.50 already sent in the last 24 hours',
+      'Over the ₦987,654 daily automatic limit (₦43,210.50 already sent in the last 24 hours)',
     )
   })
 
@@ -98,13 +98,13 @@ describe('the dialogs, word for word', () => {
   it('3. Cancel', () => {
     expect(CANCEL_COPY.title).toBe('Cancel this refund?')
     expect(CANCEL_COPY.body).toBe(
-      "Use this only when we won't send this money back — for example, the customer's bank reversed the charge (a chargeback), so the money returned without us. If we sent it from the Flutterwave dashboard, use Record a Flutterwave refund instead. If the domain turned out to be registered, retry the registration job: that records it and cancels the refund.",
+      "Use this only when we won't send this money back. For example, the customer's bank reversed the charge (a chargeback), so the money returned without us. If we sent it from the Flutterwave dashboard, use Record a Flutterwave refund instead. If the domain turned out to be registered, retry the registration job: that records it and cancels the refund.",
     )
     expect(CANCEL_COPY.noteLabel).toBe('What happened')
     expect(NO_MONEY_CHECK.label).toBe(
       "We haven't returned this money through Flutterwave, and won't.",
     )
-    expect(CANCEL_COPY.confirmLabel).toBe('Cancel refund — nothing sent')
+    expect(CANCEL_COPY.confirmLabel).toBe('Cancel refund (nothing sent)')
     expect(CANCEL_COPY.cancelLabel).toBe('Keep refund')
   })
 
@@ -168,7 +168,7 @@ describe('a Flutterwave check, in words', () => {
 
   it('reads as the spec words it when it matches', () => {
     expect(checkSummary(check, true, 'refund')).toBe(
-      'Flutterwave refund 123: ₦19,672.50 on charge 456, completed — matches this refund',
+      'Flutterwave refund 123: ₦19,672.50 on charge 456, completed (matches this refund)',
     )
     expect(checkSummary({ ...check, transactionId: null, state: 'pending' }, false, 'refund')).toBe(
       'Flutterwave refund 123: ₦19,672.50 on an unknown charge, not finished',

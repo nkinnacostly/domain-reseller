@@ -23,7 +23,7 @@ const ADMIN_WORDS = ['Operations', 'Audit log', 'Records shown', 'Account settin
 const ADMIN_HTML = [
   'Admin panel',
   'Pages in the admin area',
-  'admin — overview',
+  'admin overview"',
   ' · Admin</title>',
   'Account settings',
   'Records shown',

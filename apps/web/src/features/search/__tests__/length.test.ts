@@ -38,7 +38,7 @@ describe('lengthIssue (FR-S9)', () => {
 describe('describeLengthIssue', () => {
   it('gives the range when both ends are known', () => {
     expect(describeLengthIssue({ kind: 'too-short', min: 3, max: 63 }, 'ab', 'io')).toBe(
-      'Too short for .io (3–63 characters)',
+      'Too short for .io (3 to 63 characters)',
     )
   })
 
@@ -53,7 +53,7 @@ describe('describeLengthIssue', () => {
 
   it('says an international name is counted in its xn-- form', () => {
     expect(describeLengthIssue({ kind: 'too-long', min: 1, max: 10 }, 'xn--caf-dma', 'de')).toBe(
-      'Too long for .de (1–10 characters, counted in its xn-- form)',
+      'Too long for .de (1 to 10 characters, counted in its xn-- form)',
     )
   })
 })

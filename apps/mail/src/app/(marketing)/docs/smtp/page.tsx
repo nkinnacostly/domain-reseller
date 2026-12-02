@@ -25,7 +25,7 @@ export default function SmtpPage() {
       icons={[EnvelopeSimple, Plugs, ShieldCheck]}
       intro={
         <p>
-          A program that sends email over SMTP — WordPress, Laravel, Django, PHPMailer, Nodemailer —
+          A program that sends email over SMTP (WordPress, Laravel, Django, PHPMailer, Nodemailer)
           can send through us with no code change: our host, and an API key as the password.
         </p>
       }
@@ -84,8 +84,8 @@ export default function SmtpPage() {
           </li>
           <li>
             <strong>Sent twice by mistake?</strong> The same <code>Message-ID</code> to the same
-            recipients within 24 hours is queued once — so a program that retries after a lost
-            answer does not send it twice.
+            recipients within 24 hours is queued once, so a program that retries after a lost answer
+            does not send it twice.
           </li>
         </ul>
         <p>

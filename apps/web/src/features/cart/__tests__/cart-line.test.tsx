@@ -29,8 +29,8 @@ const line = (overrides: Partial<LineView> = {}): LineView => ({
   privacy: true,
   autoRenew: true,
   periodOptions: [
-    { years: 1, label: '1 year — ₦18,400' },
-    { years: 2, label: '2 years — ₦37,100' },
+    { years: 1, label: '1 year: ₦18,400' },
+    { years: 2, label: '2 years: ₦37,100' },
   ],
   periodNote: null,
   ...overrides,
@@ -200,7 +200,7 @@ describe('CartLine — what it shows', () => {
       privacyOffered: false,
       periodOptions: [2, 4, 6, 8, 10].map((years) => ({
         years,
-        label: `${years} years — ₦${(136_500 * years).toLocaleString('en-NG')}`,
+        label: `${years} years: ₦${(136_500 * years).toLocaleString('en-NG')}`,
       })),
       periodNote: 'The .ai registry sells 2, 4, 6, 8 or 10 years at a time.',
     })
@@ -210,11 +210,11 @@ describe('CartLine — what it shows', () => {
         .getAllByRole('option')
         .map((option) => option.textContent),
     ).toEqual([
-      '2 years — ₦273,000',
-      '4 years — ₦546,000',
-      '6 years — ₦819,000',
-      '8 years — ₦1,092,000',
-      '10 years — ₦1,365,000',
+      '2 years: ₦273,000',
+      '4 years: ₦546,000',
+      '6 years: ₦819,000',
+      '8 years: ₦1,092,000',
+      '10 years: ₦1,365,000',
     ])
     expect(period).toHaveValue('2')
     expect(period).toHaveAccessibleDescription(
@@ -265,7 +265,7 @@ describe('CartLine — what it shows', () => {
   })
 
   it('does not offer a choice of period when there is only one', () => {
-    const item = renderLine({ periodOptions: [{ years: 1, label: '1 year — ₦18,400' }] })
+    const item = renderLine({ periodOptions: [{ years: 1, label: '1 year: ₦18,400' }] })
     expect(within(item).getByLabelText('Registration period')).toBeDisabled()
   })
 

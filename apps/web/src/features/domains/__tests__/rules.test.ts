@@ -80,7 +80,7 @@ describe('judgeNameservers (FR-D4)', () => {
         ['ns2.vercel-dns.com', 'resolves'],
       ]),
     )
-    expect(verdict.blocking).toEqual(["ns1.whogohst.com doesn't exist — check the spelling."])
+    expect(verdict.blocking).toEqual(["ns1.whogohst.com doesn't exist. Check the spelling."])
   })
 
   it('only warns when a real nameserver did not answer just now', () => {

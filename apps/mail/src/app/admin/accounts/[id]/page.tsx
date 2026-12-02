@@ -128,27 +128,27 @@ async function Account({ params }: { params: Params }) {
         <Card title="Profile and plan" id="profile-heading">
           <Facts
             rows={[
-              { label: 'Website', value: a.website ?? '—' },
+              { label: 'Website', value: a.website ?? 'Not set' },
               {
                 label: 'Expected a month',
                 value:
                   a.expectedMonthlyVolume === null
-                    ? '—'
+                    ? 'Not set'
                     : `${formatCount(a.expectedMonthlyVolume)} emails`,
               },
               {
                 label: 'What it sends',
-                value: <span className="whitespace-pre-line">{a.useCase ?? '—'}</span>,
+                value: <span className="whitespace-pre-line">{a.useCase ?? 'Not set'}</span>,
               },
               { label: 'Profile complete', value: a.profileComplete ? 'Yes' : 'No' },
-              { label: 'Owner', value: a.ownerEmail ?? '—' },
+              { label: 'Owner', value: a.ownerEmail ?? 'None' },
               { label: 'Members', value: formatCount(a.members) },
               { label: 'Plan', value: a.planName ?? a.planCode },
               { label: 'Created', value: formatWhen(a.createdAt) },
               {
                 label: 'Reviewed',
                 value: a.reviewedAt
-                  ? `${formatWhen(a.reviewedAt)} by ${a.reviewedBy ?? '—'}`
+                  ? `${formatWhen(a.reviewedAt)}${a.reviewedBy ? ` by ${a.reviewedBy}` : ''}`
                   : 'Not yet',
               },
               {
@@ -244,7 +244,9 @@ async function Account({ params }: { params: Params }) {
                       </td>
                       <td className={cn(TD, 'tabular-nums')}>{t.attempts}</td>
                       <td className={TD}>
-                        {t.appliedAt ? `Applied ${formatWhen(t.appliedAt)}` : (t.lastError ?? '—')}
+                        {t.appliedAt
+                          ? `Applied ${formatWhen(t.appliedAt)}`
+                          : (t.lastError ?? 'Not yet')}
                       </td>
                     </tr>
                   )

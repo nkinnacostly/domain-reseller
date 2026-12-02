@@ -65,7 +65,7 @@ export function Hero({
             {extensionCount
               ? `Search ${extensionCount.toLocaleString('en-NG')} extensions, from .com to .africa.`
               : 'Search hundreds of extensions.'}{' '}
-            The renewal price sits next to the first-year price — every time, on every screen.
+            The renewal price sits next to the first-year price, every time, on every screen.
           </p>
           <div className="mx-auto mt-9 max-w-2xl text-left">
             <DomainSearch />

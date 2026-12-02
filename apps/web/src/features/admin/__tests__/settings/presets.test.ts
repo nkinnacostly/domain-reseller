@@ -81,7 +81,7 @@ describe("a preset's health", () => {
       words: 'Failing since 3 Oct 2026, 09:00 WAT',
     })
     expect(presetHealth(presetRow({ assignsPerZone: true, nameservers: [] })).words).toBe(
-      'Per domain — not checked',
+      'Per domain, not checked',
     )
     expect(presetHealth(presetRow({ lastCheckedAt: null })).words).toBe('Not checked yet')
     expect(presetHealth(presetRow())).toEqual({
@@ -104,7 +104,7 @@ describe("a preset's health", () => {
     expect(needsReverify('nonsense', NOW)).toBe(true)
     expect(verifiedWords('2026-09-23T00:00:00Z', NOW)).toBe('23 Sept 2026')
     expect(verifiedWords('2026-06-01T00:00:00Z', NOW)).toBe(
-      "1 Jun 2026 — over 90 days ago: check it against the provider's documentation",
+      "1 Jun 2026, over 90 days ago: check it against the provider's documentation",
     )
     expect(verifiedWords(null, NOW)).toBe('Never verified')
   })

@@ -32,7 +32,7 @@ export function refundDetail(
   refund: { state: string; refundedAt: string | null; testMode: boolean },
   format: (iso: string) => string,
 ): string {
-  if (refund.testMode) return 'Test refund — no money moves.'
+  if (refund.testMode) return 'Test refund. No money moves.'
   switch (refund.state) {
     case 'refunded':
       return refund.refundedAt

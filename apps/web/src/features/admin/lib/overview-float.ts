@@ -72,19 +72,19 @@ export function runwayLine(float: FloatState, now: Date): FloatLine {
     if (!float.ledgerReadAt) {
       return {
         tone: 'warning',
-        text: 'Runway unknown — the supplier ledger has not been read on this side',
+        text: 'Runway unknown: the supplier ledger has not been read on this side',
       }
     }
     const then = float.lastKnownRunway ? ` (then ${aboutDays(float.lastKnownRunway.days)})` : ''
     return {
       tone: 'warning',
-      text: `Runway unknown — the supplier ledger was last read at ${atTime(float.ledgerReadAt, now)}${then}`,
+      text: `Runway unknown: the supplier ledger was last read at ${atTime(float.ledgerReadAt, now)}${then}`,
     }
   }
   if (float.burnState === 'short_history') {
     return {
       tone: 'neutral',
-      text: 'Runway unknown — the supplier ledger holds under 7 days of history',
+      text: 'Runway unknown: the supplier ledger holds under 7 days of history',
     }
   }
   if (float.burn7dCents <= 0 || float.runwayDays === null || float.runwayDays === undefined) {

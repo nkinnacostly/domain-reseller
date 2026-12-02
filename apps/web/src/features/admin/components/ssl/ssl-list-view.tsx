@@ -69,7 +69,7 @@ export function certificateColumns(now: Date): Column<CertificateRow, SslSort>[]
     {
       key: 'product',
       header: 'Product',
-      cell: (row) => row.productName ?? row.productCode ?? '—',
+      cell: (row) => row.productName ?? row.productCode ?? 'None',
     },
     {
       key: 'status',
@@ -211,7 +211,7 @@ const PAID_COLUMNS: Column<PaidLine>[] = [
       </Link>
     ),
   },
-  { key: 'product', header: 'Product code', cell: (line) => line.productCode ?? '—' },
+  { key: 'product', header: 'Product code', cell: (line) => line.productCode ?? 'None' },
   { key: 'paid', header: 'Paid', cell: (line) => <When at={line.paidAt} /> },
 ]
 

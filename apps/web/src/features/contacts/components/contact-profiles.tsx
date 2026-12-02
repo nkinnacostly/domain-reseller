@@ -318,7 +318,7 @@ function ProfileForm({
         id={`${id}-label`}
         label="Name for this contact"
         error={labelError}
-        hint="Only you see it — for example “Office” or “Accounts”."
+        hint="For example “Office” or “Accounts”. Only you see it."
       >
         <input
           id={`${id}-label`}
@@ -345,14 +345,14 @@ function ProfileForm({
           className="mt-1 size-4 shrink-0 accent-[var(--accent)]"
         />
         <span className="text-foreground">
-          Use as my default — checkout fills in the registrant from it, and saves the registrant you
+          Use as my default. Checkout fills in the registrant from it, and saves the registrant you
           use back to it.
         </span>
       </label>
 
       {problem ? <FormMessage tone="error">{problem}</FormMessage> : null}
       {errors ? (
-        <FormMessage tone="error">Some details need fixing — they’re marked above.</FormMessage>
+        <FormMessage tone="error">Some details need fixing. They’re marked above.</FormMessage>
       ) : null}
 
       <div className="flex flex-col gap-2 sm:flex-row">

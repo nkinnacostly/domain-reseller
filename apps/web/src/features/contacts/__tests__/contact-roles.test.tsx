@@ -59,8 +59,8 @@ describe('RoleChoiceFields (FR-A4, FR-DS1)', () => {
       within(select)
         .getAllByRole('option')
         .map((option) => option.textContent),
-    ).toEqual(['Choose a saved contact', 'Accounts — Bola Ade', 'Chi Obi'])
-    await user.selectOptions(select, 'Accounts — Bola Ade')
+    ).toEqual(['Choose a saved contact', 'Accounts (Bola Ade)', 'Chi Obi'])
+    await user.selectOptions(select, 'Accounts (Bola Ade)')
     expect(roleChoiceFromForm(sent())).toEqual({ kind: 'profile', profileId: PROFILES[0]?.id })
   })
 

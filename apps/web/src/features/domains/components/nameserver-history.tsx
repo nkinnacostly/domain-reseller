@@ -15,7 +15,7 @@ export function sourceText(source: ChangeSource): string {
       return `Asked for by ${who} on ${timeFormat.format(new Date(source.requestedAt))}`
     }
     case 'registry':
-      return 'Found at the registry — changed outside this panel'
+      return 'Found at the registry, changed outside this panel'
     case 'first':
       return 'The first set on record for this domain'
     case 'unknown':

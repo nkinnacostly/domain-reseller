@@ -54,7 +54,7 @@ export function HowItWorks({
     {
       id: 'step-pay',
       title: 'Pay in naira, your way',
-      body: 'Pay by card, bank transfer or USSD through Flutterwave — no dollar card, no foreign-currency charge on your statement. VAT is its own line, shown before you pay.',
+      body: 'Pay by card, bank transfer or USSD through Flutterwave. No dollar card, no foreign-currency charge on your statement. VAT is its own line, shown before you pay.',
       points: [
         'Card, bank transfer or USSD',
         `Your price is held for ${holdMinutes} minutes once it is in your cart`,

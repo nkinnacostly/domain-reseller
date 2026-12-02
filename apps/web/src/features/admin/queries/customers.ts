@@ -207,7 +207,7 @@ export async function listCustomerOrders(
       : [
           {
             id: order.id,
-            orderNumber: order.order_number ?? '—',
+            orderNumber: order.order_number ?? 'No number',
             testMode: order.test_mode === true,
             status: order.status ?? '',
             totalKobo: Number(order.total_kobo ?? 0),
@@ -319,7 +319,7 @@ export async function listCustomerCertificates(
         ? [
             {
               id: row.id,
-              name: row.common_name ?? '—',
+              name: row.common_name ?? 'No name',
               product: row.product_name,
               status: row.status ?? '',
               issuedAt: row.issued_at,

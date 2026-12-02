@@ -18,7 +18,7 @@ describe('legal pages are marked as drafts (MAIL-SPEC §14.5)', () => {
     const { container } = render(<DraftMark />)
     expect(screen.getByText(LEGAL_DRAFT_NOTICE)).toBeInTheDocument()
     expect(container.innerHTML).toContain(`<!-- ${LEGAL_DRAFT_NOTICE} -->`)
-    expect(LEGAL_DRAFT_NOTICE).toBe('Draft — pending legal review')
+    expect(LEGAL_DRAFT_NOTICE).toBe('Draft: pending legal review')
   })
 
   it('a legal document carries the mark, the warning, its date and the other documents', () => {

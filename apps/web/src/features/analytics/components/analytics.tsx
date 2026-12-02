@@ -88,7 +88,7 @@ export function Analytics({ measurementId }: { measurementId: string }) {
       <div className="mx-auto max-w-2xl rounded-2xl border bg-background p-4 shadow-lg shadow-black/15 sm:flex sm:items-center sm:gap-5">
         <p className="text-pretty text-sm/6 text-foreground">
           May we use Google Analytics to see which of our pages help people? It sets cookies and
-          tells Google, in the United States, which public pages you open — never what you search
+          tells Google, in the United States, which public pages you open, never what you search
           for, your cart or your account.{' '}
           <Link href="/legal/privacy#cookies" className="underline underline-offset-4">
             Privacy notice

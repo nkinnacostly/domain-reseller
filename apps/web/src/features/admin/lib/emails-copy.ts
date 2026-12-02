@@ -60,7 +60,7 @@ export const EMAIL_KIND_LABEL: Readonly<Record<string, string>> = {
 
 /** A kind in words; one without a label shows as itself, spaced. */
 export function kindLabel(kind: string | null | undefined): string {
-  if (!kind) return '—'
+  if (!kind) return 'None'
   return EMAIL_KIND_LABEL[kind] ?? kind.replace(/_/g, ' ')
 }
 
@@ -111,13 +111,13 @@ export const NOTICE_TYPE_LABEL: Readonly<Record<NoticeType, string>> = {
 
 /** Each notice's window, as `admin_compliance_notices_v` words it. */
 export const NOTICE_WINDOW: Readonly<Record<NoticeType, string>> = {
-  errp_pre_35: '26–35 days before expiry',
-  errp_pre_7: '4–10 days before expiry',
+  errp_pre_35: '26 to 35 days before expiry',
+  errp_pre_7: '4 to 10 days before expiry',
   errp_post: 'within 5 days after expiry',
 }
 
 export function noticeTypeLabel(type: string | null | undefined): string {
-  if (!type) return '—'
+  if (!type) return 'None'
   return NOTICE_TYPE_LABEL[type as NoticeType] ?? type.replace(/_/g, ' ')
 }
 
@@ -156,7 +156,7 @@ export const NO_MATCH = 'No emails match these filters'
 export const NO_NOTICES = (side: AdminSide) =>
   `No expiry notices sent on the ${sideWord(side)} side yet`
 export const NO_NOTICES_BODY =
-  'A notice is recorded here once it is sent: 26–35 days before a domain expires, 4–10 days before, and within 5 days after.'
+  'A notice is recorded here once it is sent: 26 to 35 days before a domain expires, 4 to 10 days before, and within 5 days after.'
 export const NO_NOTICE_MATCH = 'No notices match these filters'
 
 export const emailCount = (count: number) =>

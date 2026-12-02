@@ -161,7 +161,7 @@ export async function RefundView({ params }: { params: Promise<{ id: string }> }
       value: refund.lastErrorCode ? (
         <code className="font-mono text-sm">{refund.lastErrorCode}</code>
       ) : (
-        '—'
+        'None'
       ),
     },
     { label: 'Created', value: formatWat(refund.createdAt) },
@@ -171,7 +171,7 @@ export async function RefundView({ params }: { params: Promise<{ id: string }> }
       label: 'Approved',
       value: refund.approvedAt
         ? `${formatWat(refund.approvedAt)}${refund.approvedBy ? ` by ${refund.approvedBy}` : ''}`
-        : '—',
+        : 'None',
     },
     { label: 'Refunded', value: formatWat(refund.completedAt) },
   ]
@@ -198,12 +198,12 @@ export async function RefundView({ params }: { params: Promise<{ id: string }> }
       value: refund.order.status ? (
         <AdminStatusPill value={refund.order.status} labels={ORDER_STATUS_LABEL} />
       ) : (
-        '—'
+        'Unknown'
       ),
     },
     {
       label: 'Order total',
-      value: refund.order.totalKobo === null ? '—' : naira(Number(refund.order.totalKobo)),
+      value: refund.order.totalKobo === null ? 'Unknown' : naira(Number(refund.order.totalKobo)),
     },
     { label: 'Paid', value: formatWat(refund.order.paidAt) },
     {
@@ -211,7 +211,7 @@ export async function RefundView({ params }: { params: Promise<{ id: string }> }
       value: refund.order.txRef ? (
         <CopyValue value={refund.order.txRef} label="payment reference" />
       ) : (
-        '—'
+        'None'
       ),
     },
     {
@@ -219,7 +219,7 @@ export async function RefundView({ params }: { params: Promise<{ id: string }> }
       value: refund.providerReference ? (
         <CopyValue value={refund.providerReference} label="Flutterwave charge id" />
       ) : (
-        '—'
+        'None'
       ),
     },
     {
@@ -236,14 +236,16 @@ export async function RefundView({ params }: { params: Promise<{ id: string }> }
       value: refund.providerRefundId ? (
         <CopyValue value={refund.providerRefundId} label="Flutterwave refund id" />
       ) : (
-        '—'
+        'None'
       ),
     },
-    { label: 'Flutterwave status', value: refund.providerStatus ?? '—' },
+    { label: 'Flutterwave status', value: refund.providerStatus ?? 'None' },
     {
       label: 'Bounced references',
       value:
-        refund.failedProviderRefundIds.length > 0 ? refund.failedProviderRefundIds.join(', ') : '—',
+        refund.failedProviderRefundIds.length > 0
+          ? refund.failedProviderRefundIds.join(', ')
+          : 'None',
       wide: true,
     },
   ]

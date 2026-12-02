@@ -12,8 +12,8 @@ export function PricingUnavailable() {
     >
       <p className="font-semibold text-foreground">Prices are briefly unavailable</p>
       <p className="mx-auto mt-2 max-w-md text-pretty text-sm/6 text-muted-foreground">
-        We would rather show you nothing than show you the wrong figure. Try again in a few minutes
-        — or contact us and we will quote you directly.
+        We would rather show you nothing than show you the wrong figure. Try again in a few minutes,
+        or contact us and we will quote you directly.
       </p>
     </div>
   )

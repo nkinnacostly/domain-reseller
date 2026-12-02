@@ -15,7 +15,7 @@ import { useBulkRun } from './bulk-run'
 const MAX_CSV_BYTES = 1_000_000
 
 const tooMany = (count: number) =>
-  `That's ${count.toLocaleString('en-NG')} names. Bulk search checks up to ${BULK_MAX_NAMES} at a time — remove some, or check them in two goes.`
+  `That's ${count.toLocaleString('en-NG')} names. Bulk search checks up to ${BULK_MAX_NAMES} at a time. Remove some, or check them in two goes.`
 
 /**
  * Bulk search (PRD FR-S5): up to 500 names, typed, pasted or read from a CSV
@@ -107,7 +107,7 @@ export function BulkSearchForm({
     if (file.size > MAX_CSV_BYTES) {
       setFileNote({
         tone: 'error',
-        text: `${file.name} is larger than 1 MB — too big for a list of names. Save just the names column and try again.`,
+        text: `${file.name} is larger than 1 MB, too big for a list of names. Save just the names column and try again.`,
       })
       return
     }
@@ -161,7 +161,7 @@ export function BulkSearchForm({
         Names to check
       </label>
       <p id={`${id}-hint`} className="mt-1 text-pretty text-xs/5 text-muted-foreground">
-        One per line, up to {BULK_MAX_NAMES} — or upload a CSV file. With an extension (getpaid.com)
+        One per line, up to {BULK_MAX_NAMES}, or upload a CSV file. With an extension (getpaid.com)
         or without (getpaid). Names in any script work, like café.com.
       </p>
       <textarea

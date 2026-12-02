@@ -97,7 +97,7 @@ describe('RefundActions', () => {
     expect(within(dialog).getByText('Registration of example.com')).toBeInTheDocument()
     expect(
       within(dialog).getByText(
-        'Over the ₦987,654 daily automatic limit — ₦43,210.50 already sent in the last 24 hours',
+        'Over the ₦987,654 daily automatic limit (₦43,210.50 already sent in the last 24 hours)',
       ),
     ).toBeInTheDocument()
     expect(within(dialog).getByRole('button', { name: 'Keep it held' })).toBeInTheDocument()
@@ -179,7 +179,7 @@ describe('RefundActions', () => {
     await user.click(screen.getByRole('button', { name: 'Cancel refund' }))
     const dialog = screen.getByRole('dialog', { name: 'Cancel this refund?' })
     expect(within(dialog).getByRole('button', { name: 'Keep refund' })).toHaveFocus()
-    const confirm = within(dialog).getByRole('button', { name: 'Cancel refund — nothing sent' })
+    const confirm = within(dialog).getByRole('button', { name: 'Cancel refund (nothing sent)' })
 
     await user.type(within(dialog).getByLabelText('What happened'), 'The bank reversed the charge')
     await user.type(within(dialog).getByLabelText(/to confirm/), 'ND-001234')
@@ -282,7 +282,7 @@ describe('RecordRefund: the record step stays shut without a matching check', ()
     const { user, dialog } = await checkWith({ data: { ok: true, auditId: 3, data: check() } })
     expect(
       await within(dialog).findByText(
-        'Flutterwave refund RF-123: ₦19,672.50 on charge 456, completed — matches this refund',
+        'Flutterwave refund RF-123: ₦19,672.50 on charge 456, completed (matches this refund)',
       ),
     ).toBeInTheDocument()
     expect(
@@ -479,7 +479,7 @@ describe('ResolveIncident', () => {
       within(dialog).getByLabelText('Which refund'),
       owed.completedRefunds[1]?.id ?? '',
     )
-    expect(within(dialog).getByRole('option', { name: '₦500 · —' })).toBeInTheDocument()
+    expect(within(dialog).getByRole('option', { name: '₦500 · None' })).toBeInTheDocument()
     await user.type(within(dialog).getByLabelText('Reason'), REASON)
     await user.type(within(dialog).getByLabelText('Code from your authenticator app'), '123456')
     await user.click(confirm())

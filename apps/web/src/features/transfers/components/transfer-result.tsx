@@ -55,7 +55,7 @@ function headline(verdict: TransferVerdict): { title: string; summary: string } 
     case 'not-registered':
       return {
         title: `${domain} isn't registered`,
-        summary: 'There is nothing to transfer — but it means the name is there for the taking.',
+        summary: 'There is nothing to transfer, but it means the name is there for the taking.',
       }
     case 'unsupported-extension':
       return {

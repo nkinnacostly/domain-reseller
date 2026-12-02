@@ -85,7 +85,7 @@ export function TransferCheckoutForm({
       <div className={cn(PANEL, 'space-y-10 p-5 sm:p-7')}>
         {testMode ? (
           <FormMessage tone="success">
-            <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys — no
+            <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys. No
             real money moves, and the transfer goes to the registrar’s test system, never the live
             registry.
           </FormMessage>
@@ -96,7 +96,7 @@ export function TransferCheckoutForm({
             The transfer code
           </h2>
           <p className="mt-1.5 text-pretty text-sm/6 text-muted-foreground">
-            Your current registrar gives you this — it may be called the EPP, auth or authorisation
+            Your current registrar gives you this. It may be called the EPP, auth or authorisation
             code. We check it with the registry before you pay, and delete it once the registry has
             the transfer request.
           </p>
@@ -214,11 +214,11 @@ export function TransferCheckoutForm({
         ) : null}
         {errors ? (
           <FormMessage tone="error">
-            Some details need fixing — they’re marked on the left.
+            Some details need fixing. They’re marked on the left.
           </FormMessage>
         ) : failure?.field === 'authCode' ? (
           <FormMessage tone="error">
-            The transfer code needs another look — see the note under it.
+            The transfer code needs another look. See the note under it.
           </FormMessage>
         ) : null}
 
@@ -231,9 +231,9 @@ export function TransferCheckoutForm({
           Pay {summary.total}
         </SubmitButton>
         <p className="text-pretty text-xs/5 text-muted-foreground">
-          You pay on Flutterwave’s secure page — card, bank transfer or USSD. {PROCESSING_FEE_NOTE}{' '}
-          Before you are charged we check the transfer code with the registry. If the transfer is
-          refused later, what you paid is refunded automatically.
+          You pay on Flutterwave’s secure page, by card, bank transfer or USSD.{' '}
+          {PROCESSING_FEE_NOTE} Before you are charged we check the transfer code with the registry.
+          If the transfer is refused later, what you paid is refunded automatically.
         </p>
         <p className="text-pretty text-xs/5 text-muted-foreground">
           By paying you agree to the{' '}

@@ -84,9 +84,9 @@ const DAY = new Intl.DateTimeFormat('en-NG', {
 export const formatDay = (at: Date | string) =>
   DAY.format(typeof at === 'string' ? new Date(at) : at)
 
-/** "6 October 2026 – 6 November 2026". */
+/** "6 October 2026 to 6 November 2026". */
 export function formatPeriod(start: Date | string, end: Date | string): string {
-  return `${formatDay(start)} – ${formatDay(end)}`
+  return `${formatDay(start)} to ${formatDay(end)}`
 }
 
 const CARD_BRANDS: Record<string, string> = {

@@ -33,7 +33,7 @@ export default function AbusePage() {
       <LegalSection id="what" title="What to include">
         <ul>
           <li>The domain name.</li>
-          <li>What is happening — for example, the page that imitates a bank.</li>
+          <li>What is happening: for example, the page that imitates a bank.</li>
           <li>
             Evidence: the full web addresses, email headers for spam or phishing, and screenshots.
           </li>

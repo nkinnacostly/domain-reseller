@@ -33,7 +33,7 @@ describe('the runway, as a tile says it', () => {
 
   it('is "No spend" with nothing spent in 7 days, and a dash with no snapshot', () => {
     expect(runwayValue(supplierFloat({ burn7dCents: 0, runwayDays: null }))).toBe('No spend')
-    expect(runwayValue(supplierFloat({ balanceCents: null }))).toBe('—')
+    expect(runwayValue(supplierFloat({ balanceCents: null }))).toBe('Unknown')
   })
 
   it('carries the overview’s own sentence and tone, so both pages agree', () => {
@@ -47,7 +47,7 @@ describe('the runway, as a tile says it', () => {
       'runway',
     )
     expect(stale?.hint).toMatch(
-      /^Runway unknown — the supplier ledger was last read at 1[0-9]:00 WAT/,
+      /^Runway unknown: the supplier ledger was last read at 1[0-9]:00 WAT/,
     )
   })
 })
@@ -99,17 +99,17 @@ describe('balanceTiles', () => {
     })
   })
 
-  it('says when there is no snapshot on the side, and dashes what needs one', () => {
+  it('says when there is no snapshot on the side, and words what needs one', () => {
     const tiles = balanceTiles(
       supplierFloat({ side: 'test', balanceCents: null, takenAt: null, alertCents: null }),
       NOW,
       0,
     )
     expect(tile(tiles, 'snapshot')).toMatchObject({
-      value: '—',
+      value: 'None',
       hint: 'No balance snapshot on the test side yet',
     })
-    expect(tile(tiles, 'alert')?.value).toBe('—')
+    expect(tile(tiles, 'alert')?.value).toBe('Not set')
   })
 
   it('links unexplained charges to the ledger filtered to them, or leaves the tile out unread', () => {
@@ -134,7 +134,7 @@ describe('ledgerReadLine', () => {
     expect(ledgerReadLine(supplierFloat(), NOW)).toBe('Supplier ledger last read 14:30 WAT.')
     expect(
       ledgerReadLine(supplierFloat({ burnState: 'stale', ledgerReadAt: minutesAgo(300) }), NOW),
-    ).toBe('Supplier ledger last read 10:00 WAT — over 3 hours ago, so burn and runway are stale.')
+    ).toBe('Supplier ledger last read 10:00 WAT, over 3 hours ago, so burn and runway are stale.')
     expect(ledgerReadLine(supplierFloat({ ledgerReadAt: null }), NOW)).toBe(
       'The supplier ledger has not been read on this side yet.',
     )

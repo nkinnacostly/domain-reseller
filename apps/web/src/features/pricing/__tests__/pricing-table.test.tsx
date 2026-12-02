@@ -106,7 +106,7 @@ describe('PricingTable', () => {
     const africa = byTld('africa')
     expect(africa.renewalIsHigher).toBe(true)
     expect(within(row('africa') as HTMLElement).getAllByRole('cell')[1]).toHaveTextContent(
-      `${africa.renew} — higher than the first year`,
+      `${africa.renew} (higher than the first year)`,
     )
     expect(within(row('io') as HTMLElement).getAllByRole('cell')[1]).not.toHaveTextContent(
       'higher than the first year',
@@ -122,7 +122,7 @@ describe('PricingTable', () => {
     const ng = row('ng') as HTMLElement
     expect(within(ng).getByRole('rowheader')).not.toHaveTextContent('ICANN fee')
     expect(within(ng).getByRole('rowheader')).toHaveTextContent('Eligibility rules apply')
-    expect(within(ng).getAllByRole('cell')[2]).toHaveTextContent('—')
+    expect(within(ng).getAllByRole('cell')[2]).toHaveTextContent('Not available')
   })
 
   it('links each row to a search on that extension, and can be linked to itself', () => {

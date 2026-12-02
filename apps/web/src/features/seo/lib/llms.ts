@@ -94,7 +94,7 @@ function certificateSection(site: string, certificates: CertificateLine[]): stri
     `Prices in naira, before VAT. Each is a ${SSL_TERM.short} with the certificate authority; certificates now last at most 200 days, so you reissue (free) within the year. It never renews by itself.`,
     '',
     ...certificates.map(
-      (line) => `- [${line.name}](${link(site, '/ssl')}): ${line.price} — ${line.covers}`,
+      (line) => `- [${line.name}](${link(site, '/ssl')}): ${line.price}. ${line.covers}`,
     ),
     '',
   ]
@@ -109,7 +109,7 @@ function header({ site, prices }: LlmsInput): string[] {
     `> Domain name registration for Nigeria. Search ${count}domain extensions, pay in naira, and manage nameservers, the transfer lock, privacy, contacts and renewals from one account. Every price is shown next to its renewal price.`,
     '',
     `- Website: ${link(site, '/')}`,
-    `- Operator: ${BUSINESS.operator}, trading as ${BRAND_NAME} — an authorised reseller, not itself ICANN-accredited. .com registrations are sponsored by ${SPONSORING_REGISTRAR.name} (IANA ID ${SPONSORING_REGISTRAR.ianaId}).`,
+    `- Operator: ${BUSINESS.operator}, trading as ${BRAND_NAME} (an authorised reseller, not itself ICANN-accredited). .com registrations are sponsored by ${SPONSORING_REGISTRAR.name} (IANA ID ${SPONSORING_REGISTRAR.ianaId}).`,
     `- Prices are in naira (NGN), before ${vat}, which checkout adds as its own line. Payment is through Flutterwave (card, bank transfer and its other methods), which adds its own processing fee on its payment page.`,
     '- A price is our supplier’s US-dollar price at the day’s exchange rate, plus the ICANN fee on generic extensions and the same flat margin on every extension.',
     '- We register and manage domains, and sell SSL certificates that you install on your own server or hosting; we do not host websites or email.',

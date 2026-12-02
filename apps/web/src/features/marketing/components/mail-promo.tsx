@@ -48,8 +48,8 @@ export function MailPromo() {
               Send email from your domain
             </h2>
             <p className="mt-4 max-w-lg text-pretty text-muted-foreground">
-              {BRAND_NAME} Mail sends your app’s transactional email — receipts, sign-in links and
-              alerts — from a domain you own, whether you registered it here or not.
+              {BRAND_NAME} Mail sends your app’s transactional email (receipts, sign-in links and
+              alerts) from a domain you own, whether you registered it here or not.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href={BUSINESS.mailSite} className={PRIMARY}>

@@ -55,7 +55,7 @@ const COLUMNS: Column<RecentOrder>[] = [
     header: 'Status',
     cell: (order) => <AdminStatusPill value={order.status} labels={ORDER_STATUS_LABEL} />,
   },
-  { key: 'invoice', header: 'Invoice', cell: (order) => order.invoiceNumber ?? '—' },
+  { key: 'invoice', header: 'Invoice', cell: (order) => order.invoiceNumber ?? 'None' },
 ]
 
 /**

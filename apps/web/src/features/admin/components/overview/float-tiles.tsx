@@ -45,7 +45,7 @@ export function FloatTiles({ float, now }: { float: FloatState; now: Date }) {
         <li className="min-w-0" data-float="target">
           <StatTile
             label="21-day target"
-            value={targetKnown(float) ? formatUsd(float.target21dCents) : '—'}
+            value={targetKnown(float) ? formatUsd(float.target21dCents) : 'Unknown'}
             hint={target.text}
             href="/admin/supplier"
             tone={target.tone}

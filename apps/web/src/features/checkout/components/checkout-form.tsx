@@ -122,7 +122,7 @@ export function CheckoutForm({
       <div className={cn(PANEL, 'space-y-10 p-5 sm:p-7')}>
         {testMode ? (
           <FormMessage tone="success">
-            <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys — no
+            <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys. No
             real money moves, and nothing is registered or bought.
           </FormMessage>
         ) : null}
@@ -133,7 +133,7 @@ export function CheckoutForm({
           </h2>
           <p className="mt-1.5 text-pretty text-sm/6 text-muted-foreground">
             {domains
-              ? 'The registrant — the legal owner the registry records. Use your real details: an owner the registry cannot verify can lose the domain. Contact privacy keeps them out of public lookups where it is on.'
+              ? 'The registrant: the legal owner the registry records. Use your real details: an owner the registry cannot verify can lose the domain. Contact privacy keeps them out of public lookups where it is on.'
               : 'Who is buying, for the receipt. The certificate authority asks for its own contact when you set each certificate up.'}
           </p>
 
@@ -268,7 +268,7 @@ export function CheckoutForm({
           <FormMessage tone="error">{place.result.serverError}</FormMessage>
         ) : null}
         {errors && !failure ? (
-          <FormMessage tone="error">Some details need fixing — they're marked above.</FormMessage>
+          <FormMessage tone="error">Some details need fixing. They're marked above.</FormMessage>
         ) : null}
 
         <SubmitButton
@@ -280,7 +280,7 @@ export function CheckoutForm({
           Pay {summary.total}
         </SubmitButton>
         <p className="text-pretty text-xs/5 text-muted-foreground">
-          You pay on Flutterwave's secure page — card, bank transfer or USSD. {PROCESSING_FEE_NOTE}{' '}
+          You pay on Flutterwave's secure page: card, bank transfer or USSD. {PROCESSING_FEE_NOTE}{' '}
           Before you are charged we check every name is still free.
         </p>
         {/* CMP-1 / CMP-2 — the agreement and the registrant's rights, at the point of purchase. */}

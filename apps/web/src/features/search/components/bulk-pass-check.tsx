@@ -19,7 +19,7 @@ export function BulkPassCheck() {
       className="mt-4"
     >
       Bulk search asks the registry about many names, so Cloudflare checks that you’re a person
-      first — usually without a click. Your list carries on as soon as it’s done.
+      first, usually without a click. Your list carries on as soon as it’s done.
     </HumanCheck>
   )
 }

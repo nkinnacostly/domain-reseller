@@ -15,7 +15,7 @@ export const LINK =
  * A time in a table cell: the day, then the time in WAT, each kept whole, so
  * a narrow column breaks between them rather than inside "3 Oct 2026".
  */
-export function When({ at, none = '—' }: { at: string | null | undefined; none?: string }) {
+export function When({ at, none = 'None' }: { at: string | null | undefined; none?: string }) {
   if (!at) return <>{none}</>
   return (
     <time dateTime={at}>
@@ -47,7 +47,7 @@ export function CertificatePill({
 
 /** The buyer, linked by id — never by email (N13); B10 reads no customer details. */
 export function AccountLink({ userId }: { userId: string | null | undefined }) {
-  if (!userId) return <span className="text-muted-foreground">—</span>
+  if (!userId) return <span className="text-muted-foreground">None</span>
   return (
     <Link href={adminHref.customer(userId)} className={LINK}>
       Account {shortId(userId)}

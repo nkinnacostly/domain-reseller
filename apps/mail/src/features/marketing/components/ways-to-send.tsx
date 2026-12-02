@@ -61,7 +61,7 @@ export function WaysToSend() {
             <h3 className="mt-5 text-lg font-semibold tracking-tight">SMTP</h3>
             <p className="mt-2 text-pretty text-sm/6 text-muted-foreground">
               WordPress, Laravel, Django or PHPMailer already set up for email? Change its SMTP
-              settings — no code to write.
+              settings. No code to write.
             </p>
             <dl
               aria-label="SMTP settings"

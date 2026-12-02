@@ -242,7 +242,7 @@ describe('Portfolio pages', () => {
     render(<Portfolio domains={MANY} query="" within={null} />)
 
     expect(rows()).toEqual(MANY.slice(0, 25).map((row) => row.domainName))
-    expect(within(pages()).getByText('Showing 1–25 of 30')).toBeInTheDocument()
+    expect(within(pages()).getByText('Showing 1 to 25 of 30')).toBeInTheDocument()
     expect(within(pages()).getByRole('link', { name: 'Page 1' })).toHaveAttribute(
       'aria-current',
       'page',
@@ -264,7 +264,7 @@ describe('Portfolio pages', () => {
     render(<Portfolio domains={MANY} query="d" within={null} page={2} />)
 
     expect(rows()).toEqual(MANY.slice(25).map((row) => row.domainName))
-    expect(within(pages()).getByText('Showing 26–30 of 30')).toBeInTheDocument()
+    expect(within(pages()).getByText('Showing 26 to 30 of 30')).toBeInTheDocument()
     expect(within(pages()).getByRole('link', { name: 'Previous' })).toHaveAttribute(
       'href',
       '/app/domains?q=d#portfolio',

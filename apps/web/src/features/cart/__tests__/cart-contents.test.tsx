@@ -214,9 +214,9 @@ describe('CartContents — a cart ready to buy', () => {
         .getAllByRole('option')
         .map((option) => option.textContent),
     ).toEqual([
-      expect.stringMatching(/^1 year — ₦/),
-      expect.stringMatching(/^2 years — ₦/),
-      expect.stringMatching(/^3 years — ₦/),
+      expect.stringMatching(/^1 year: ₦/),
+      expect.stringMatching(/^2 years: ₦/),
+      expect.stringMatching(/^3 years: ₦/),
     ])
   })
 

@@ -331,10 +331,7 @@ export function Portfolio({
                         {domain.labels.length > 0 ? (
                           <LabelChips labels={domain.labels} className="max-w-56" />
                         ) : (
-                          <span className="text-muted-foreground">
-                            <span aria-hidden="true">—</span>
-                            <span className="sr-only">None</span>
-                          </span>
+                          <span className="text-muted-foreground">None</span>
                         )}
                       </td>
                     </tr>
@@ -384,7 +381,7 @@ function Pages({
       className="mt-4 flex flex-col items-center gap-3 border-border border-t pt-4 sm:flex-row sm:justify-between"
     >
       <p className="text-sm text-muted-foreground tabular-nums">
-        Showing {from}–{to} of {total}
+        Showing {from} to {to} of {total}
       </p>
       <ul className="flex flex-wrap items-center justify-center gap-1.5 text-sm">
         <li>

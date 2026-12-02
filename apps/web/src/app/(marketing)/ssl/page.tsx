@@ -16,7 +16,7 @@ import { env } from '@/lib/env'
 export const metadata: Metadata = pageMetadata({
   title: 'SSL certificates',
   description:
-    'Sectigo PositiveSSL certificates — one name, several names, or a wildcard — priced in naira. A one-year subscription; you install the certificate on your own server or hosting.',
+    'Sectigo PositiveSSL certificates for one name, several names, or a wildcard, priced in naira. A one-year subscription; you install the certificate on your own server or hosting.',
   path: '/ssl',
 })
 
@@ -54,7 +54,7 @@ export default async function SslPage() {
             <p>
               Sectigo PositiveSSL certificates, priced in naira. You set one up here, approve it by
               email, then install it on your own server or hosting. Many hosts already give you one
-              free — <Link href="#ssl-faq-heading">check first</Link>.
+              free, so <Link href="#ssl-faq-heading">check first</Link>.
             </p>
           }
           icons={[LockKey, Certificate, EnvelopeSimple]}

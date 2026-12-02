@@ -120,10 +120,10 @@ describe('an SSL line as the cart shows it', () => {
 
   it('words a wildcard and a multi-domain certificate by what they cover', () => {
     expect(coversText('wildcard', 'example.com', 1)).toBe(
-      'Every name one level under example.com — *.example.com, such as www.example.com',
+      'Every name one level under example.com (*.example.com), such as www.example.com',
     )
     expect(coversText('multi', 'www.example.com', 4)).toBe(
-      'www.example.com and up to 3 more names under example.com — you list them when you set it up',
+      'www.example.com and up to 3 more names under example.com, which you list when you set it up',
     )
     expect(coversText('multi', 'example.com', 2)).toMatch(/up to 1 more name under/)
   })

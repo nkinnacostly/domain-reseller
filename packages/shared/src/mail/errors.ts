@@ -151,7 +151,7 @@ export function refusalToApiError(refusal: SqlRefusal): ApiError {
     case 'budget_exceeded':
       return apiError(
         'quota_exceeded',
-        'We have reached our own sending limit for the moment — this is our limit, not your plan’s. Try again after the time in the retry-after header.',
+        'We have reached our own sending limit for the moment. This is our limit, not your plan’s. Try again after the time in the retry-after header.',
         refusal.retryAfter ?? 3600,
       )
     case 'idempotency_conflict':

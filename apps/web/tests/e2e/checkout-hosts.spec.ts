@@ -70,7 +70,7 @@ test.describe('a host per domain at checkout', () => {
     await form.getByRole('checkbox', { name: /checked the spelling/ }).check()
     await form.getByRole('button', { name: /^Pay / }).click()
     await expect(box).toHaveAttribute('aria-invalid', 'true', { timeout: 20_000 })
-    await expect(form).toContainText("ns2.vercel-dnss.com doesn't exist — check the spelling.")
+    await expect(form).toContainText("ns2.vercel-dnss.com doesn't exist. Check the spelling.")
     await expect(box).toBeFocused()
     await expect(page).toHaveURL(/\/app\/checkout$/)
     expect((await axe(page)).violations).toEqual([])

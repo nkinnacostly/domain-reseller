@@ -20,8 +20,8 @@ export async function NameFinderPanel() {
         <p className="mt-1.5 text-sm text-muted-foreground">
           <Link href="/search" className="font-medium text-foreground underline underline-offset-2">
             Search for a name you have in mind
-          </Link>{' '}
-          — every result shows its first-year and renewal price.
+          </Link>
+          . Every result shows its first-year and renewal price.
         </p>
       </div>
     )

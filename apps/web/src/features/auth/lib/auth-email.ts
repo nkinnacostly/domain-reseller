@@ -119,7 +119,7 @@ export function planAuthEmail(payload: AuthEmailPayload, appUrl: string): AuthEm
               href: confirmLink(appUrl, data.token_hash, 'recovery', '/reset-password'),
             },
             footer:
-              "If you didn't ask to reset your password, ignore this email — your password hasn't changed.",
+              "If you didn't ask to reset your password, ignore this email. Your password hasn't changed.",
           }),
         ],
       }
@@ -271,7 +271,7 @@ function planMailAuthEmail(payload: AuthEmailPayload, origin: string): AuthEmail
               href: confirmLink(origin, data.token_hash, 'recovery', '/reset-password'),
             },
             footer:
-              "If you didn't ask to reset your password, ignore this email — your password hasn't changed.",
+              "If you didn't ask to reset your password, ignore this email. Your password hasn't changed.",
           }),
         ],
       }

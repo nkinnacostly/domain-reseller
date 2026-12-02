@@ -10,11 +10,11 @@ import { formatKobo } from '@/features/billing/lib/money'
 const count = new Intl.NumberFormat('en-NG')
 
 export const formatCount = (n: number | null | undefined) =>
-  n === null || n === undefined ? '—' : count.format(n)
+  n === null || n === undefined ? 'Unknown' : count.format(n)
 
 /** Parts per million as a percentage: 43,000 → "4.3%", 523 → "0.052%". */
 export function formatPpm(ppm: number | null | undefined): string {
-  if (ppm === null || ppm === undefined || !Number.isFinite(ppm)) return '—'
+  if (ppm === null || ppm === undefined || !Number.isFinite(ppm)) return 'Unknown'
   const percent = ppm / 10_000
   const digits = percent !== 0 && percent < 0.1 ? 3 : percent < 1 ? 2 : 1
   return `${Number(percent.toFixed(digits))}%`
@@ -31,9 +31,9 @@ const lagos = new Intl.DateTimeFormat('en-GB', {
 
 /** A moment in Lagos time: "6 Oct 2026, 14:05". */
 export function formatWhen(iso: string | null | undefined): string {
-  if (!iso) return '—'
+  if (!iso) return 'Not yet'
   const at = new Date(iso)
-  return Number.isNaN(at.getTime()) ? '—' : lagos.format(at)
+  return Number.isNaN(at.getTime()) ? 'Unknown' : lagos.format(at)
 }
 
 export const STATE_TONE: Record<string, { label: string; tone: Tone }> = {

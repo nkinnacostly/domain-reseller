@@ -7,7 +7,7 @@ import type { EmailStatus } from '@dr/shared/mail'
  */
 export const STATUS_DOCS: Record<EmailStatus, string> = {
   queued:
-    'Accepted and waiting for our sender — now, or at its scheduled_at. It can still be rescheduled or canceled.',
+    'Accepted and waiting for our sender: now, or at its scheduled_at. It can still be rescheduled or canceled.',
   sending: 'Our sender has taken it and is handing it to Amazon SES.',
   sent: 'Amazon SES accepted it for delivery.',
   delivered: 'The recipient’s mail server accepted it.',

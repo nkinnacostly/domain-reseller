@@ -472,7 +472,7 @@ describe('the certificate page', () => {
     expect(term).toHaveTextContent('₦13,500')
     // N8: the price shows what comes after it.
     expect(term).toHaveTextContent(
-      'It never renews by itself: when the subscription ends, buy a new certificate — ₦14,000 at today’s price.',
+      'It never renews by itself: when the subscription ends, buy a new certificate (₦14,000 at today’s price).',
     )
     expect(term).toHaveTextContent('Certificates now last at most 200 days')
     expect(container.textContent).not.toMatch(/valid for (a|one|1) year/i)

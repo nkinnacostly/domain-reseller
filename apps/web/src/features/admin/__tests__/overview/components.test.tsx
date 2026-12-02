@@ -138,7 +138,7 @@ describe('FloatTiles', () => {
       />,
     )
     expect(screen.getByRole('link', { name: /^Balance and runway/ })).toHaveTextContent(
-      'Balance and runway — No balance snapshot on this side yet.',
+      'Balance and runway None No balance snapshot on this side yet.',
     )
   })
 
@@ -150,7 +150,7 @@ describe('FloatTiles', () => {
       />,
     )
     expect(screen.getByRole('link', { name: /^21-day target/ })).toHaveTextContent(
-      '21-day target — Not known until the supplier ledger has been read on this side.',
+      '21-day target Unknown Not known until the supplier ledger has been read on this side.',
     )
   })
 })

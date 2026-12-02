@@ -117,7 +117,7 @@ describe('sales, cash and refunds', () => {
     render(<RevenueReport rows={revenue()} side="test" params={PARAMS} now={NOW} />)
     const region = screen.getByRole('region', { name: 'Sales, cash and refunds' })
     expect(
-      within(region).getByText(/^Test side · 1–3 Oct 2026 · in naira, VAT shown on its own$/),
+      within(region).getByText(/^Test side · 1 to 3 Oct 2026 · in naira, VAT shown on its own$/),
     ).toBeVisible()
     const tiles = region.querySelectorAll('[data-total]')
     expect(tiles).toHaveLength(8)
@@ -221,7 +221,7 @@ describe('margin', () => {
     render(await MarginSection({ side: 'live', params: PARAMS }))
     const region = screen.getByRole('region', { name: 'Margin' })
     expect(region.querySelector('[data-margin-caption]')?.textContent).toBe(
-      "Margin is shown at the rate we charged, and only for lines whose cost is known — matched to DomainNameAPI's ledger, or recorded at checkout. 2 lines sold before costs were recorded are left out.",
+      "Margin is shown at the rate we charged, and only for lines whose cost is known: matched to DomainNameAPI's ledger, or recorded at checkout. 2 lines sold before costs were recorded are left out.",
     )
   })
 
@@ -260,7 +260,7 @@ describe('margin', () => {
     expect(text[1]).toEqual(['2', '0', '₦38,000', 'Not known', 'Not known', 'Not costed'])
     expect(text[2]?.at(-1)).toBe('Recorded at checkout')
     expect(text[3]).toEqual(['1', '1', '₦0', '₦17,000', '-₦17,000', "DomainNameAPI's ledger"])
-    expect(text[4]).toEqual(['5', '5', '₦79,000', '₦84,500', '-₦5,500', '—'])
+    expect(text[4]).toEqual(['5', '5', '₦79,000', '₦84,500', '-₦5,500', ''])
     expect(table.querySelector('[data-margin-row="lost"]')).not.toBeNull()
     // Sold items open their orders over the same dates; the lost row, the ledger.
     const links = within(table).getAllByRole('link')
@@ -395,7 +395,7 @@ describe('MoneyView', () => {
     expect(within(banner).getByRole('heading', { level: 1, name: 'Money' })).toBeVisible()
     expect(
       within(banner).getByText(
-        'Sales, VAT, refunds, fees and margin on the test side, 1–30 Sept 2026, by week.',
+        'Sales, VAT, refunds, fees and margin on the test side, 1 to 30 Sept 2026, by week.',
       ),
     ).toBeVisible()
     expect(within(banner).getByRole('button', { name: 'Test' })).toHaveAttribute(
@@ -426,7 +426,7 @@ describe('MoneyView', () => {
 
   it('words the page in one line, and loads as shapes, not a spinner', () => {
     expect(moneyDescription('live', PARAMS)).toBe(
-      'Sales, VAT, refunds, fees and margin on the live side, 1–3 Oct 2026, by day.',
+      'Sales, VAT, refunds, fees and margin on the live side, 1 to 3 Oct 2026, by day.',
     )
     const { container } = render(<MoneySkeleton />)
     expect(container.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThan(0)

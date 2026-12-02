@@ -224,7 +224,7 @@ export function marginColumns(
     {
       key: 'source',
       header: MARGIN_COLUMNS.source,
-      cell: (row) => (row.kind === 'total' ? '—' : SOURCE_LABEL[row.source]),
+      cell: (row) => (row.kind === 'total' ? '' : SOURCE_LABEL[row.source]),
     },
   ]
   if (withTopup) {

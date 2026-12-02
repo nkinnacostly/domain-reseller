@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const description = `Register a .${tld} domain in naira. ${price}${describeKind(tld, page.facts.isCountryCode)}`
   return pageMetadata({
     // The words people search with: the extension, buying it, Nigeria, naira.
-    title: `Buy a .${tld} domain in Nigeria — naira prices`,
+    title: `Buy a .${tld} domain in Nigeria | Naira prices`,
     description,
     path: `/domains/${tld}`,
   })

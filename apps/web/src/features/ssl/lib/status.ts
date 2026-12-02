@@ -53,7 +53,7 @@ const PROBLEMS: Record<string, string> = {
   CSR_NAME_MISMATCH:
     'The certificate request (CSR) is for a different name. Make a new one for the name this certificate is for.',
   CSR_NOT_WILDCARD:
-    'A wildcard certificate needs a request (CSR) whose name starts with "*." — for example *.example.com.',
+    'A wildcard certificate needs a request (CSR) whose name starts with "*." (for example *.example.com).',
   CSR_INVALID:
     'The certificate authority could not read the request (CSR). Make a new one and paste it whole.',
   APPROVER_INVALID: 'The approval address was not accepted. Choose one from the list.',
@@ -61,7 +61,7 @@ const PROBLEMS: Record<string, string> = {
     'That way of proving control is not available. Choose the approval email.',
   WEB_SERVER_UNSUPPORTED: 'That server type was not accepted. Choose Apache or Microsoft IIS.',
   SSL_INVALID_REQUEST:
-    'The certificate authority’s supplier refused some of the details. Check the contact details — city and state up to 20 characters, postcode up to 10 — and try again.',
+    'The certificate authority’s supplier refused some of the details. Check the contact details (city and state up to 20 characters, postcode up to 10) and try again.',
   SSL_WRONG_STATE:
     'The certificate is not in a state that allows this. Refresh the page; if it stays, contact us.',
   NOT_SUPPORTED:

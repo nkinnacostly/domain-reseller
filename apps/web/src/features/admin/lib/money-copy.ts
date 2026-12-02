@@ -73,7 +73,7 @@ const lines = (count: number) =>
  */
 export function marginCaption(uncostedLines: number): string {
   const first =
-    "Margin is shown at the rate we charged, and only for lines whose cost is known — matched to DomainNameAPI's ledger, or recorded at checkout."
+    "Margin is shown at the rate we charged, and only for lines whose cost is known: matched to DomainNameAPI's ledger, or recorded at checkout."
   if (uncostedLines <= 0) return first
   return `${first} ${lines(uncostedLines)} sold before costs were recorded ${uncostedLines === 1 ? 'is' : 'are'} left out.`
 }

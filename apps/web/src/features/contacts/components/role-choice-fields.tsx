@@ -114,7 +114,7 @@ export function RoleChoiceFields({
               {profiles.map((profile) => (
                 <option key={profile.id} value={profile.id}>
                   {profile.name && profile.name !== profile.label
-                    ? `${profile.label} — ${profile.name}`
+                    ? `${profile.label} (${profile.name})`
                     : profile.label}
                 </option>
               ))}

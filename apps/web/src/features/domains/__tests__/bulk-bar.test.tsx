@@ -409,7 +409,7 @@ describe('the actions (FR-P4, FR-N2)', () => {
     vi.mocked(actions.changeNameserversInBulk).mockResolvedValue({
       data: {
         error: 'Some nameservers need fixing before we can use them.',
-        details: ["ns2.vercel-dns.com doesn't exist — check the spelling."],
+        details: ["ns2.vercel-dns.com doesn't exist. Check the spelling."],
       },
     } as never)
     const user = await open('Nameservers', 'naija.ng', 'getpaid.com')

@@ -104,7 +104,7 @@ function StatusCell({ row, now }: { row: OutboxRow; now: Date }) {
 function WhyCell({ row }: { row: OutboxRow }) {
   const why =
     row.status === 'skipped' ? skipReasonText(row.skipReason) : (row.lastErrorSafe ?? null)
-  if (!why) return <span className="text-muted-foreground">—</span>
+  if (!why) return <span className="text-muted-foreground">None</span>
   return <span className="block max-w-sm text-xs break-words">{why}</span>
 }
 
@@ -177,7 +177,7 @@ export function outboxColumns({
         return offer.why ? (
           <span className="text-xs text-muted-foreground">{offer.why}</span>
         ) : (
-          <span className="text-muted-foreground">—</span>
+          <span className="text-muted-foreground">None</span>
         )
       },
     },

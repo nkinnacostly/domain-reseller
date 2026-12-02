@@ -14,7 +14,7 @@ import { WhoisResult } from '@/features/whois/components/whois-result'
 export const metadata: Metadata = pageMetadata({
   title: 'WHOIS lookup',
   description:
-    'Look up any domain: whether it is registered, its registrar, when it expires, its status codes and nameservers — from the registry’s own public record.',
+    'Look up any domain: whether it is registered, its registrar, when it expires, its status codes and nameservers, from the registry’s own public record.',
   path: '/whois',
 })
 
@@ -39,7 +39,7 @@ export default function WhoisPage({
         <PageHero
           eyebrow="WHOIS lookup"
           title="Look up any domain"
-          intro="Whether it is registered, who it is registered through, when it expires and where it points — straight from the registry’s public record."
+          intro="Whether it is registered, who it is registered through, when it expires and where it points, straight from the registry’s public record."
           icons={[FileMagnifyingGlass, Folders, Globe]}
         >
           <WhoisForm />

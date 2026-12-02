@@ -14,8 +14,8 @@ import { requireAdmin } from '@/features/admin/queries/session'
 
 export const metadata: Metadata = { title: 'SES health' }
 
-/** A share of the quota as a whole percentage, or a dash. */
-const share = (value: number | null) => (value === null ? '—' : `${Math.floor(value * 100)}%`)
+/** A share of the quota as a whole percentage, or "Unknown". */
+const share = (value: number | null) => (value === null ? 'Unknown' : `${Math.floor(value * 100)}%`)
 
 /**
  * The whole SES account (MAIL-SPEC §4.4, §7.8, §11): the 24-hour quota and
@@ -58,7 +58,7 @@ async function Health() {
             label="Send rate"
             value={
               h.quota?.maxSendRate === null || !h.quota
-                ? '—'
+                ? 'Unknown'
                 : `${formatCount(h.quota.maxSendRate)} a second`
             }
             hint="The account’s limit, shared with the shop"

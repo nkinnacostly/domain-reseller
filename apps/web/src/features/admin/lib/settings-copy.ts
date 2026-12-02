@@ -223,7 +223,7 @@ export function hideCopy(provider: string, domains: number | null, side: AdminSi
 export function showCopy(provider: string) {
   return {
     title: `Show ${provider} again?`,
-    body: 'Customers can choose it again — at checkout, on the Nameservers tab and in bulk changes — from the next refresh. A Telegram notice is sent.',
+    body: 'From the next refresh, customers can choose it again at checkout, on the Nameservers tab and in bulk changes. A Telegram notice is sent.',
   }
 }
 

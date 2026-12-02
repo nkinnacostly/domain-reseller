@@ -114,7 +114,7 @@ describe('ResolverViews (FR-D6)', () => {
     render(await ResolverViews({ domain: 'new.ng', expected: VERCEL }))
 
     expect(resolverRow('Cloudflare')).toHaveTextContent(
-      'Not in DNS yet — no nameservers answer for this name',
+      'Not in DNS yet. No nameservers answer for this name',
     )
     expect(resolverRow('Google')).toHaveTextContent('No answer just now')
     expect(resolverRow('Google').querySelector('svg.lucide-circle-dashed')).not.toBeNull()

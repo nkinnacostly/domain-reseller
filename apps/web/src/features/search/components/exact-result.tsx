@@ -22,7 +22,7 @@ function renewalAfter(price: NonNullable<SearchRow['price']>): string {
       : price.renewYears === 1
         ? `each year after ${first}`
         : `after ${first}`
-  return price.renewalIsHigher ? `${when} — higher than the first` : when
+  return price.renewalIsHigher ? `${when} (higher than the first)` : when
 }
 
 /**
@@ -63,7 +63,7 @@ export function ExactResult({ row }: { row: SearchRow }) {
             </span>
             <span className="text-sm text-muted-foreground">
               {firstTermLabel(row.price.registerYears)}
-              {row.price.registerYears > 1 ? ` — ${shortestTermNote(row.tld)}` : ''}
+              {row.price.registerYears > 1 ? ` (${shortestTermNote(row.tld)})` : ''}
             </span>
           </p>
           <p className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -125,7 +125,7 @@ export function ExactResult({ row }: { row: SearchRow }) {
       {row.status === 'restricted' && !refusal ? (
         <p className="mt-4 text-pretty text-muted-foreground">
           This name cannot be registered. The registry reserves it, or it breaks the rules for{' '}
-          {`.${row.tld}`} — most often the minimum length.
+          {`.${row.tld}`} (most often the minimum length).
         </p>
       ) : null}
 

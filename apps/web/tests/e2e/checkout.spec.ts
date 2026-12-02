@@ -186,7 +186,7 @@ test.describe('checkout', () => {
     const refunds = main.getByRole('region', { name: 'Refunds' })
     await expect(refunds.getByText(`${name}.com`)).toBeVisible()
     await expect(refunds).toContainText('Being processed')
-    await expect(refunds).toContainText('Test refund — no money moves.')
+    await expect(refunds).toContainText('Test refund. No money moves.')
     expect((await axe(page)).violations).toEqual([])
 
     await page.goto(`/app/domains/${name}.com`)
@@ -212,7 +212,7 @@ test.describe('checkout', () => {
     await page.getByRole('link', { name: 'Pay (test)' }).click()
 
     await expect(page).toHaveURL(/\/app\/orders\/[0-9a-f-]+\?payment=paid$/)
-    await expect(page.getByText('Paid — registration queued')).toBeVisible()
+    await expect(page.getByText('Paid, registration queued')).toBeVisible()
     await expect(page.getByText('This was a test payment')).toBeVisible()
     await expect(page.getByRole('main')).toContainText(`${name}.com`)
 
@@ -265,6 +265,6 @@ test.describe('checkout', () => {
     await page.goto(forged.toString())
 
     await expect(page).not.toHaveURL(/payment=paid/)
-    await expect(page.getByText('Paid — registration queued')).toHaveCount(0)
+    await expect(page.getByText('Paid, registration queued')).toHaveCount(0)
   })
 })

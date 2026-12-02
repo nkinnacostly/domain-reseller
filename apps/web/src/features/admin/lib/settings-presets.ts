@@ -105,7 +105,7 @@ export function presetHealth(preset: PresetRow): Health {
     }
   }
   if (preset.assignsPerZone) {
-    return { key: 'per_zone', tone: 'neutral', words: 'Per domain — not checked' }
+    return { key: 'per_zone', tone: 'neutral', words: 'Per domain, not checked' }
   }
   if (!preset.lastCheckedAt) return { key: 'unchecked', tone: 'info', words: 'Not checked yet' }
   return { key: 'ok', tone: 'ok', words: 'Answers in public DNS' }
@@ -182,7 +182,7 @@ export function verifiedWords(verifiedAt: string | null, now: Date): string {
   if (!verifiedAt) return 'Never verified'
   const date = formatWatDate(verifiedAt)
   return needsReverify(verifiedAt, now)
-    ? `${date} — over ${REVERIFY_DAYS} days ago: check it against the provider's documentation`
+    ? `${date}, over ${REVERIFY_DAYS} days ago: check it against the provider's documentation`
     : date
 }
 

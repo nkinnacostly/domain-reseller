@@ -61,7 +61,7 @@ describe('TransferLockControl (FR-DS4, SEC-2)', () => {
     renderLock()
     expect(lock()).toBeChecked()
     expect(lock()).toHaveAccessibleDescription(
-      'On — nobody can move this domain to another registrar.',
+      'On. Nobody can move this domain to another registrar.',
     )
   })
 
@@ -95,7 +95,7 @@ describe('TransferLockControl (FR-DS4, SEC-2)', () => {
       />,
     )
     await waitFor(() => expect(lock()).not.toBeChecked())
-    expect(lock()).toHaveAccessibleDescription('Turning off — waiting for the registry')
+    expect(lock()).toHaveAccessibleDescription('Turning off, waiting for the registry')
     expect(screen.getByRole('status')).toHaveTextContent('Sent to the registry.')
   })
 
@@ -151,7 +151,7 @@ describe('TransferLockControl (FR-DS4, SEC-2)', () => {
   it('says when the lock is off', () => {
     renderLock({ locked: false })
     expect(lock()).toHaveAccessibleDescription(
-      'Off — this domain can be moved to another registrar with its transfer code.',
+      'Off. This domain can be moved to another registrar with its transfer code.',
     )
   })
 })
@@ -178,7 +178,7 @@ describe('PrivacyControl (FR-DS3)', () => {
     const user = userEvent.setup()
     renderPrivacy()
     expect(privacy()).toHaveAccessibleDescription(
-      'Off — your details can appear in public lookups (RDAP, formerly WHOIS).',
+      'Off. Your details can appear in public lookups (RDAP, formerly WHOIS).',
     )
     await user.click(privacy())
     expect(actions.setPrivacy).toHaveBeenCalledWith({ domainId: DOMAIN_ID, enabled: true })
@@ -187,13 +187,13 @@ describe('PrivacyControl (FR-DS3)', () => {
   it('shows a change on its way', () => {
     renderPrivacy({ pending: true })
     expect(privacy()).toBeChecked()
-    expect(privacy()).toHaveAccessibleDescription('Turning on — waiting for the registry')
+    expect(privacy()).toHaveAccessibleDescription('Turning on, waiting for the registry')
   })
 
   it('says when it is on', () => {
     renderPrivacy({ enabled: true })
     expect(privacy()).toHaveAccessibleDescription(
-      'On — your name, email and phone are kept out of public lookups.',
+      'On. Your name, email and phone are kept out of public lookups.',
     )
   })
 
@@ -401,7 +401,7 @@ describe('RegistrantForm (FR-DS1, FR-DS2)', () => {
     await user.click(screen.getByRole('button', { name: 'Save registrant' }))
     expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute('aria-invalid', 'true')
-    expect(screen.getByText('Some details need fixing — they’re marked above.')).toBeInTheDocument()
+    expect(screen.getByText('Some details need fixing. They’re marked above.')).toBeInTheDocument()
     // Marked beside the fields — not also reported as a request that failed.
     expect(screen.queryByText('That did not go through. Please try again.')).not.toBeInTheDocument()
   })

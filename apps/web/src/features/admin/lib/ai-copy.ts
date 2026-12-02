@@ -60,10 +60,10 @@ export const IMPACT_INTRO =
   'Each phase is judged against a number the plan named. New domains, delegation, name checks and bulk changes count the side shown.'
 
 export const PHASES = {
-  one: 'Phase 1 — find and point',
-  two: 'Phase 2 — answer and watch',
-  three: 'Phase 3 — the portfolio copilot and AI buyers',
-  five: 'Phase 5 — one assistant on every page',
+  one: 'Phase 1: find and point',
+  two: 'Phase 2: answer and watch',
+  three: 'Phase 3: the portfolio copilot and AI buyers',
+  five: 'Phase 5: one assistant on every page',
 } as const
 
 export const NOT_MEASURED = {
@@ -90,7 +90,7 @@ export const MEASURE = {
 
 /** "3 of 40 paid new domains (8%)". */
 export function shareWords(part: number, whole: number, of: string): string {
-  if (whole === 0) return `None — no ${of} in the last 30 days.`
+  if (whole === 0) return `None. No ${of} in the last 30 days.`
   const share = Math.round((part / whole) * 100)
   return `${part.toLocaleString('en-GB')} of ${whole.toLocaleString('en-GB')} ${of} (${share}%)`
 }
@@ -99,7 +99,7 @@ export function pointedWords(verified: number, registered: number): string {
   if (registered === 0)
     return 'No domains were registered at least 7 days ago in this window. Target 60%.'
   const share = Math.round((verified / registered) * 100)
-  return `${share}% — ${verified} of ${registered} domains registered at least 7 days ago. Target 60%.`
+  return `${share}% (${verified} of ${registered} domains registered at least 7 days ago). Target 60%.`
 }
 
 export function helpWords(answered: number, declined: number, failed: number): string {

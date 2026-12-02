@@ -94,7 +94,7 @@ export function BulkAddSelected({
             <ul className="mt-1.5 space-y-0.5">
               {done.notAdded.map((item) => (
                 <li key={item.domain} className="break-all">
-                  <span className="font-medium">{item.domain}</span> — {item.reason}
+                  <span className="font-medium">{item.domain}</span>: {item.reason}
                 </li>
               ))}
             </ul>

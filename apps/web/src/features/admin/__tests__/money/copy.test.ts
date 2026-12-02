@@ -14,7 +14,7 @@ import {
 describe('the margin caption (§5.2, N9b)', () => {
   it('is the spec’s words, with the count of lines left out', () => {
     expect(marginCaption(3)).toBe(
-      "Margin is shown at the rate we charged, and only for lines whose cost is known — matched to DomainNameAPI's ledger, or recorded at checkout. 3 lines sold before costs were recorded are left out.",
+      "Margin is shown at the rate we charged, and only for lines whose cost is known: matched to DomainNameAPI's ledger, or recorded at checkout. 3 lines sold before costs were recorded are left out.",
     )
   })
 
@@ -27,7 +27,7 @@ describe('the margin caption (§5.2, N9b)', () => {
 
   it('says nothing about lines left out when none are', () => {
     expect(marginCaption(0)).toBe(
-      "Margin is shown at the rate we charged, and only for lines whose cost is known — matched to DomainNameAPI's ledger, or recorded at checkout.",
+      "Margin is shown at the rate we charged, and only for lines whose cost is known: matched to DomainNameAPI's ledger, or recorded at checkout.",
     )
   })
 

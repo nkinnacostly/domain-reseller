@@ -28,8 +28,8 @@ export default function PrivacyPage() {
       icons={[LockKey, UserFocus, EnvelopeSimple]}
       intro={
         <p>
-          How {BUSINESS.product} handles personal data — yours, if you hold an account, and that of
-          the people you email through us — and your rights under the Nigeria Data Protection Act
+          How {BUSINESS.product} handles personal data (yours, if you hold an account, and that of
+          the people you email through us) and your rights under the Nigeria Data Protection Act
           2023.
         </p>
       }
@@ -64,7 +64,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Your business:</strong> its name, website, what you will send and roughly how
-            much — what we review an account by.
+            much (what we review an account by).
           </li>
           <li>
             <strong>Your team:</strong> the people you add or invite, their email addresses and
@@ -76,7 +76,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Your account’s security log:</strong> keys created or revoked, members added,
-            domains removed — and who did it.
+            domains removed, and who did it.
           </li>
           <li>
             <strong>Payments, once paid plans open:</strong> your plan, and each payment’s amount
@@ -116,22 +116,22 @@ export default function PrivacyPage() {
       <LegalSection id="why" title="Why we use it">
         <ul>
           <li>
-            <strong>To run your account and send your email</strong> — necessary to perform our
+            <strong>To run your account and send your email</strong>: necessary to perform our
             contract with you.
           </li>
           <li>
-            <strong>To email you about your account</strong> — invitations, sending limits reached,
-            payments not received, webhooks turned off and sending paused — necessary to perform our
+            <strong>To email you about your account</strong> (invitations, sending limits reached,
+            payments not received, webhooks turned off and sending paused): necessary to perform our
             contract with you, so these emails cannot be switched off. An invitation goes to the
             person invited; payment emails to the account’s owner; the rest to its owner and admins.
             They come from no-reply@notify.mydomainshub.com, through the same Amazon SES account.
           </li>
           <li>
-            <strong>To review accounts, and to stop spam, phishing and abuse</strong> — our
+            <strong>To review accounts, and to stop spam, phishing and abuse</strong>: our
             legitimate interest in protecting recipients, other customers and the service.
           </li>
           <li>
-            <strong>To take payments and keep tax records</strong> — contract and legal obligation.
+            <strong>To take payments and keep tax records</strong>: contract and legal obligation.
           </li>
         </ul>
         <p>We do not sell personal data or use it for advertising.</p>
@@ -159,10 +159,10 @@ export default function PrivacyPage() {
 
       <LegalSection id="share" title="Who receives it">
         <p>
-          The companies whose services we use to run Mail — Amazon Web Services for sending,
-          Supabase for our database, and others — are listed, with what each receives and where, on
-          the <Link href="/legal/sub-processors">sub-processors</Link> page. We share personal data
-          with authorities only where the law or a court order requires it.
+          The companies whose services we use to run Mail (Amazon Web Services for sending, Supabase
+          for our database, and others) are listed, with what each receives and where, on the{' '}
+          <Link href="/legal/sub-processors">sub-processors</Link> page. We share personal data with
+          authorities only where the law or a court order requires it.
         </p>
       </LegalSection>
 
@@ -176,7 +176,7 @@ export default function PrivacyPage() {
 
       <LegalSection id="cookies" title="Cookies">
         <p>
-          Only the cookies that keep you signed in (their names start <code>sb-</code>) — none for
+          Only the cookies that keep you signed in (their names start <code>sb-</code>), none for
           analytics or advertising. Your light or dark theme is kept in your browser’s own storage,
           not a cookie.
         </p>

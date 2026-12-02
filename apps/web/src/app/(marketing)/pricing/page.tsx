@@ -34,7 +34,7 @@ const PARTS = [
   {
     icon: Bank,
     title: 'The registry fee',
-    body: 'What the registry charges to hold the name — Verisign for .com, Public Interest Registry for .org, and so on. It is the bulk of what you pay.',
+    body: 'What the registry charges to hold the name: Verisign for .com, Public Interest Registry for .org, and so on. It is the bulk of what you pay.',
   },
   {
     icon: Handshake,
@@ -126,7 +126,7 @@ export default async function PricingPage() {
                 What makes up the price
               </h2>
               <p className="mt-4 text-pretty text-muted-foreground">
-                Four things, and nothing else from us — no setup fee, no admin fee. Flutterwave,
+                Four things, and nothing else from us: no setup fee, no admin fee. Flutterwave,
                 which takes the payment, adds its own processing fee on its payment page.
               </p>
             </div>
@@ -176,13 +176,13 @@ export default async function PricingPage() {
 
           <p className="mt-10 max-w-2xl text-pretty text-sm/6 text-muted-foreground">
             Recovering an expired domain after the grace period costs considerably more than a
-            renewal — registries set that fee themselves and it varies by extension, so we quote it
+            renewal. Registries set that fee themselves and it varies by extension, so we quote it
             at the time. Renewing on time always costs less.
           </p>
           {cheapestCertificate ? (
             <p className="mt-4 max-w-2xl text-pretty text-sm/6 text-muted-foreground">
               <strong className="font-semibold text-foreground">SSL certificates</strong> are priced
-              the same way — the supplier’s dollar price at this rate, plus the same flat margin —
+              the same way (the supplier’s dollar price at this rate, plus the same flat margin),
               from {formatNaira(cheapestCertificate)} for a one-year subscription.{' '}
               <Link href="/ssl" className="font-medium text-brand-ink underline underline-offset-4">
                 See SSL certificates

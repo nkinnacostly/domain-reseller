@@ -269,7 +269,7 @@ describe('top-ups', () => {
     expect(within(table).getByText('Record what it cost')).toBeInTheDocument()
     expect(within(table).getByText('Correct')).toBeInTheDocument()
     // The corrected record stays in history, marked.
-    expect(within(table).getByText('Yes — 1 earlier record')).toBeInTheDocument()
+    expect(within(table).getByText('Yes, 1 earlier record')).toBeInTheDocument()
     expect(within(table).getByText(/GTB-0041/)).toBeInTheDocument()
   })
 

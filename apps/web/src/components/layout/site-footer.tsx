@@ -77,7 +77,7 @@ async function CopyrightYear() {
   'use cache'
   cacheLife('days')
   const year = new Date().getFullYear()
-  return <>{year > LAUNCH_YEAR ? `${LAUNCH_YEAR}–${year}` : LAUNCH_YEAR}</>
+  return <>{year > LAUNCH_YEAR ? `${LAUNCH_YEAR} to ${year}` : LAUNCH_YEAR}</>
 }
 
 /**
@@ -134,7 +134,7 @@ export function SiteFooter() {
           <p className="max-w-3xl text-pretty text-xs/5 text-footer-muted-foreground">
             {/* CMP-1 / CMP-3 — name the sponsoring registrar; never claim accreditation
                 ourselves. The registrar is verified for .com only (lib/business.ts). */}
-            {BRAND_NAME} is operated by {BUSINESS.operator}, an authorised reseller — not itself
+            {BRAND_NAME} is operated by {BUSINESS.operator}, an authorised reseller, not itself
             ICANN-accredited. .com registrations are sponsored by {SPONSORING_REGISTRAR.name}, an
             ICANN-accredited registrar; every domain&apos;s registrar is named in its public
             registration record. Your rights and responsibilities as a registrant are set out in the{' '}

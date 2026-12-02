@@ -53,7 +53,7 @@ export function ContactRoles({
       </summary>
       <p className="mt-2 text-pretty text-sm/6 text-muted-foreground">
         Unless you choose someone else, the registrant is also the administrative, technical and
-        billing contact. One choice for every domain in this order — change them later from each
+        billing contact. One choice for every domain in this order. Change them later from each
         domain’s Contacts tab.
       </p>
 

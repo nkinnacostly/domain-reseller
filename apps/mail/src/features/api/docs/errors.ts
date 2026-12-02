@@ -19,7 +19,7 @@ export const ERROR_DOCS: Record<ApiErrorName, { when: string; next: string }> = 
     next: 'Use a key with the access it needs, or the right from address. In the sandbox, send to your own members. For a new account, try again in a few minutes.',
   },
   not_found: {
-    when: 'Nothing with that id belongs to this account — or the path does not exist.',
+    when: 'Nothing with that id belongs to this account, or the path does not exist.',
     next: 'Check the id and that the key is this account’s.',
   },
   rate_limited: {
@@ -27,7 +27,7 @@ export const ERROR_DOCS: Record<ApiErrorName, { when: string; next: string }> = 
     next: 'Wait for the seconds in retry-after, then send again.',
   },
   quota_exceeded: {
-    when: 'The account has reached its plan’s cap for the day or the month (Lagos time) — or, rarely, our own shared sending limit; the message says which.',
+    when: 'The account has reached its plan’s cap for the day or the month (Lagos time) or, rarely, our own shared sending limit. The message says which.',
     next: 'Wait for the seconds in retry-after, or move to a larger plan.',
   },
   domain_not_verified: {

@@ -20,7 +20,7 @@ type SectionProps = {
 const FAILURE_COPY: Record<Extract<AvailabilityOutcome, { ok: false }>['reason'], string> = {
   'rate-limited': 'A lot of people are searching right now. Give it a few seconds and try again.',
   unavailable:
-    "We couldn't reach the registry just now. Your search is fine — try it again in a moment.",
+    "We couldn't reach the registry just now. Your search is fine. Try it again in a moment.",
 }
 
 function CheckFailed({ reason, query }: { reason: keyof typeof FAILURE_COPY; query: string }) {

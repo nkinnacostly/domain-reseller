@@ -127,7 +127,7 @@ export const placeOrder = authAction
     const { lines, certificates, totals } = cart
     if (totals.needsAcknowledgement || totals.unavailableCount > 0) {
       return {
-        error: 'Your cart needs a look before checkout — some prices or extensions changed.',
+        error: 'Your cart needs a look before checkout. Some prices or extensions changed.',
       }
     }
     if (totals.totalKobo !== parsedInput.expectedTotalKobo) {

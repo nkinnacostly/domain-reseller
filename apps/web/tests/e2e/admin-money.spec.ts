@@ -28,7 +28,7 @@ import {
  */
 
 const CAPTION =
-  "Margin is shown at the rate we charged, and only for lines whose cost is known — matched to DomainNameAPI's ledger, or recorded at checkout."
+  "Margin is shown at the rate we charged, and only for lines whose cost is known: matched to DomainNameAPI's ledger, or recorded at checkout."
 
 const LAGOS_DAY = new Intl.DateTimeFormat('en-CA', {
   year: 'numeric',

@@ -107,7 +107,7 @@ function IncidentCard({ incident, admin }: { incident: IncidentRow; admin: Admin
             value: incident.providerReference ? (
               <CopyValue value={incident.providerReference} label="charge id" />
             ) : (
-              '—'
+              'None'
             ),
           },
           { label: 'Noted', value: formatWat(incident.createdAt) },

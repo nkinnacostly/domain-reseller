@@ -5,15 +5,15 @@
 const MESSAGES: Record<string, string> = {
   invalid_credentials: "That email and password don't match an account. Check both and try again.",
   email_not_confirmed:
-    'Confirm your email first — open the link we sent you, then sign in. It can take a minute to arrive.',
+    'Confirm your email first. Open the link we sent you, then sign in. It can take a minute to arrive.',
   over_email_send_rate_limit:
     "We've sent several emails to this address already. Wait a few minutes before asking for another.",
   over_request_rate_limit: 'Too many attempts in a short time. Wait a minute, then try again.',
   weak_password:
-    'Choose a stronger password — longer, and not one you have used on another website.',
+    'Choose a stronger password: longer, and not one you have used on another website.',
   same_password: "That's your current password. Choose a new one.",
   mfa_verification_failed:
-    "That code didn't work. Codes change every 30 seconds — enter the newest one from your app.",
+    "That code didn't work. Codes change every 30 seconds. Enter the newest one from your app.",
   mfa_challenge_expired: 'That code expired. Enter the newest one from your app.',
   user_banned: 'This account has been suspended. Contact support and we will explain why.',
   signup_disabled: 'New sign-ups are paused right now. Please try again later.',

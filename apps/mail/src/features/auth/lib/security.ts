@@ -56,7 +56,7 @@ const holdFormat = new Intl.DateTimeFormat('en-NG', {
 })
 
 export function describeHold(until: Date): string {
-  return `For your security, two-factor changes are paused for ${RESET_HOLD_HOURS} hours after a password reset — until ${holdFormat.format(until)}.`
+  return `For your security, two-factor changes are paused for ${RESET_HOLD_HOURS} hours after a password reset, until ${holdFormat.format(until)}.`
 }
 
 export const NEEDS_STRONG_SIGN_IN =

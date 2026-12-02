@@ -64,12 +64,12 @@ export async function DomainPage({
           region: env.MAIL_SES_REGION ?? 'eu-west-2',
         })
   const facts: [string, string][] = [
-    ['Added', formatWhen(domain.createdAt) ?? '—'],
+    ['Added', formatWhen(domain.createdAt) ?? 'Unknown'],
     ...(domain.verifiedAt
-      ? [['Verified', formatWhen(domain.verifiedAt) ?? '—'] as [string, string]]
+      ? [['Verified', formatWhen(domain.verifiedAt) ?? 'Unknown'] as [string, string]]
       : []),
     ...(domain.status === 'pending' && domain.deadline
-      ? [['To verify by', formatWhen(domain.deadline) ?? '—'] as [string, string]]
+      ? [['To verify by', formatWhen(domain.deadline) ?? 'Unknown'] as [string, string]]
       : []),
     ['Last checked', formatWhen(domain.lastCheckedAt) ?? 'Not yet'],
   ]

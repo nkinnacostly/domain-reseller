@@ -298,7 +298,7 @@ describe('placeTransfer — nothing is created or charged when a check fails', (
 
   it('refuses what is not a domain', async () => {
     expect((await placeTransfer({ ...INPUT, domain: 'getpaid' }))?.data).toEqual({
-      error: 'Include the extension — for example getpaid.com, not just getpaid.',
+      error: 'Include the extension (for example getpaid.com, not just getpaid).',
     })
     nothingCreated()
   })

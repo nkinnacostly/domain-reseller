@@ -48,7 +48,7 @@ export function LookalikeWarning({
     return (
       <p className={cn('flex items-start gap-1.5 text-pretty text-xs text-foreground', className)}>
         <TriangleAlert className="mt-px size-3.5 shrink-0" aria-hidden="true" />
-        Can pass for “{lookalike.latin}” — written in {lookalike.script} letters that look Latin
+        Can pass for “{lookalike.latin}”, written in {lookalike.script} letters that look Latin
       </p>
     )
   }
@@ -63,7 +63,7 @@ export function LookalikeWarning({
       <span>
         <strong className="font-medium">Looks like “{lookalike.latin}”.</strong> {readable} is
         written in {lookalike.script} letters that look like Latin ones, so people can mistake it
-        for {lookalike.latin} — or for a site that uses that name.
+        for {lookalike.latin}, or for a site that uses that name.
       </span>
     </p>
   )

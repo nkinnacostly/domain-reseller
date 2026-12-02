@@ -28,7 +28,7 @@ export function sideFor(
   return admin.testOnly ? 'test' : parseSide(cookie)
 }
 
-export const TEST_SIDE_BANNER = 'Showing test-mode records — no real money'
+export const TEST_SIDE_BANNER = 'Showing test-mode records. No real money.'
 export const TEST_ADMIN_BANNER =
   "Test administrator: live records and customers' details are hidden, and live actions are refused."
 

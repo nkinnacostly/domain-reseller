@@ -116,7 +116,7 @@ export function heldBecause(
     return `Over the ${naira(limits.singleKobo)} automatic limit per refund`
   }
   if (code === 'OVER_DAILY_LIMIT') {
-    return `Over the ${naira(limits.dailyKobo)} daily automatic limit — ${naira(sent24hKobo)} already sent in the last 24 hours`
+    return `Over the ${naira(limits.dailyKobo)} daily automatic limit (${naira(sent24hKobo)} already sent in the last 24 hours)`
   }
   return null
 }
@@ -163,9 +163,9 @@ export const CANCEL_NOTE_MAX = 300
 
 export const CANCEL_COPY = {
   title: 'Cancel this refund?',
-  body: "Use this only when we won't send this money back — for example, the customer's bank reversed the charge (a chargeback), so the money returned without us. If we sent it from the Flutterwave dashboard, use Record a Flutterwave refund instead. If the domain turned out to be registered, retry the registration job: that records it and cancels the refund.",
+  body: "Use this only when we won't send this money back. For example, the customer's bank reversed the charge (a chargeback), so the money returned without us. If we sent it from the Flutterwave dashboard, use Record a Flutterwave refund instead. If the domain turned out to be registered, retry the registration job: that records it and cancels the refund.",
   noteLabel: 'What happened',
-  confirmLabel: 'Cancel refund — nothing sent',
+  confirmLabel: 'Cancel refund (nothing sent)',
   cancelLabel: 'Keep refund',
   success: 'Cancelled. Nothing was sent.',
 } as const
@@ -203,11 +203,11 @@ const STATE_WORDS: Record<AdminFlwRefundCheck['state'], string> = {
   failed: 'failed',
 }
 
-/** "Flutterwave refund 123: ₦19,672.50 on charge 456, completed — matches this refund". */
+/** "Flutterwave refund 123: ₦19,672.50 on charge 456, completed (matches this refund)". */
 export function checkSummary(check: AdminFlwRefundCheck, matches: boolean, target: string): string {
   const charge = check.transactionId ? `on charge ${check.transactionId}` : 'on an unknown charge'
   const head = `Flutterwave refund ${check.flwRefundId}: ${naira(check.amountKobo)} ${charge}, ${STATE_WORDS[check.state]}`
-  return matches ? `${head} — matches this ${target}` : head
+  return matches ? `${head} (matches this ${target})` : head
 }
 
 /** Each way a check does not match, in words. */

@@ -36,8 +36,8 @@ export function toSslOffers(products: readonly SslPricing[]): SslOffer[] {
           kind === 'wildcard'
             ? 'Every name one level under your domain: *.example.com covers www.example.com, shop.example.com and the rest.'
             : kind === 'multi'
-              ? `Up to ${product.includedNames} names under one domain — example.com, www.example.com, shop.example.com and so on.`
-              : 'One name — example.com, or www.example.com, or shop.example.com.',
+              ? `Up to ${product.includedNames} names under one domain: example.com, www.example.com, shop.example.com and so on.`
+              : 'One name: example.com, or www.example.com, or shop.example.com.',
         nameLabel:
           kind === 'wildcard'
             ? 'Your domain'

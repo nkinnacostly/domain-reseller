@@ -71,7 +71,7 @@ describe('search_domains', () => {
     expect(checkAvailability).toHaveBeenCalledWith(['getpaid'], ['ng', 'com'], 'normal')
     expect(answer.isError).toBeUndefined()
     expect(answer.text).toMatch(
-      /getpaid\.ng: available — ₦[\d,]+ for the first year, then ₦[\d,]+ a year/,
+      /getpaid\.ng: available, ₦[\d,]+ for the first year, then ₦[\d,]+ a year/,
     )
     expect(answer.text).toContain('getpaid.com: taken')
     expect(answer.text).toContain('before VAT (7.5%)')

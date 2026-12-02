@@ -193,7 +193,7 @@ describe('updatePricingSettings', () => {
 describe('activateFxRate', () => {
   it('words the wrapper’s refusals: too old, a newer rate active, no longer held', async () => {
     for (const [code, words] of [
-      ['RATE_TOO_OLD', 'Too old to activate — the daily job will fetch a fresh one.'],
+      ['RATE_TOO_OLD', 'Too old to activate. The daily job will fetch a fresh one.'],
       ['NEWER_RATE_ACTIVE', 'A newer rate is already active. Reject this one.'],
       ['NOT_PENDING', 'This rate is no longer waiting for review.'],
       ['TEST_ADMIN', "Test administrators can't do this on live records."],

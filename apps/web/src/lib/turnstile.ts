@@ -110,7 +110,7 @@ export const HUMAN_CHECK_REFUSED = "We couldn't confirm you're a person. Try aga
 export const HUMAN_CHECK_MISSING =
   'Finish the “Verify you are human” check first: tick its box if you see one, or reload the page if none appears.'
 export const HUMAN_CHECK_UNANSWERED =
-  "We couldn't confirm you're a person just now — the check didn't answer. Try again in a moment."
+  "We couldn't confirm you're a person just now. The check didn't answer. Try again in a moment."
 
 /** What to tell someone whose check did not pass. */
 export function humanCheckError(check: Extract<HumanCheck, { ok: false }>): string {

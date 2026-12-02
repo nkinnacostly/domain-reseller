@@ -121,7 +121,7 @@ test.describe('transfers in', () => {
     const form = await fillTransfer(page, 'GOOD-e2e-code')
     const orderId = await payAndReturn(page, form)
 
-    await expect(page.getByText('Paid — transfer queued')).toBeVisible()
+    await expect(page.getByText('Paid, transfer queued')).toBeVisible()
     await expect(main.getByRole('heading', { name: 'Transfer', exact: true })).toBeVisible()
     await expect(main.getByText('About transfers')).toBeVisible()
     const line = main.locator('[data-line-status]')
@@ -154,7 +154,7 @@ test.describe('transfers in', () => {
     await page.goto(`/app/domains/${domain}/activity`)
     await expect(main).toContainText('Transfer request sent to the registry')
     await expect(main).toContainText(
-      'Transferred into the registrar’s test system — expires 30 November 2027',
+      'Transferred into the registrar’s test system, expires 30 November 2027',
     )
 
     await page.goto('/app/orders')
@@ -207,7 +207,7 @@ test.describe('transfers in', () => {
     )
     const refunds = main.getByRole('region', { name: 'Refunds' })
     await expect(refunds.getByText(`Transfer of ${domain}`)).toBeVisible()
-    await expect(refunds).toContainText('Test refund — no money moves.')
+    await expect(refunds).toContainText('Test refund. No money moves.')
     expect((await axe(page)).violations).toEqual([])
 
     await page.goto(`/app/domains/${domain}`)

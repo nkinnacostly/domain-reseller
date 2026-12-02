@@ -94,7 +94,7 @@ function cut(text: string): string {
 
 /** Kobo and cents read as money; a time as Lagos time; the rest as written. */
 function scalar(key: string, value: unknown): string {
-  if (value === null || value === undefined) return '—'
+  if (value === null || value === undefined) return 'None'
   if (typeof value === 'boolean') return value ? 'yes' : 'no'
   if (typeof value === 'number') {
     const name = normalise(key)

@@ -45,7 +45,7 @@ describe('canStartTransfer (FR-T1)', () => {
   it('refuses a name nobody holds, and an extension we do not take', () => {
     expect(canStartTransfer(verdictFor({ kind: 'not-found' }))).toEqual({
       ok: false,
-      reason: expect.stringMatching(/you can register it instead/),
+      reason: expect.stringMatching(/You can register it instead/),
     })
     expect(canStartTransfer(verdictFor(null, 'not-offered'))).toEqual({
       ok: false,

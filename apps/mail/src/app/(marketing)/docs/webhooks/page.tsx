@@ -38,8 +38,8 @@ export default function WebhooksPage() {
       icons={[Bell, ShareNetwork, PlugsConnected]}
       intro={
         <p>
-          Events sent to your own server as they happen — an email delivered, bounced or marked as
-          spam, a domain verified — each one signed, so you can tell it came from us.
+          Events sent to your own server as they happen (an email delivered, bounced or marked as
+          spam, a domain verified), each one signed, so you can tell it came from us.
         </p>
       }
     >
@@ -73,7 +73,7 @@ export default function WebhooksPage() {
           rows={WEBHOOK_EVENT_ORDER.map((event) => [
             <code key="event">{event}</code>,
             WEBHOOK_EVENT_DOCS[event].when,
-            WEBHOOK_EVENT_DOCS[event].extra ?? '—',
+            WEBHOOK_EVENT_DOCS[event].extra ?? 'None',
           ])}
         />
         <p>
@@ -152,7 +152,7 @@ export default function WebhooksPage() {
           </li>
           <li>
             Join <code>webhook-id</code>, <code>webhook-timestamp</code> and the raw body with dots:{' '}
-            <code>id.timestamp.body</code>. Use the body exactly as it arrived — JSON parsed and
+            <code>id.timestamp.body</code>. Use the body exactly as it arrived. JSON parsed and
             written out again will not match.
           </li>
           <li>Sign that with HMAC-SHA256 and the key, and base64 the result.</li>
@@ -185,8 +185,8 @@ export default function WebhooksPage() {
         <ul>
           <li>
             Answer with any <strong>2xx</strong> within {WEBHOOK_TIMEOUT_SECONDS} seconds. Do slow
-            work after you answer. Anything else — a 3xx, 4xx or 5xx, no answer, or a certificate we
-            cannot check — counts as a failure.
+            work after you answer. Anything else (a 3xx, 4xx or 5xx, no answer, or a certificate we
+            cannot check) counts as a failure.
           </li>
           <li>
             A failed delivery is tried again after 30 seconds, then 2, 8 and 32 minutes, then about

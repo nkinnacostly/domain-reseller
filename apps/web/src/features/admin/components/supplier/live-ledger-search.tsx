@@ -147,7 +147,7 @@ export function LiveLedgerSearch() {
           <p role="status" className="text-sm text-muted-foreground">
             {total === 0
               ? LIVE_LEDGER.empty
-              : `${total} ${total === 1 ? 'entry' : 'entries'} on the ${page.data.side} side; showing ${skip + 1}–${skip + page.data.items.length}.`}{' '}
+              : `${total} ${total === 1 ? 'entry' : 'entries'} on the ${page.data.side} side; showing ${skip + 1} to ${skip + page.data.items.length}.`}{' '}
             Read {formatWat(page.data.readAt)} · audit entry #{page.auditId}
           </p>
           {page.data.items.length > 0 ? (
@@ -159,7 +159,7 @@ export function LiveLedgerSearch() {
                 >
                   <div className="min-w-0">
                     <p className="font-medium break-all text-foreground">
-                      {item.description || '—'}
+                      {item.description || 'No description'}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {formatWat(item.occurredAt)} · {kindLabel(item)}

@@ -43,7 +43,7 @@ describe('refund copy (FR-R3)', () => {
 
   it('says a test refund moves no money', () => {
     expect(refundDetail({ state: 'refunded', refundedAt: null, testMode: true }, format)).toBe(
-      'Test refund — no money moves.',
+      'Test refund. No money moves.',
     )
   })
 

@@ -55,7 +55,7 @@ export default function RegistrantRightsPage() {
             <strong>
               Instructions for registering, managing, transferring, renewing and restoring
             </strong>{' '}
-            your domain — in the help centre and the registration agreement.
+            your domain: in the help centre and the registration agreement.
           </li>
           <li>
             <strong>No false advertising or deceptive practices</strong>, including hidden fees or

@@ -284,10 +284,10 @@ describe('format', () => {
     expect(formatWatTime(at)).toBe('14:05 WAT')
     expect(formatWatDate('2026-10-02T23:30:00Z')).toBe('3 Oct 2026')
     expect(formatWat('2026-01-15T23:00:00Z')).toBe('16 Jan 2026, 00:00 WAT')
-    expect(formatWat(null)).toBe('—')
-    expect(formatWat('not a date')).toBe('—')
-    expect(formatWatTime(undefined)).toBe('—')
-    expect(formatWatDate('')).toBe('—')
+    expect(formatWat(null)).toBe('None')
+    expect(formatWat('not a date')).toBe('None')
+    expect(formatWatTime(undefined)).toBe('None')
+    expect(formatWatDate('')).toBe('None')
   })
 
   it('says how long ago, and how long until', () => {
@@ -299,13 +299,13 @@ describe('format', () => {
     expect(ago('2026-09-29T12:00:00Z', now)).toBe('4 days ago')
     expect(ago('2026-10-05T12:00:00Z', now)).toBe('in 2 days')
     expect(ago('2026-10-03T12:00:20Z', now)).toBe('in under a minute')
-    expect(ago(null, now)).toBe('—')
+    expect(ago(null, now)).toBe('None')
   })
 
   it('writes dollars from integer cents', () => {
     expect(formatUsd(4338)).toBe('$43.38')
     expect(formatUsd(0)).toBe('$0.00')
-    expect(formatUsd(null)).toBe('—')
+    expect(formatUsd(null)).toBe('None')
   })
 
   // One table for both: admin.sql check 35 runs these rows through
@@ -322,21 +322,21 @@ describe('format', () => {
 
   it('shows no address as a dash, where SQL answers null', () => {
     expect(ADMIN_SQL).toContain('when p_email is null then null')
-    expect(maskEmail(null)).toBe('—')
-    expect(maskEmail(undefined)).toBe('—')
+    expect(maskEmail(null)).toBe('None')
+    expect(maskEmail(undefined)).toBe('None')
   })
 
   it('masks a phone to its last three digits', () => {
     expect(maskPhone('+234 803 123 4567')).toBe('•••• 567')
     expect(maskPhone('12')).toBe('••••')
-    expect(maskPhone(undefined)).toBe('—')
+    expect(maskPhone(undefined)).toBe('None')
   })
 
   it('shortens ids and counts', () => {
     expect(shortId('0f0e0d0c-0b0a-4908-8706-050403020100')).toBe('0f0e0d0c')
-    expect(shortId(null)).toBe('—')
+    expect(shortId(null)).toBe('None')
     expect(formatCount(12345.4)).toBe('12,345')
-    expect(formatCount(undefined)).toBe('—')
+    expect(formatCount(undefined)).toBe('None')
   })
 })
 
@@ -449,7 +449,7 @@ describe('labels and tones', () => {
     expect(labelFor(JOB_KIND_LABEL, 'register_domain')).toBe('Registration')
     expect(labelFor(ROLE_LABEL, 'auditor')).toBe('auditor')
     expect(labelFor(REFUND_STATUS_LABEL, 'brand_new_state')).toBe('brand new state')
-    expect(labelFor(REFUND_STATUS_LABEL, null)).toBe('—')
+    expect(labelFor(REFUND_STATUS_LABEL, null)).toBe('None')
   })
 
   it('tones states from the status tokens only (S2)', () => {
@@ -513,7 +513,7 @@ describe('playbook (DEPLOY §6)', () => {
     expect(playbookFor('FLW_HTTP_400').offers).toEqual(['retry_refund'])
     expect(playbookFor('SOMETHING_NEW')).toBe(NO_PLAYBOOK)
     expect(playbookFor(null).meaning).toBe(
-      'No playbook entry — read the job’s supplier calls first.',
+      'No playbook entry. Read the job’s supplier calls first.',
     )
   })
 })
@@ -530,7 +530,7 @@ describe('side', () => {
   it('words the banner', () => {
     expect(sideBanner({ testOnly: false }, 'live')).toBeNull()
     expect(sideBanner({ testOnly: false }, 'test')).toBe(TEST_SIDE_BANNER)
-    expect(TEST_SIDE_BANNER).toBe('Showing test-mode records — no real money')
+    expect(TEST_SIDE_BANNER).toBe('Showing test-mode records. No real money.')
     expect(sideBanner({ testOnly: true }, 'test')).toBe(TEST_ADMIN_BANNER)
   })
 

@@ -20,33 +20,33 @@ export function describeEvent(type: string, payload: Record<string, unknown>): s
     case 'registration_failed':
       return `Registration failed: ${failureReason(payload.code as string | undefined)}`
     case 'registration_delayed':
-      return 'Registration delayed — waiting on the registry'
+      return 'Registration delayed, waiting on the registry'
     case 'renewal_paid':
       return `Renewal for ${yearsText(payload.years)} paid for in order ${payload.order_number ?? ''}`.trim()
     case 'renewed': {
       const where = payload.sandbox ? ' in the registrar’s test system' : ''
       return typeof payload.to === 'string'
-        ? `Renewed for ${yearsText(payload.years)}${where} — now expires ${dateFormat.format(new Date(payload.to))}`
+        ? `Renewed for ${yearsText(payload.years)}${where}, now expires ${dateFormat.format(new Date(payload.to))}`
         : `Renewed for ${yearsText(payload.years)}${where}`
     }
     case 'renewal_failed':
       return `Renewal failed: ${failureReason(payload.code as string | undefined)}`
     case 'renewal_delayed':
-      return 'Renewal delayed — waiting on the registry'
+      return 'Renewal delayed, waiting on the registry'
     case 'transfer_submitted':
-      return 'Transfer request sent to the registry — waiting on the current registrar'
+      return 'Transfer request sent to the registry, waiting on the current registrar'
     case 'transferred_in': {
       const done = payload.sandbox
         ? 'Transferred into the registrar’s test system'
         : 'Transferred in'
       return typeof payload.expires_at === 'string'
-        ? `${done} — expires ${dateFormat.format(new Date(payload.expires_at))}`
+        ? `${done}, expires ${dateFormat.format(new Date(payload.expires_at))}`
         : done
     }
     case 'transfer_failed':
       return `Transfer failed: ${failureReason(payload.code as string | undefined)}`
     case 'transfer_delayed':
-      return 'Transfer delayed — waiting on the registry'
+      return 'Transfer delayed, waiting on the registry'
     case 'nameservers_requested':
       return `Nameserver change requested: ${list(payload.after)}`
     case 'nameservers_applied':
@@ -54,7 +54,7 @@ export function describeEvent(type: string, payload: Record<string, unknown>): s
     case 'nameservers_rejected':
       return `Nameservers refused by the registry: ${list(payload.requested)}`
     case 'nameservers_delayed':
-      return 'Nameserver change delayed — waiting on the registry'
+      return 'Nameserver change delayed, waiting on the registry'
     case 'nameservers_not_applied':
       return 'Nameserver change not applied'
     case 'nameservers_synced':
@@ -92,7 +92,7 @@ function describeSettingEvent(type: string, payload: Record<string, unknown>): s
     case 'transfer_lock_rejected':
       return `Transfer lock change refused by the registry: ${reason()}`
     case 'transfer_lock_delayed':
-      return 'Transfer lock change delayed — waiting on the registry'
+      return 'Transfer lock change delayed, waiting on the registry'
     case 'transfer_lock_not_applied':
       return 'Transfer lock change not applied'
     case 'privacy_requested':
@@ -102,7 +102,7 @@ function describeSettingEvent(type: string, payload: Record<string, unknown>): s
     case 'privacy_rejected':
       return `Contact privacy change refused by the registry: ${reason()}`
     case 'privacy_delayed':
-      return 'Contact privacy change delayed — waiting on the registry'
+      return 'Contact privacy change delayed, waiting on the registry'
     case 'privacy_not_applied':
       return 'Contact privacy change not applied'
     // One job applies the registrant and the other three roles together
@@ -119,7 +119,7 @@ function describeSettingEvent(type: string, payload: Record<string, unknown>): s
     case 'contacts_rejected':
       return `Contact change refused by the registry: ${reason()}`
     case 'contacts_delayed':
-      return 'Contact change delayed — waiting on the registry'
+      return 'Contact change delayed, waiting on the registry'
     case 'contacts_not_applied':
       return 'Contact change not applied'
     case 'auth_code_revealed':

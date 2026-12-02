@@ -56,7 +56,7 @@ export function RevertNameservers({
       {data && 'ok' in data ? (
         <FormMessage tone="success">
           {data.unchanged
-            ? 'Those are already the nameservers on file — nothing to change.'
+            ? 'Those are already the nameservers on file. Nothing to change.'
             : DELIVERY_MESSAGE[data.delivery]}
           {data.warnings.length ? (
             <ul className="mt-1 list-disc pl-5">

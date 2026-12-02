@@ -34,6 +34,6 @@ export const cloudflareTokenSchema = z.object({
     .min(1, 'Paste the token Cloudflare showed you.')
     .regex(
       /^[A-Za-z0-9_-]{30,200}$/,
-      'That does not look like a Cloudflare API token. Copy the whole token Cloudflare shows after Create Token — not the Global API Key.',
+      'That does not look like a Cloudflare API token. Copy the whole token Cloudflare shows after Create Token, not the Global API Key.',
     ),
 })

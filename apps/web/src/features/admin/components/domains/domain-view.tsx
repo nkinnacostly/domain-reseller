@@ -67,7 +67,7 @@ export function DomainNotFound({ side }: { side: AdminSide }) {
   return (
     <EmptyState
       title={`This domain isn't on the ${sideWord(side)} side.`}
-      body="It may be on the other side — switch sides above — or the link may be wrong."
+      body="It may be on the other side (switch sides above), or the link may be wrong."
       action={
         <Link href="/admin/domains" className={LINK}>
           Back to domains
@@ -126,7 +126,7 @@ function summary(detail: DomainDetail, now: Date): DlItem[] {
           onHold={isRegistryHold(domain.registryStatus)}
         />
       ) : (
-        '—'
+        'None'
       ),
     },
     {
@@ -170,7 +170,7 @@ function summary(detail: DomainDetail, now: Date): DlItem[] {
       ) : domain.presetId ? (
         `Preset ${shortId(domain.presetId)}`
       ) : (
-        'None — typed by hand or the registrar’s default'
+        'None: typed by hand or the registrar’s default'
       ),
     },
     {
@@ -276,7 +276,7 @@ const HISTORY_COLUMNS: Column<NameserverChange>[] = [
     key: 'before',
     header: 'From',
     cell: (row) => (
-      <span className="break-all">{row.before ? nameserverWords(row.before) : '—'}</span>
+      <span className="break-all">{row.before ? nameserverWords(row.before) : 'None'}</span>
     ),
   },
   {
@@ -305,7 +305,7 @@ const JOB_COLUMNS: Column<DomainJob>[] = [
     key: 'error',
     header: 'Last error',
     cell: (row) =>
-      row.lastErrorCode ? <code className="font-mono text-xs">{row.lastErrorCode}</code> : '—',
+      row.lastErrorCode ? <code className="font-mono text-xs">{row.lastErrorCode}</code> : 'None',
   },
   { key: 'attempts', header: 'Attempts', numeric: true, cell: (row) => row.attempts },
   { key: 'made', header: 'Made', cell: (row) => formatWat(row.createdAt) },
@@ -334,7 +334,7 @@ export function DomainDetailBody({
 }) {
   const { domain } = detail
   const returnTo = adminHref.domain(domain.id)
-  const source = SOURCE_LABEL[domain.source as DomainSource] ?? domain.source ?? '—'
+  const source = SOURCE_LABEL[domain.source as DomainSource] ?? domain.source ?? 'None'
   const openDrift = detail.drift.ok
     ? detail.drift.data.filter((row) => row.resolvedAt === null).length
     : 0

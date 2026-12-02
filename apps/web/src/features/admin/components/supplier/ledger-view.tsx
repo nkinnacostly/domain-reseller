@@ -185,7 +185,7 @@ export async function LedgerList({
     {
       key: 'description',
       header: 'Description',
-      cell: (row) => <span className="break-all">{row.description || '—'}</span>,
+      cell: (row) => <span className="break-all">{row.description || 'None'}</span>,
     },
     { key: 'kind', header: 'Kind', cell: (row) => kindLabel(row) },
     {
@@ -381,7 +381,7 @@ function Revisions({ list }: { list: LedgerRevision[] }) {
       <ol className="mt-2 space-y-2 text-xs text-muted-foreground">
         {list.map((revision) => (
           <li key={revision.id}>
-            <span className="text-foreground">{formatWat(revision.seenAt)}</span> —{' '}
+            <span className="text-foreground">{formatWat(revision.seenAt)}</span>:{' '}
             {revision.applied ? 'status updated' : 'kept as read, not applied'}
             <ul className="mt-1 list-disc pl-4">
               {revisionLines(revision.changes).map((line) => (

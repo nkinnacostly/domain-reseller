@@ -35,7 +35,7 @@ describe('what an email is', () => {
     expect(kindLabel('expiry_notice')).toBe('Expiry notice (ERRP)')
     // A kind added later still shows, as itself.
     expect(kindLabel('brand_new_kind')).toBe('brand new kind')
-    expect(kindLabel(null)).toBe('—')
+    expect(kindLabel(null)).toBe('None')
   })
 
   it('words every status chip, and explains the ones that are not a plain status', () => {
@@ -69,7 +69,7 @@ describe('compliance notices', () => {
   it('words each notice and its window as the view does', () => {
     for (const type of NOTICE_TYPES) expect(NOTICE_WINDOW[type], type).toBeTruthy()
     expect(noticeTypeLabel('errp_pre_35')).toBe('One month before expiry')
-    expect(noticeWindow('errp_pre_7')).toBe('4–10 days before expiry')
+    expect(noticeWindow('errp_pre_7')).toBe('4 to 10 days before expiry')
     expect(noticeWindow('errp_post')).toBe('within 5 days after expiry')
     expect(noticeTypeLabel('errp_other')).toBe('errp other')
     expect(noticeWindow(null)).toBeNull()

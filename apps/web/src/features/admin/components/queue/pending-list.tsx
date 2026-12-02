@@ -19,7 +19,7 @@ const LINK = cn('rounded text-foreground underline-offset-4 hover:underline', FO
  * this page can queue it.
  */
 export const PENDING_NOTE =
-  'A paid line gets its job in the same transaction that records the payment, so a line here means that step did not happen: nothing has been bought or refunded for it. Nothing on this page queues a job. Look at the order, then ask before acting — the fix is made in the SQL editor (DEPLOY §6).'
+  'A paid line gets its job in the same transaction that records the payment, so a line here means that step did not happen: nothing has been bought or refunded for it. Nothing on this page queues a job. Look at the order, then ask before acting. The fix is made in the SQL editor (DEPLOY §6).'
 
 export function PendingTable({ report, now }: { report: PendingReport; now: Date }) {
   const columns: Column<PendingRow>[] = [
@@ -52,7 +52,7 @@ export function PendingTable({ report, now }: { report: PendingReport; now: Date
             <span className="text-muted-foreground">({ago(row.paidAt, now)})</span>
           </>
         ) : (
-          '—'
+          'Not recorded'
         ),
     },
     {

@@ -191,7 +191,7 @@ describe('the home page sections', () => {
   it('the closing call to action', () => {
     const { unmount } = render(<FinalCta hasFreePlan />)
     expect(screen.getByRole('link', { name: 'Start free' })).toHaveAttribute('href', '/sign-up')
-    expect(document.body).toHaveTextContent('on the Free plan — no card needed')
+    expect(document.body).toHaveTextContent('on the Free plan (no card needed)')
     unmount()
     render(<FinalCta />)
     expect(screen.getByRole('link', { name: 'Get started' })).toBeInTheDocument()

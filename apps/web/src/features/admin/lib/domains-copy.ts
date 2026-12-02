@@ -55,7 +55,7 @@ export const DELEGATION_TONE: Readonly<Record<DelegationState, Tone>> = {
 
 /** A domain status in words, as the customer's panel names it. */
 export function statusLabel(status: string | null | undefined): string {
-  if (!status) return '—'
+  if (!status) return 'None'
   return STATUS_LABEL[status as keyof typeof STATUS_LABEL] ?? status.replace(/_/g, ' ')
 }
 
@@ -63,7 +63,7 @@ export function statusLabel(status: string | null | undefined): string {
 export function settingWords(current: boolean | null, pending: boolean | null = null): string {
   const now = current === null ? 'Not known' : current ? 'On' : 'Off'
   if (pending === null || pending === current) return now
-  return `${now} — turning ${pending ? 'on' : 'off'}`
+  return `${now}, turning ${pending ? 'on' : 'off'}`
 }
 
 /** "in 160 days", "expired 3 days ago", or "no expiry yet". */
@@ -313,7 +313,7 @@ export const DEEP_SYNC = {
   last: (at: string) => `Last read by the deep sync ${formatWatDate(at)} at ${formatWatTime(at)}.`,
   demo: 'Demo domains were never at a registry, so nothing reads them.',
   notSyncable:
-    'Only a live domain — active, expired or in redemption — is read again by the deep sync.',
+    'Only a live domain (active, expired or in redemption) is read again by the deep sync.',
   roleOnly: "Your admin role can't queue a deep sync.",
   /** §5.2 B9: shown on a test domain whenever the gateway:ote heartbeat is stale. */
   noGateway: (side: AdminSide) =>

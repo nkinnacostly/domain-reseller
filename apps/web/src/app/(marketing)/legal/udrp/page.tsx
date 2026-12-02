@@ -25,7 +25,7 @@ export default function UdrpPage() {
       intro={
         <p>
           If someone believes a domain infringes their trademark, the dispute is usually settled
-          under ICANN’s Uniform Domain-Name Dispute-Resolution Policy (UDRP) — a faster, cheaper
+          under ICANN’s Uniform Domain-Name Dispute-Resolution Policy (UDRP), a faster, cheaper
           alternative to court that every registrant of a generic domain agrees to.
         </p>
       }

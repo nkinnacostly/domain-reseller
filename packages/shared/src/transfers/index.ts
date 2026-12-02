@@ -24,7 +24,7 @@ export const authCodeSchema = z
   .string()
   .trim()
   .min(1, 'Enter the transfer code from your current registrar')
-  .max(255, 'That is longer than any transfer code — check what you pasted')
+  .max(255, 'That is longer than any transfer code. Check what you pasted')
   // biome-ignore lint/suspicious/noControlCharactersInRegex: control characters are what it refuses
   .refine((value) => !/[\u0000-\u001f\u007f]/.test(value), 'Paste the code on its own')
 

@@ -88,7 +88,7 @@ export function evaluateRateChange(
   }
 
   if (currentRate === null) {
-    return { action: 'hold_for_review', movePct: 0, reason: 'First rate — no baseline to compare' }
+    return { action: 'hold_for_review', movePct: 0, reason: 'First rate: no baseline to compare' }
   }
 
   const movePct = ((incomingRate - currentRate) / currentRate) * 100

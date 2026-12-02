@@ -22,9 +22,9 @@ export default function DocsPage() {
       title="Documentation"
       intro={
         <p>
-          The MyDomainsHub Mail API sends transactional email — receipts, sign-in links, alerts —
-          from your own domain, with one HTTP call. JSON in and out; no SDK needed. Or send over
-          SMTP from the program you already have.
+          The MyDomainsHub Mail API sends transactional email (receipts, sign-in links, alerts) from
+          your own domain, with one HTTP call. JSON in and out; no SDK needed. Or send over SMTP
+          from the program you already have.
         </p>
       }
     >
@@ -32,7 +32,8 @@ export default function DocsPage() {
         <h2 className="text-xl font-semibold tracking-tight">Start here</h2>
         <p>
           Writing code? The quickstart takes you from a verified domain to your first email. Already
-          have an app that sends email — WordPress, Laravel, Django? Point its SMTP settings at us.
+          have an app that sends email, such as WordPress, Laravel or Django? Point its SMTP
+          settings at us.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
           <Link
@@ -72,7 +73,7 @@ export default function DocsPage() {
             [
               'Errors',
               <span key="errors">
-                <code>{'{ "name", "message", "statusCode" }'}</code> with the status — see{' '}
+                <code>{'{ "name", "message", "statusCode" }'}</code> with the status. See{' '}
                 <Link href="/docs/errors">Errors</Link>
               </span>,
             ],
@@ -86,7 +87,7 @@ export default function DocsPage() {
               'SMTP',
               <span key="smtp">
                 <code>{SMTP_SETTINGS.host}</code>, port {SMTP_SETTINGS.ports[0]} (SSL/TLS), username{' '}
-                <code>{SMTP_SETTINGS.username}</code>, an API key as the password — see{' '}
+                <code>{SMTP_SETTINGS.username}</code>, an API key as the password. See{' '}
                 <Link href="/docs/smtp">SMTP</Link>
               </span>,
             ],
@@ -105,7 +106,7 @@ export default function DocsPage() {
           {DOCS_PAGES.filter((page) => page.slug !== '').map((page) => (
             <li key={page.href}>
               <Link href={page.href}>{page.title}</Link>
-              <span className="text-muted-foreground"> — {page.summary}</span>
+              <span className="text-muted-foreground">: {page.summary}</span>
             </li>
           ))}
         </ul>

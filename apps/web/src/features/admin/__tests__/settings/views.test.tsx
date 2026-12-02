@@ -361,7 +361,7 @@ describe('the presets page', () => {
     expect(table.querySelector(`[data-usage="${ids.preset}"]`)).toHaveTextContent(
       '3 domains · 1 order · 2 lines',
     )
-    expect(table.querySelector(`[data-usage="${ids.other}"]`)).toHaveTextContent('—')
+    expect(table.querySelector(`[data-usage="${ids.other}"]`)).toHaveTextContent('Unknown')
     expect(table.querySelector(`[data-draft="${ids.preset}"]`)).toHaveTextContent('Draft open')
     expect(within(table).getByText('Answers in public DNS')).toBeInTheDocument()
     expect(within(table).getByText('Hidden by a person')).toBeInTheDocument()

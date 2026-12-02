@@ -28,7 +28,7 @@ export function LabelFields({
         id={`${idPrefix}-name`}
         label="Label name"
         error={error}
-        hint={`Up to ${LABEL_MAX_LENGTH} characters — for example a client or a project.`}
+        hint={`Up to ${LABEL_MAX_LENGTH} characters, for example a client or a project.`}
       >
         <input
           id={`${idPrefix}-name`}

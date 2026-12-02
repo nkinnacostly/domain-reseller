@@ -126,7 +126,7 @@ async function Nameservers({ params }: { params: Params }) {
             DNS records
           </h2>
           <p className="mt-1.5 text-pretty text-sm/6 text-muted-foreground">
-            Read-only — your host manages these. Useful when a website or email is not working.
+            Read-only: your host manages these. Useful when a website or email is not working.
           </p>
           <div className="mt-4">
             <Suspense fallback={<DnsSkeleton rows={6} />}>

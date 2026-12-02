@@ -60,7 +60,7 @@ export default function ContactPage() {
       <LegalSection id="who" title="Who we are">
         <p>
           {BUSINESS.product} is run by {BUSINESS.operator} ({BUSINESS.rcNumber}), trading as{' '}
-          {BUSINESS.brand} — the company behind the domain shop at{' '}
+          {BUSINESS.brand}, the company behind the domain shop at{' '}
           <a href={BUSINESS.shopUrl}>{BUSINESS.shopSite}</a>. See the{' '}
           <Link href="/legal">legal documents</Link>.
         </p>

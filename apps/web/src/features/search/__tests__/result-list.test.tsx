@@ -116,7 +116,7 @@ describe('ResultList', () => {
 
     const row = screen.getByRole('listitem')
     expect(row).toHaveTextContent('Not available')
-    expect(row).toHaveTextContent('Too short for .io (3–63 characters)')
+    expect(row).toHaveTextContent('Too short for .io (3 to 63 characters)')
     expect(within(row).queryByRole('button')).not.toBeInTheDocument()
   })
 })

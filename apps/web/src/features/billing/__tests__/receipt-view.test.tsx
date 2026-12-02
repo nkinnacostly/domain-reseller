@@ -249,7 +249,7 @@ describe('ReceiptDocument — what the receipt says (CMP-17, FR-C5, N8)', () => 
 
   it('says plainly that a test payment is not a tax invoice', () => {
     ready({ testMode: true, invoiceNumber: 'TEST-INV-000007' })
-    expect(document_()).toHaveTextContent('Test payment — not a tax invoice.')
+    expect(document_()).toHaveTextContent('Test payment. Not a tax invoice.')
     expect(document_()).toHaveTextContent('no money moved')
   })
 

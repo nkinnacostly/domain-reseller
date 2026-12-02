@@ -68,7 +68,7 @@ const AUTH_CODE: TransferCheck = {
   state: 'manual',
   title: 'You have the auth code',
   detail:
-    'Your current registrar gives you this code — it may be called the EPP code, transfer code or authorisation code. They must hand it over within five days of you asking.',
+    'Your current registrar gives you this code. It may be called the EPP code, transfer code or authorisation code. They must hand it over within five days of you asking.',
   unblocksAt: null,
 }
 
@@ -110,7 +110,7 @@ function lockCheck(record: RdapRecord | null, registrar: string): TransferCheck 
       state: 'manual',
       title,
       detail:
-        "In your current registrar's dashboard, turn off the transfer lock — it may be called registrar lock or domain lock.",
+        "In your current registrar's dashboard, turn off the transfer lock (it may be called registrar lock or domain lock).",
       unblocksAt: null,
     }
   }
@@ -132,7 +132,7 @@ function lockCheck(record: RdapRecord | null, registrar: string): TransferCheck 
       id: 'unlocked',
       state: 'fail',
       title,
-      detail: `${capitalise(registrar)} has it locked. Turn off the transfer lock in their dashboard — it may be called registrar lock or domain lock — then check again.`,
+      detail: `${capitalise(registrar)} has it locked. Turn off the transfer lock in their dashboard (it may be called registrar lock or domain lock), then check again.`,
       unblocksAt: null,
     }
   }
@@ -210,7 +210,7 @@ function statusCheck(record: RdapRecord | null, now: Date): TransferCheck {
   }
   if (has('redemption period') || has('pending restore')) {
     return fail(
-      'It has expired and is in the redemption period. Restore it at your current registrar first — it cannot be transferred until then.',
+      'It has expired and is in the redemption period. Restore it at your current registrar first. It cannot be transferred until then.',
     )
   }
   if (has('pending transfer')) {

@@ -52,7 +52,7 @@ export function NameFinder({ extensions }: { extensions: readonly string[] }) {
   const submit = onSubmitWith((form) => {
     const description = String(form.get('description') ?? '').trim()
     if (description.length < DESCRIPTION_MIN) {
-      setError('Describe your business in a sentence — at least a few words.')
+      setError('Describe your business in a sentence of at least a few words.')
       return
     }
     setError(undefined)

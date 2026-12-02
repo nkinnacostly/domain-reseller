@@ -180,7 +180,7 @@ describe('AuditView', () => {
     expect(within(first as HTMLElement).getByText('Refused: TOO_SOON')).toBeInTheDocument()
     // A domain looked up is named, never linked by its name (N13).
     expect(within(first as HTMLElement).getByText('Domain shop.example.com').tagName).toBe('SPAN')
-    expect(within(first as HTMLElement).getByText('—', { selector: 'td' })).toBeInTheDocument()
+    expect(within(first as HTMLElement).getByText('None', { selector: 'td' })).toBeInTheDocument()
     expect(
       within(first as HTMLElement).getByRole('link', { name: /^Entry #205, / }),
     ).toHaveAttribute('href', '/admin/audit?id=205')

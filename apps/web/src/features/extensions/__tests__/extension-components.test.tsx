@@ -66,8 +66,8 @@ describe('ExtensionPrices', () => {
         isCountryCode={true}
       />,
     )
-    expect(screen.getByText('Every year after — more than the first year')).toBeVisible()
-    expect(screen.getByText('—')).toBeVisible()
+    expect(screen.getByText('Every year after (more than the first year)')).toBeVisible()
+    expect(screen.getByText('Not available')).toBeVisible()
     expect(screen.getByText("We can't currently transfer .promo domains in")).toBeVisible()
     expect(screen.getByText(/carry no ICANN fee/)).toBeVisible()
   })

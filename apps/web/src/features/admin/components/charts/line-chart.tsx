@@ -82,7 +82,7 @@ export function LineChart({
       </svg>
       <figcaption className="mt-2 text-xs text-muted-foreground">
         {title}
-        {threshold ? ` — dashed: ${threshold.label}` : ''}
+        {threshold ? ` (dashed: ${threshold.label})` : ''}
       </figcaption>
       <ChartTable
         title={title}

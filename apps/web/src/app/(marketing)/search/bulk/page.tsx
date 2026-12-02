@@ -41,7 +41,7 @@ export default function BulkSearchPage({
         <BulkRunProvider>
           <PageHero
             title="Search many names at once"
-            intro="Paste a list or upload a CSV — each name gets its own answer, with its first-year and renewal price."
+            intro="Paste a list or upload a CSV. Each name gets its own answer, with its first-year and renewal price."
             icons={[ListChecks, MagnifyingGlass, SealCheck]}
           >
             <Suspense fallback={<BulkSearchPanelSkeleton />}>

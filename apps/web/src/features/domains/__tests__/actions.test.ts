@@ -155,7 +155,7 @@ describe('requestNameservers (FR-D1, FR-D4, SEC-2)', () => {
     })
     expect(result?.data).toMatchObject({
       error: expect.any(String),
-      details: ["ns1.whogohst.com doesn't exist — check the spelling."],
+      details: ["ns1.whogohst.com doesn't exist. Check the spelling."],
     })
     expect(writes).toEqual([])
   })

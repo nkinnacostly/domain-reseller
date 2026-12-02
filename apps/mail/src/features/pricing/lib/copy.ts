@@ -31,17 +31,17 @@ export const CAP_RULES = [
 ] as const
 
 export const COUNTING =
-  'An email to three people counts as three, across to, cc and bcc — as Amazon SES counts it.'
+  'An email to three people counts as three, across to, cc and bcc, as Amazon SES counts it.'
 
 /** The questions under the plans. Answers that quote a plan read it from the rows. */
 export function pricingFaqs(catalogue: PlanCatalogue | null): Faq[] {
   const free = catalogue ? freePlan(catalogue.plans) : null
   const retention =
     catalogue && catalogue.plans.length > 0
-      ? `The log — recipients, subject, status and events — is kept for the plan’s retention: ${catalogue.plans
+      ? `The log (recipients, subject, status and events) is kept for the plan’s retention: ${catalogue.plans
           .map((plan) => `${plan.name} ${formatCount(plan.logRetentionDays)} days`)
           .join(', ')}.`
-      : 'The log — recipients, subject, status and events — is kept for the plan’s retention, shown with each plan.'
+      : 'The log (recipients, subject, status and events) is kept for the plan’s retention, shown with each plan.'
 
   return [
     {
@@ -58,7 +58,7 @@ export function pricingFaqs(catalogue: PlanCatalogue | null): Faq[] {
     },
     {
       q: 'Why can I send fewer emails a day than my plan allows?',
-      a: `A new account starts in the sandbox: it sends only to its own team’s confirmed addresses, up to ${formatCount(SAFETY.sandboxDailyCap)} a day, until we have reviewed it. Once approved, its daily cap starts at ${formatCount(SAFETY.warmupStartCap)} — or the plan’s, if lower — and doubles each day its bounces stay under ${SAFETY.warmupBounce} and complaints under ${SAFETY.warmupComplaint}, until it reaches the plan’s cap.`,
+      a: `A new account starts in the sandbox: it sends only to its own team’s confirmed addresses, up to ${formatCount(SAFETY.sandboxDailyCap)} a day, until we have reviewed it. Once approved, its daily cap starts at ${formatCount(SAFETY.warmupStartCap)} (or the plan’s, if lower) and doubles each day its bounces stay under ${SAFETY.warmupBounce} and complaints under ${SAFETY.warmupComplaint}, until it reaches the plan’s cap.`,
     },
     {
       q: 'Is VAT included?',

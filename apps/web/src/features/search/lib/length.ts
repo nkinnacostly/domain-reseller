@@ -27,7 +27,7 @@ export function lengthIssue(stem: string, rule: LengthRule | undefined): LengthI
 export function describeLengthIssue(issue: LengthIssue, stem: string, tld: string): string {
   const range =
     issue.min !== null && issue.max !== null
-      ? `${issue.min}–${issue.max} characters`
+      ? `${issue.min} to ${issue.max} characters`
       : issue.min !== null
         ? `at least ${issue.min} characters`
         : `at most ${issue.max} characters`

@@ -40,8 +40,8 @@ export function IssuedCertificate({
     <div className="space-y-6">
       {files.length === 0 ? (
         <FormMessage tone="success">
-          The certificate authority has issued it. Its text is not available from our supplier yet —
-          we ask every hour and show it here as soon as it is.
+          The certificate authority has issued it. Its text is not available from our supplier yet.
+          We ask every hour and show it here as soon as it is.
         </FormMessage>
       ) : (
         <div className="space-y-6">

@@ -117,7 +117,7 @@ function AdminAndDates({ params }: { params: AuditParams }) {
           spellCheck={false}
           maxLength={31}
           pattern="[A-Za-z][A-Za-z0-9_\-]{1,30}"
-          title="An admin's label, as the Admin column shows it — not an email."
+          title="An admin's label, as the Admin column shows it, not an email."
           defaultValue={params.admin ?? undefined}
           className={cn(inputClass, 'mt-1 w-44')}
         />

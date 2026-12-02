@@ -34,7 +34,7 @@ export default function ContactProfilesPage() {
           { label: 'Contacts' },
         ]}
         title="Contacts"
-        description="Details you can reuse for your domains. Your default fills in the registrant — the legal owner — at checkout, and any contact can be picked as the administrative, technical or billing contact, at checkout or from a domain’s Contacts tab. Domains keep their own copy, so editing one here changes no domain."
+        description="Details you can reuse for your domains. Your default fills in the registrant (the legal owner) at checkout, and any contact can be picked as the administrative, technical or billing contact, at checkout or from a domain’s Contacts tab. Domains keep their own copy, so editing one here changes no domain."
       />
       <Suspense fallback={<PanelSkeleton height="h-72" />}>
         <Profiles />

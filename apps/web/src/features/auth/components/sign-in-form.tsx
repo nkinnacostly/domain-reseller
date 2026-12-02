@@ -144,7 +144,7 @@ export function SignInForm({ next, notice }: { next?: string; notice?: string })
             id={`${id}-link-email`}
             label="Email"
             error={fieldError(linkErrors, 'email')}
-            hint="We'll email you a link that signs you in — no password needed."
+            hint="We'll email you a link that signs you in. No password needed."
           >
             <input
               id={`${id}-link-email`}

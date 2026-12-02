@@ -95,7 +95,7 @@ function SidebarContent({
     <div className="flex h-full min-h-0 flex-col gap-5 p-4">
       <Link
         href="/app/domains"
-        aria-label={`${BRAND_NAME} — your dashboard`}
+        aria-label={`${BRAND_NAME}, your dashboard`}
         className={cn('w-fit rounded-full', FOCUS)}
       >
         <Brand />
@@ -225,7 +225,7 @@ export async function AppSidebar() {
       <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-border border-b bg-background/95 px-4 py-2.5 sm:px-6 lg:hidden print:hidden">
         <Link
           href="/app/domains"
-          aria-label={`${BRAND_NAME} — your dashboard`}
+          aria-label={`${BRAND_NAME}, your dashboard`}
           className={cn('rounded-full', FOCUS)}
         >
           <Brand />

@@ -12,7 +12,7 @@ export const SHARE_IMAGE = {
   url: '/opengraph-image.png',
   width: 1200,
   height: 630,
-  alt: `${PRODUCT_NAME} — transactional email for Nigerian businesses, priced in naira.`,
+  alt: `${PRODUCT_NAME}: transactional email for Nigerian businesses, priced in naira.`,
 } as const
 
 /** Search engines may show long snippets and large image previews. */

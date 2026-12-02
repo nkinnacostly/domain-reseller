@@ -49,10 +49,10 @@ describe('describeEvent', () => {
 
   it('says a delay is the registry’s, not a failure', () => {
     expect(describeEvent('registration_delayed', {})).toBe(
-      'Registration delayed — waiting on the registry',
+      'Registration delayed, waiting on the registry',
     )
     expect(describeEvent('nameservers_delayed', {})).toBe(
-      'Nameserver change delayed — waiting on the registry',
+      'Nameserver change delayed, waiting on the registry',
     )
     expect(describeEvent('nameservers_not_applied', {})).toBe('Nameserver change not applied')
   })
@@ -86,14 +86,14 @@ describe('describeEvent', () => {
 
   it('says when a renewed domain now expires, as a Lagos date', () => {
     expect(describeEvent('renewed', { years: 1, to: '2028-09-23T08:44:10.000Z' })).toBe(
-      'Renewed for 1 year — now expires 23 September 2028',
+      'Renewed for 1 year, now expires 23 September 2028',
     )
   })
 
   it('names a sandbox renewal for what it is', () => {
     expect(
       describeEvent('renewed', { years: 3, to: '2029-09-23T08:44:10.000Z', sandbox: true }),
-    ).toBe('Renewed for 3 years in the registrar’s test system — now expires 23 September 2029')
+    ).toBe('Renewed for 3 years in the registrar’s test system, now expires 23 September 2029')
     expect(describeEvent('renewed', { years: 2, sandbox: true })).toBe(
       'Renewed for 2 years in the registrar’s test system',
     )
@@ -126,7 +126,7 @@ describe('describeEvent', () => {
   })
 
   it('says a renewal delay is the registry’s, not a failure', () => {
-    expect(describeEvent('renewal_delayed', {})).toBe('Renewal delayed — waiting on the registry')
+    expect(describeEvent('renewal_delayed', {})).toBe('Renewal delayed, waiting on the registry')
   })
 
   it('records the customer’s own choices in their words', () => {

@@ -59,7 +59,7 @@ export function CustomerLink({
   userId: string | null
   customer: string | null | undefined
 }) {
-  if (!userId) return <span className="text-muted-foreground">—</span>
+  if (!userId) return <span className="text-muted-foreground">None</span>
   return (
     <Link href={adminHref.customer(userId)} className={LINK}>
       {customer ?? `Account ${shortId(userId)}`}
@@ -125,7 +125,7 @@ export const ORDER_COLUMNS: Column<OrderListRow, OrderSort>[] = [
     key: 'invoice',
     header: 'Invoice',
     className: 'whitespace-nowrap',
-    cell: (row) => row.invoiceNumber ?? '—',
+    cell: (row) => row.invoiceNumber ?? 'None',
   },
   {
     key: 'float',

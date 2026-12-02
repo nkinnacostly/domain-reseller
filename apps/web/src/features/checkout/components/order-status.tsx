@@ -3,7 +3,7 @@ import type { OrderKind } from '../lib/progress'
 
 const LABELS: Record<string, { label: string; tone: string }> = {
   awaiting_payment: { label: 'Awaiting payment', tone: 'bg-muted text-foreground' },
-  paid: { label: 'Paid — registration queued', tone: 'bg-accent/10 text-foreground' },
+  paid: { label: 'Paid, registration queued', tone: 'bg-accent/10 text-foreground' },
   provisioning: { label: 'Registering', tone: 'bg-accent/10 text-foreground' },
   completed: { label: 'Completed', tone: 'bg-accent/10 text-foreground' },
   partially_failed: { label: 'Partly failed', tone: 'bg-destructive/10 text-foreground' },
@@ -13,19 +13,19 @@ const LABELS: Record<string, { label: string; tone: string }> = {
 
 const RENEWAL_LABELS: Record<string, { label: string; tone: string }> = {
   ...LABELS,
-  paid: { label: 'Paid — renewal queued', tone: 'bg-accent/10 text-foreground' },
+  paid: { label: 'Paid, renewal queued', tone: 'bg-accent/10 text-foreground' },
   provisioning: { label: 'Renewing', tone: 'bg-accent/10 text-foreground' },
 }
 
 const TRANSFER_LABELS: Record<string, { label: string; tone: string }> = {
   ...LABELS,
-  paid: { label: 'Paid — transfer queued', tone: 'bg-accent/10 text-foreground' },
+  paid: { label: 'Paid, transfer queued', tone: 'bg-accent/10 text-foreground' },
   provisioning: { label: 'Transferring', tone: 'bg-accent/10 text-foreground' },
 }
 
 const CERTIFICATE_LABELS: Record<string, { label: string; tone: string }> = {
   ...LABELS,
-  paid: { label: 'Paid — order queued', tone: 'bg-accent/10 text-foreground' },
+  paid: { label: 'Paid, order queued', tone: 'bg-accent/10 text-foreground' },
   provisioning: { label: 'Ordering', tone: 'bg-accent/10 text-foreground' },
 }
 

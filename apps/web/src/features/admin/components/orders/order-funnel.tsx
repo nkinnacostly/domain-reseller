@@ -18,7 +18,7 @@ export function OrderFunnelStrip({
   range: { from: string; to: string }
 }) {
   if (!funnel) return <ErrorState title={FUNNEL_ERROR} />
-  const span = `${formatWatDate(range.from)} – ${formatWatDate(range.to)}`
+  const span = `${formatWatDate(range.from)} to ${formatWatDate(range.to)}`
   const stages: { label: string; value: string; hint?: string }[] = [
     {
       label: 'Cart adds',

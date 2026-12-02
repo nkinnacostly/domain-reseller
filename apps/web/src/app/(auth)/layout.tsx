@@ -71,7 +71,7 @@ export default async function AuthLayout({ children }: { children: React.ReactNo
               The domain you want, priced in naira
             </p>
             <p className="mt-4 text-pretty text-brand-muted-foreground">
-              Your domains, their renewal prices and where they point — in one place.
+              Your domains, their renewal prices and where they point, in one place.
             </p>
           </div>
 

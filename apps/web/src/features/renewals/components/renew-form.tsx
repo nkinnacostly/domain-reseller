@@ -62,7 +62,7 @@ export function RenewForm({
     >
       {testMode ? (
         <FormMessage tone="success">
-          <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys — no
+          <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys. No
           real money moves, and the renewal is made in the registrar’s test system.
         </FormMessage>
       ) : null}
@@ -90,7 +90,7 @@ export function RenewForm({
         >
           {options.map((option) => (
             <option key={option.years} value={option.years}>
-              {option.years} {option.years === 1 ? 'year' : 'years'} — {option.subtotal}
+              {option.years} {option.years === 1 ? 'year' : 'years'}: {option.subtotal}
             </option>
           ))}
         </select>
@@ -133,7 +133,7 @@ export function RenewForm({
         Pay {chosen.total}
       </SubmitButton>
       <p className="text-pretty text-xs/5 text-muted-foreground">
-        You pay on Flutterwave’s secure page — card, bank transfer or USSD. {PROCESSING_FEE_NOTE}{' '}
+        You pay on Flutterwave’s secure page, by card, bank transfer or USSD. {PROCESSING_FEE_NOTE}{' '}
         The renewal is made once the payment is confirmed. If the registry refuses it, what you paid
         is refunded automatically.
       </p>

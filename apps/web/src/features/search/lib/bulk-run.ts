@@ -274,7 +274,7 @@ function refusedLine(
         ...base,
         display: line.input,
         label: 'Not a domain',
-        note: 'Use letters, numbers and hyphens — for example getpaid or getpaid.com',
+        note: 'Use letters, numbers and hyphens (for example getpaid or getpaid.com)',
       }
     case 'mixed-script':
       return {

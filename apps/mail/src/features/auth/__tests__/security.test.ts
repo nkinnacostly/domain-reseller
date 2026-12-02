@@ -52,7 +52,7 @@ describe('the shop’s rules for a shared sign-in (FR-A3, FR-A6)', () => {
     )
     expect(resetHoldUntil('2026-10-05T11:00:00Z', now)).toBeNull()
     expect(describeHold(new Date('2026-10-07T11:00:00Z'))).toMatch(
-      /paused for 24 hours after a password reset — until Wednesday/,
+      /paused for 24 hours after a password reset, until Wednesday/,
     )
   })
 

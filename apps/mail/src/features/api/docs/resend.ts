@@ -37,7 +37,7 @@ export function resendCodeExample(): string {
 export const RESEND_CALLS: readonly { call: string; here: string }[] = [
   {
     call: 'emails.send',
-    here: 'Every field the SDK sends: from, to, cc, bcc, replyTo, subject, html, text, headers, tags, scheduledAt and attachments — content as a Buffer or base64, contentType, and contentId for inline images — and the idempotencyKey option.',
+    here: 'Every field the SDK sends: from, to, cc, bcc, replyTo, subject, html, text, headers, tags, scheduledAt and attachments (content as a Buffer or base64, contentType, and contentId for inline images), and the idempotencyKey option.',
   },
   { call: 'batch.send', here: 'Up to 100 emails, queued all together or not at all.' },
   { call: 'emails.get', here: 'The email, its status and its latest event.' },
@@ -60,7 +60,7 @@ export const RESEND_DIFFERENCES: readonly { what: string; here: string }[] = [
   { what: 'Attachments by URL (path)', here: 'Not supported: send the file itself in content.' },
   {
     what: 'batch.send with batchValidation: permissive',
-    here: 'Refused. A batch is queued whole or not at all — the SDK’s default.',
+    here: 'Refused. A batch is queued whole or not at all, which is the SDK’s default.',
   },
   {
     what: 'emails.list with after or before',

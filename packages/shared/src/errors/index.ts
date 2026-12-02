@@ -60,9 +60,9 @@ const SUPPLIER_CODE_MAP: Record<string, { code: GatewayErrorCode; retryable: boo
 
 /** Messages shown to users. Say what happened, why, and what to do next (UX-7). */
 const USER_MESSAGE: Record<GatewayErrorCode, string> = {
-  SUPPLIER_AUTH: 'We hit a problem on our end. Nothing was charged — our team has been alerted.',
+  SUPPLIER_AUTH: 'We hit a problem on our end. Nothing was charged, and our team has been alerted.',
   SUPPLIER_IP_BLOCKED:
-    'We hit a problem on our end. Nothing was charged — our team has been alerted.',
+    'We hit a problem on our end. Nothing was charged, and our team has been alerted.',
   SUPPLIER_INSUFFICIENT_FUNDS:
     "We couldn't complete this right now and you haven't been charged. Please try again in a few minutes.",
   SUPPLIER_UNAVAILABLE:

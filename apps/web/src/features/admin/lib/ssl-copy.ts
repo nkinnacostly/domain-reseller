@@ -81,7 +81,7 @@ export function certificateState(
   }
   return {
     value,
-    label: CERTIFICATE_STATUS_LABEL[value] ?? (value.replace(/_/g, ' ') || '—'),
+    label: CERTIFICATE_STATUS_LABEL[value] ?? (value.replace(/_/g, ' ') || 'None'),
     tone: STATUS_TONE[value] ?? 'neutral',
   }
 }
@@ -208,7 +208,7 @@ export function statusReadWords(result: AdminSslStatus): string {
   if (result.subscriptionEndsAt) {
     parts.push(`the subscription ends ${formatWatDate(result.subscriptionEndsAt)}`)
   }
-  return parts.length > 0 ? `${at}: ${word} — ${parts.join('; ')}` : `${at}: ${word}`
+  return parts.length > 0 ? `${at}: ${word} (${parts.join('; ')})` : `${at}: ${word}`
 }
 
 /** The last status read an admin made, from the calls on record. */

@@ -5,7 +5,7 @@ import { formatWatDate, formatWatTime } from '@/features/admin/lib/format'
  * a narrow column breaks between them rather than inside "3 Oct 2026".
  */
 export function When({ at }: { at: string | null | undefined }) {
-  if (!at) return <>—</>
+  if (!at) return <>None</>
   return (
     <time dateTime={at}>
       <span className="whitespace-nowrap">{formatWatDate(at)}</span>{' '}

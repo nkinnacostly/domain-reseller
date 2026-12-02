@@ -35,7 +35,7 @@ export const SIGNUPS_TITLE = 'Sign-ups by day, last 30 days (WAT)'
 
 export const SEARCH_HEADING = 'Find a customer'
 export const SEARCH_LABEL = 'Email, order number or domain'
-export const SEARCH_HINT = `The whole email address, order number (ND-…) or domain — not part of one. It is sent in the request, never in the page address, and each search is recorded without what you typed. ${LOOKUPS_PER_HOUR} searches and contact views an hour.`
+export const SEARCH_HINT = `The whole email address, order number (ND-…) or domain, not part of one. It is sent in the request, never in the page address, and each search is recorded without what you typed. ${LOOKUPS_PER_HOUR} searches and contact views an hour.`
 export const SEARCH_TEST_ADMIN = 'Test administrators find e2e test accounts only.'
 export const SEARCH_ROLE = 'Your admin role can’t look customers up. Ask the owner.'
 export const SEARCH_TOO_SHORT = 'Type at least 3 characters.'

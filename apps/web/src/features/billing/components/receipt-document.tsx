@@ -35,7 +35,7 @@ export function ReceiptDocument({
     >
       {receipt.testMode ? (
         <p className="mb-6 rounded-xl border border-border bg-muted px-4 py-3 text-pretty text-sm/6 text-foreground">
-          <span className="font-semibold">Test payment — not a tax invoice.</span> It was paid with
+          <span className="font-semibold">Test payment. Not a tax invoice.</span> It was paid with
           Flutterwave test keys, so no money moved.
         </p>
       ) : null}

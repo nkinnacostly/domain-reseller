@@ -25,7 +25,7 @@ export const HELP_TOPICS: {
             Type the name you want into the search on the <Link href="/">home page</Link>. You see
             straight away whether your exact name is free, then the same name across other
             extensions, and suggestions if it is taken. To check a list, use{' '}
-            <Link href="/search/bulk">bulk search</Link> — up to 500 names at once, pasted or from a
+            <Link href="/search/bulk">bulk search</Link>: up to 500 names at once, pasted or from a
             CSV file, and download the results as a CSV file. Names in other scripts, like café.com,
             work too.
           </p>
@@ -94,8 +94,8 @@ export const HELP_TOPICS: {
         q: 'What if a registration fails?',
         a: (
           <p>
-            Your order shows which domain failed and why — for example, someone registered it
-            moments before you. You get the full amount back: we send it within{' '}
+            Your order shows which domain failed and why (for example, someone registered it moments
+            before you). You get the full amount back: we send it within{' '}
             {BUSINESS.refundSendBusinessDays} business days, usually within minutes, and a card
             refund can take up to {BUSINESS.cardRefundBusinessDays} business days more to show. See
             the <Link href="/legal/refunds">refund policy</Link>.
@@ -121,7 +121,7 @@ export const HELP_TOPICS: {
         q: 'What are nameservers?',
         a: (
           <p>
-            They tell the internet who answers for your domain — usually your web host. Point the
+            They tell the internet who answers for your domain, usually your web host. Point the
             domain at your host’s nameservers and the host takes care of your website and email
             records.
           </p>
@@ -148,7 +148,7 @@ export const HELP_TOPICS: {
         q: 'Can you host my website or email?',
         a: (
           <p>
-            No — we register and manage domains. Point your domain at the company that hosts your
+            No. We register and manage domains. Point your domain at the company that hosts your
             website or email, or at a DNS service such as Cloudflare to manage records yourself.
           </p>
         ),
@@ -165,7 +165,7 @@ export const HELP_TOPICS: {
           <p>
             It stops anyone moving your domain to another registrar without your say-so. It is on
             from registration. Turn it off on the domain’s Security page when you are ready to move
-            it — that needs two-factor authentication.
+            it. That needs two-factor authentication.
           </p>
         ),
       },
@@ -186,9 +186,9 @@ export const HELP_TOPICS: {
         q: 'Can I sign in with Google?',
         a: (
           <p>
-            Yes — choose “Continue with Google” when you sign in or create an account. If your
-            Google account uses the same email address as an account you already have here, you are
-            signed in to that account. You can still turn on two-factor authentication here as well.
+            Yes. Choose “Continue with Google” when you sign in or create an account. If your Google
+            account uses the same email address as an account you already have here, you are signed
+            in to that account. You can still turn on two-factor authentication here as well.
           </p>
         ),
       },
@@ -240,7 +240,7 @@ export const HELP_TOPICS: {
             total, and pay on Flutterwave’s page. The years are added to the current expiry date,
             and the domain’s page shows the new date once the registry confirms it. The auto-renew
             switch records what you want; automatic renewal is not switched on yet, so nothing is
-            charged unless you pay for it. A domain already in redemption needs a restore — email{' '}
+            charged unless you pay for it. A domain already in redemption needs a restore. Email{' '}
             <EmailLink /> for its cost.
           </p>
         ),
@@ -280,7 +280,7 @@ export const HELP_TOPICS: {
         a: (
           <p>
             Open the domain in your account and go to Security: turn the transfer lock off, then get
-            the transfer code — it is shown straight away, after a two-factor check. If the page
+            the transfer code. It is shown straight away, after a two-factor check. If the page
             cannot reach the registry, email <EmailLink /> and we send the code within five days. A
             domain cannot usually move for {TRANSFER_LOCK_DAYS} days after it is registered or
             changes owner. We never hold a domain back over a billing dispute.
@@ -310,8 +310,8 @@ export const HELP_TOPICS: {
         a: (
           <p>
             Open it under Certificates in your account. Paste the certificate request (CSR) from
-            your server — or let us make a key and CSR, shown to you once — choose the address that
-            approves it, and send it. The certificate authority emails that address; once you
+            your server, or let us make a key and CSR (shown to you once). Then choose the address
+            that approves it, and send it. The certificate authority emails that address; once you
             approve, the certificate appears on the same page to download, with its chain. You
             install it on your server or hosting yourself.
           </p>
@@ -325,7 +325,7 @@ export const HELP_TOPICS: {
         q: 'I lost the private key. What now?',
         a: (
           <p>
-            We cannot recover it — we never keep a key. Reissue the certificate from its page (free
+            We cannot recover it: we never keep a key. Reissue the certificate from its page (free
             while the subscription lasts) with a new request. If the key may have been stolen, email{' '}
             <EmailLink /> and we ask the supplier to revoke the certificate.
           </p>

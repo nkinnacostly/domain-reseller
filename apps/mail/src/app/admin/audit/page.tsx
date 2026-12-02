@@ -43,7 +43,7 @@ async function Audit({ searchParams }: { searchParams: Params }) {
       intro={
         admin.testOnly
           ? 'Mail’s admin actions by test administrators. Live actions are not shown to you.'
-          : 'Every Mail admin action — what was asked, by whom, why, and what SQL answered. It is never rewritten.'
+          : 'Every Mail admin action: what was asked, by whom, why, and what SQL answered. It is never rewritten.'
       }
     >
       <FilterLinks
@@ -130,14 +130,14 @@ async function Audit({ searchParams }: { searchParams: Params }) {
                             <span className="sr-only">, open the account</span>
                           </Link>
                         ) : (
-                          '—'
+                          'None'
                         )}
                       </td>
                       <td className={cn(TD, 'max-w-80 break-words')}>
                         {row.redacted ? (
                           <span className="text-muted-foreground">Removed</span>
                         ) : (
-                          (row.reason ?? '—')
+                          (row.reason ?? 'None')
                         )}
                       </td>
                     </tr>

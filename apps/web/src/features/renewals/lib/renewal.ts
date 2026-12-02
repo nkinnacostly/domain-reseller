@@ -55,7 +55,7 @@ export function renewability(
   if (domain.status === 'redemption') {
     return {
       ok: false,
-      reason: `This domain has passed its grace period and is in redemption. Getting it back is a restore, which costs more than a renewal and can’t be done online yet — email ${BUSINESS.email} and we’ll quote it.`,
+      reason: `This domain has passed its grace period and is in redemption. Getting it back is a restore, which costs more than a renewal and can’t be done online yet. Email ${BUSINESS.email} and we’ll quote it.`,
     }
   }
   if (domain.status === 'pending_delete') {
@@ -97,7 +97,7 @@ export function renewability(
       ok: false,
       reason:
         shortest === 1
-          ? `It’s already registered for as long as a registry allows — ${MAX_YEARS_AHEAD} years ahead.`
+          ? `It’s already registered for as long as a registry allows: ${MAX_YEARS_AHEAD} years ahead.`
           : `Its registry renews it only ${shortest} years at a time, and ${shortest} more would take it past the ${MAX_YEARS_AHEAD} years ahead a registry allows. It can be renewed once it is ${MAX_YEARS_AHEAD - shortest} years or less from expiry.`,
     }
   }

@@ -31,7 +31,7 @@ describe('a certificate in the cart', () => {
     status: 'held',
     total: '₦135,000',
     renewal:
-      'It never renews by itself: when the subscription ends, buy a new certificate — ₦135,000 at today’s price.',
+      'It never renews by itself: when the subscription ends, buy a new certificate (₦135,000 at today’s price).',
     term: '1-year subscription',
     was: null,
     heldUntil: '1:20 pm',
@@ -92,7 +92,7 @@ describe('an order of certificates', () => {
   it('says what is happening, what comes next, and owes refunds for live failures', () => {
     expect(orderNotice('paid', false, 'ssl', 1)?.text).toMatch(/ordering your certificate from/)
     expect(orderNotice('completed', false, 'ssl', 2)?.text).toBe(
-      'Ordered. Next, set them up — open each certificate below.',
+      'Ordered. Next, set them up: open each certificate below.',
     )
     expect(orderNotice('completed', true, 'ssl', 1)?.text).toMatch(/not trusted by browsers/)
     expect(orderNotice('failed', false, 'ssl', 1)?.text).toMatch(
@@ -199,7 +199,7 @@ describe('certificates for search engines and assistants', () => {
     })
     expect(text).toContain('## SSL certificates')
     expect(text).toContain(
-      '[Sectigo PositiveSSL Certificate](https://www.mydomainshub.com/ssl): ₦13,500 — One name.',
+      '[Sectigo PositiveSSL Certificate](https://www.mydomainshub.com/ssl): ₦13,500. One name.',
     )
     expect(text).toContain('It never renews by itself.')
     expect(text).toContain('[SSL certificates](https://www.mydomainshub.com/ssl)')

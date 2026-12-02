@@ -90,7 +90,7 @@ async function Security({ params }: { params: Params }) {
           </li>
           <li>
             The transfer lock must be off for the move to go through
-            {domain.transferLock ? ' — it is on now.' : '.'}
+            {domain.transferLock ? '. It is on now.' : '.'}
           </li>
           <li>
             {windowEnds

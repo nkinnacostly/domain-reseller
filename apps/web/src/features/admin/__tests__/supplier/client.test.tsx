@@ -145,7 +145,7 @@ describe('LiveLedgerSearch', () => {
       take: 25,
     })
     const results = await screen.findByRole('region', { name: 'Live ledger results' })
-    expect(results).toHaveTextContent('30 entries on the test side; showing 1–1.')
+    expect(results).toHaveTextContent('30 entries on the test side; showing 1 to 1.')
     expect(results).toHaveTextContent('audit entry #43')
     expect(within(results).getByText('−$11.31')).toBeInTheDocument()
     expect(within(results).getByText('Domain charge', { exact: false })).toBeInTheDocument()
@@ -455,7 +455,7 @@ describe('SslLookup, PriceCheck and RegistryListing', () => {
     await user.click(screen.getByRole('button', { name: 'Read the listing' }))
     expect(readRegistryPage).toHaveBeenCalledWith({ skip: 0, take: 25 })
     const status = await screen.findByRole('status')
-    expect(status).toHaveTextContent('30 domains on the live side; showing 1–1.')
+    expect(status).toHaveTextContent('30 domains on the live side; showing 1 to 1.')
     expect(status).toHaveTextContent('renewal mode "AutoRenew"')
     await user.click(screen.getByRole('button', { name: 'Next' }))
     expect(readRegistryPage).toHaveBeenLastCalledWith({ skip: 25, take: 25 })

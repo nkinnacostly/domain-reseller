@@ -49,7 +49,7 @@ export const ADMIN_ERROR_WORDS: Readonly<Record<string, string>> = {
   NOT_SANDBOX: 'This account is no longer in the sandbox. Reload the page to see where it is.',
   NO_VERIFIED_DOMAIN: 'The account has no verified domain yet, so it cannot leave the sandbox.',
   PROFILE_INCOMPLETE:
-    'The account profile is not complete — a website, what it sends and its monthly volume — so it cannot leave the sandbox.',
+    'The account profile is not complete (a website, what it sends and its monthly volume), so it cannot leave the sandbox.',
 
   // ── Pause and resume (§7.4, MR5) ──
   NOT_PAUSABLE: 'Only an account in the sandbox or active can be paused. Reload the page.',

@@ -66,19 +66,19 @@ export function orderNotice(
     case 'partially_failed':
       return {
         tone: 'error',
-        text: `Some domains could not be registered — each one says why below. ${
+        text: `Some domains could not be registered. Each one says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid for those is refunded automatically — see Refunds below.'
+            : 'What you paid for those is refunded automatically. See Refunds below.'
         }`,
       }
     case 'failed':
       return {
         tone: 'error',
-        text: `We could not register the domains in this order — each one says why below. ${
+        text: `We could not register the domains in this order. Each one says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid is refunded automatically — see Refunds below.'
+            : 'What you paid is refunded automatically. See Refunds below.'
         }`,
       }
     case 'cancelled':
@@ -114,10 +114,10 @@ function renewalNotice(status: string, testMode: boolean): OrderNotice | null {
     case 'partially_failed':
       return {
         tone: 'error',
-        text: `We could not renew this domain — it says why below. ${
+        text: `We could not renew this domain. It says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid is refunded automatically — see Refunds below.'
+            : 'What you paid is refunded automatically. See Refunds below.'
         }`,
       }
     case 'cancelled':
@@ -148,19 +148,19 @@ function bulkRenewalNotice(status: string, testMode: boolean): OrderNotice | nul
     case 'partially_failed':
       return {
         tone: 'error',
-        text: `Some domains could not be renewed — each one says why below. ${
+        text: `Some domains could not be renewed. Each one says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid for those is refunded automatically — see Refunds below.'
+            : 'What you paid for those is refunded automatically. See Refunds below.'
         }`,
       }
     case 'failed':
       return {
         tone: 'error',
-        text: `We could not renew the domains in this order — each one says why below. ${
+        text: `We could not renew the domains in this order. Each one says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid is refunded automatically — see Refunds below.'
+            : 'What you paid is refunded automatically. See Refunds below.'
         }`,
       }
     case 'cancelled':
@@ -197,10 +197,10 @@ function transferNotice(status: string, testMode: boolean): OrderNotice | null {
     case 'partially_failed':
       return {
         tone: 'error',
-        text: `We could not transfer this domain — it says why below. ${
+        text: `We could not transfer this domain. It says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid is refunded automatically — see Refunds below.'
+            : 'What you paid is refunded automatically. See Refunds below.'
         }`,
       }
     case 'cancelled':
@@ -230,16 +230,16 @@ function certificateNotice(status: string, testMode: boolean, lines: number): Or
     case 'completed':
       return {
         tone: 'success',
-        text: `Ordered. Next, set ${them} up — open ${lines > 1 ? 'each certificate' : 'the certificate'} below.${test}`,
+        text: `Ordered. Next, set ${them} up: open ${lines > 1 ? 'each certificate' : 'the certificate'} below.${test}`,
       }
     case 'partially_failed':
     case 'failed':
       return {
         tone: 'error',
-        text: `We could not order ${status === 'failed' ? (lines > 1 ? 'these certificates' : 'this certificate') : 'some of these certificates'} — each one says why below. ${
+        text: `We could not order ${status === 'failed' ? (lines > 1 ? 'these certificates' : 'this certificate') : 'some of these certificates'}. Each one says why below. ${
           testMode
             ? 'No money moved.'
-            : 'What you paid for those is refunded automatically — see Refunds below.'
+            : 'What you paid for those is refunded automatically. See Refunds below.'
         }`,
       }
     case 'cancelled':
@@ -310,7 +310,7 @@ export function paymentNotice(
           : 'Your domains are still in your cart.'
   switch (payment) {
     case 'paid':
-      return { tone: 'success', text: 'Payment received — thank you.' }
+      return { tone: 'success', text: 'Payment received. Thank you.' }
     case 'cancelled':
       return { tone: 'error', text: `Payment cancelled. Nothing was charged. ${retry}` }
     case 'failed':
@@ -323,7 +323,7 @@ export function paymentNotice(
     case 'pending':
       return {
         tone: 'error',
-        text: "We're still waiting for Flutterwave to confirm this payment. This page updates when it does — nothing is charged twice.",
+        text: "We're still waiting for Flutterwave to confirm this payment. This page updates when it does. Nothing is charged twice.",
       }
     case 'underpaid':
       return {
@@ -336,7 +336,7 @@ export function paymentNotice(
               : kind === 'ssl'
                 ? 'ordered'
                 : 'registered'
-        }. The full amount is being refunded to the card or account you paid with — nothing is needed from you.`,
+        }. The full amount is being refunded to the card or account you paid with. Nothing is needed from you.`,
       }
     case 'mismatch':
       return {

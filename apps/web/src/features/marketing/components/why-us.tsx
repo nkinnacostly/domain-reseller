@@ -13,7 +13,7 @@ export function WhyUs({ rate }: { rate: number | null }) {
     {
       icon: Receipt,
       title: 'The renewal price, upfront',
-      body: 'What a domain renews at sits next to what it costs today — in search results, in your cart and at checkout. The second year is never a surprise.',
+      body: 'What a domain renews at sits next to what it costs today: in search results, in your cart and at checkout. The second year is never a surprise.',
     },
     {
       icon: CurrencyNgn,
@@ -21,7 +21,7 @@ export function WhyUs({ rate }: { rate: number | null }) {
       body:
         rate === null
           ? 'Registries bill in US dollars. We convert at one rate and publish it on our pricing page, rather than burying it in the total.'
-          : `Registries bill in US dollars. We convert at one rate — ₦${rate.toLocaleString('en-NG')} to the dollar today — and publish it on our pricing page.`,
+          : `Registries bill in US dollars. We convert at one rate (₦${rate.toLocaleString('en-NG')} to the dollar today) and publish it on our pricing page.`,
     },
     {
       icon: ShieldCheck,
@@ -31,7 +31,7 @@ export function WhyUs({ rate }: { rate: number | null }) {
     {
       icon: LockKey,
       title: 'Your domain stays yours',
-      body: 'Transfer lock on by default, two-factor authentication for sensitive changes, and your transfer code within five days of asking — never held over a bill.',
+      body: 'Transfer lock on by default, two-factor authentication for sensitive changes, and your transfer code within five days of asking, never held over a bill.',
     },
   ] as const
 

@@ -91,7 +91,7 @@ describe('evaluateStatus', () => {
     )
     expect(late.state).toBe('delayed')
     expect(late.detail).toMatch(
-      /^Delayed — paid orders wait in a queue and are processed when it returns\. It last checked in at 12:44 on 24 September 2026\.$/,
+      /^Delayed\. Paid orders wait in a queue and are processed when it returns\. It last checked in at 12:44 on 24 September 2026\.$/,
     )
   })
 
@@ -129,13 +129,13 @@ describe('evaluateStatus', () => {
       'registry',
     )
     expect(stale.state).toBe('delayed')
-    expect(stale.detail).toMatch(/^Delayed — the last check finished at 10:59 on/)
+    expect(stale.detail).toMatch(/^Delayed\. The last check finished at 10:59 on/)
     expect(stale.detail).toMatch(/Your domains are not affected/)
   })
 
   it('says so when no registry check has ever finished', () => {
     expect(line(healthy({ registryCheckedAt: null }), 'registry').detail).toMatch(
-      /^Delayed — we have no record of a finished check\./,
+      /^Delayed\. We have no record of a finished check\./,
     )
   })
 })

@@ -77,7 +77,7 @@ function Reply({ reply }: { reply: AssistantReply }) {
             </Results>
           ) : null}
           <p className="mt-2 text-xs text-muted-foreground">
-            More options — other extensions and languages — on the{' '}
+            More options (other extensions and languages) on the{' '}
             <Link href="/ideas" className={LINK}>
               name finder
             </Link>
@@ -121,7 +121,7 @@ function Reply({ reply }: { reply: AssistantReply }) {
             <ul className="space-y-1">
               {reply.prices.map((price) => (
                 <li key={price.tld}>
-                  <span className="font-semibold">.{price.tld}</span> — {price.words}
+                  <span className="font-semibold">.{price.tld}</span>: {price.words}
                 </li>
               ))}
             </ul>
@@ -202,7 +202,7 @@ function Setup({ reply }: { reply: Extract<AssistantReply, { kind: 'setup' }> })
           <Link href="/app/domains" className={LINK}>
             My domains
           </Link>
-          , open the domain, go to Nameservers and pick {preset.provider} from the list — it fills
+          , open the domain, go to Nameservers and pick {preset.provider} from the list. It fills
           these in. The change needs two-factor authentication, and some networks keep the old
           nameservers for up to 48 hours.
         </p>

@@ -124,7 +124,7 @@ async function Overview({ params }: { params: Params }) {
         ) : (
           // FR-D7 — never a blank: say what to do next.
           <p className="mt-3 text-sm text-foreground">
-            Not pointed at your host yet — where is your site hosted?
+            Not pointed at your host yet. Where is your site hosted?
           </p>
         )}
         <Link

@@ -34,7 +34,7 @@ export default function LabelsPage() {
           { label: 'Labels' },
         ]}
         title="Labels"
-        description="Coloured tags for your domains — by client, project or anything else. A domain can carry several, and your domains list can be filtered by any of them."
+        description="Coloured tags for your domains, by client, project or anything else. A domain can carry several, and your domains list can be filtered by any of them."
       />
       <Suspense fallback={<PanelSkeleton height="h-72" />}>
         <Labels />

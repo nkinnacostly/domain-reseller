@@ -221,7 +221,7 @@ async function Renew({ searchParams }: { searchParams: Search }) {
             ) : (
               <div className="space-y-4">
                 <p className="text-pretty text-sm/6 text-foreground">
-                  None of the domains chosen can be renewed now — each one below says why.
+                  None of the domains chosen can be renewed now. Each one below says why.
                 </p>
                 <BackLink />
               </div>

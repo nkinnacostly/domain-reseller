@@ -44,7 +44,7 @@ export function EmailTabs({ current }: { current: EmailTab }) {
  * A time in a table cell: the day, then the time in WAT, each kept whole, so
  * a narrow column breaks between them rather than inside "3 Oct 2026".
  */
-export function When({ at, none = '—' }: { at: string | null | undefined; none?: string }) {
+export function When({ at, none = 'None' }: { at: string | null | undefined; none?: string }) {
   if (!at) return <span className="text-muted-foreground">{none}</span>
   return (
     <time dateTime={at}>
@@ -56,7 +56,7 @@ export function When({ at, none = '—' }: { at: string | null | undefined; none
 
 /** An address as SQL masked it (`a•••@gmail.com`); the address itself never reaches the page. */
 export function Masked({ value }: { value: string | null | undefined }) {
-  if (!value) return <span className="text-muted-foreground">—</span>
+  if (!value) return <span className="text-muted-foreground">None</span>
   return <span className="font-mono text-xs break-all">{value}</span>
 }
 
@@ -76,7 +76,7 @@ export function RelatedLinks({
   if (orderId) links.push({ href: adminHref.order(orderId), label: orderNumber ?? 'Order' })
   if (domainId) links.push({ href: adminHref.domain(domainId), label: 'Domain' })
   if (userId) links.push({ href: adminHref.customer(userId), label: `Account ${shortId(userId)}` })
-  if (links.length === 0) return <span className="text-muted-foreground">—</span>
+  if (links.length === 0) return <span className="text-muted-foreground">None</span>
   return (
     <span className="inline-flex flex-wrap justify-end gap-x-3 sm:justify-start">
       {links.map((link) => (

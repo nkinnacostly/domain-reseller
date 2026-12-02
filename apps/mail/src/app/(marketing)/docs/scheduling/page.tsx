@@ -10,7 +10,7 @@ import { BUSINESS } from '@/lib/business'
 export const metadata: Metadata = pageMetadata({
   title: 'Scheduling',
   description:
-    'Send an email later with scheduled_at, move it, or cancel it before it goes — the MyDomainsHub Mail API.',
+    'Send an email later with scheduled_at, move it, or cancel it before it goes, with the MyDomainsHub Mail API.',
   path: '/docs/scheduling',
 })
 
@@ -61,12 +61,12 @@ export default function SchedulingPage() {
         <p>
           The answer is its id, as for any email; its status is <code>queued</code> until our sender
           takes it at that time. Everything is checked twice: when you queue it, and again when it
-          goes — the domain still verified, the key not revoked, the account not paused, no
-          recipient suppressed. If something changed, it is not sent, and its status says why.
+          goes: the domain still verified, the key not revoked, the account not paused, no recipient
+          suppressed. If something changed, it is not sent, and its status says why.
         </p>
         <p>
           It counts against your caps on the day it is to go (Lagos time), and is refused with{' '}
-          <code>429 quota_exceeded</code> if that day is already full — however many days ahead you
+          <code>429 quota_exceeded</code> if that day is already full, however many days ahead you
           queue it.
         </p>
       </DocsSection>
@@ -94,7 +94,7 @@ export default function SchedulingPage() {
 
       <DocsSection id="when" title="Until when">
         <p>
-          You can move or cancel an email while it waits in the queue — scheduled, or not yet picked
+          You can move or cancel an email while it waits in the queue: scheduled, or not yet picked
           up. Once our sender has tried it, it may already be on its way, so both answer{' '}
           <code>409</code> with the email’s status. An email sent without <code>scheduled_at</code>{' '}
           is picked up soon after it is queued, so in practice it is scheduled emails you cancel.

@@ -184,12 +184,12 @@ async function TransferIn({ searchParams }: { searchParams: Search }) {
             <li>Once you have paid, we send the transfer request to the registry.</li>
             <li>
               Your current registrar may email the domain’s owner to approve it. If they don’t
-              answer, the registry completes the transfer after five days — so it usually takes up
-              to five days, and often less.
+              answer, the registry completes the transfer after five days, so it usually takes up to
+              five days, and often less.
             </li>
             <li>
               We don’t change your nameservers, so the domain keeps pointing where it points now. If
-              your current registrar hosts your DNS, copy it to your web host first — some delete it
+              your current registrar hosts your DNS, copy it to your web host first. Some delete it
               when a domain leaves.
             </li>
             <li>

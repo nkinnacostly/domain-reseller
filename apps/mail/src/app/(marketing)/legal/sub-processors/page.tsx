@@ -8,7 +8,7 @@ import { pageMetadata } from '@/features/seo/lib/metadata'
 export const metadata: Metadata = pageMetadata({
   title: 'Sub-processors',
   description:
-    'The companies whose services MyDomainsHub Mail uses to send your email — Amazon SES, Supabase, Vercel, Fly.io, Flutterwave and Cloudflare — what each receives, and where.',
+    'The companies whose services MyDomainsHub Mail uses to send your email (Amazon SES, Supabase, Vercel, Fly.io, Flutterwave and Cloudflare), what each receives, and where.',
   path: '/legal/sub-processors',
 })
 

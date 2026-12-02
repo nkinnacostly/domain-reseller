@@ -129,7 +129,7 @@ export function CartLine({ line }: { line: LineView }) {
                     Renew automatically
                   </span>
                   <span id={`${id}-renew-note`} className="block text-muted-foreground">
-                    At {line.renewal}. Automatic renewal isn’t switched on yet — this records what
+                    At {line.renewal}. Automatic renewal isn’t switched on yet. This records what
                     you want, and you renew from your account.
                   </span>
                 </span>

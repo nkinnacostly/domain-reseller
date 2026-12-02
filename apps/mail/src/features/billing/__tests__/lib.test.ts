@@ -248,7 +248,7 @@ describe('words', () => {
   it('dates on Lagos’s calendar, and the card by its last four only', () => {
     expect(formatDay('2026-10-31T23:30:00Z')).toBe('1 November 2026')
     expect(formatPeriod('2026-10-06T10:00:00Z', '2026-11-06T10:00:00Z')).toBe(
-      '6 October 2026 – 6 November 2026',
+      '6 October 2026 to 6 November 2026',
     )
     expect(cardText({ last4: '4242', brand: 'MASTERCARD' })).toBe('Mastercard ending 4242')
     expect(cardText({ last4: '0001', brand: 'ODD' })).toBe('Card ending 0001')

@@ -193,7 +193,7 @@ export function ApiReference() {
               <a href={`#${operation.id}`} className="break-all">
                 {operation.path}
               </a>
-              <span className="text-sm text-muted-foreground">— {operation.summary}</span>
+              <span className="text-sm text-muted-foreground">{operation.summary}</span>
             </li>
           ))}
         </ul>

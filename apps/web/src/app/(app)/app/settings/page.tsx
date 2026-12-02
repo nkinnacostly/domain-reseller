@@ -143,7 +143,7 @@ export default function SettingsPage() {
           { label: 'Settings' },
         ]}
         title="Settings"
-        description="Your profile, your saved contacts and labels, your password, two-factor sign-in and your devices — what keeps your account, and your domains, yours."
+        description="Your profile, your saved contacts and labels, your password, two-factor sign-in and your devices: what keeps your account, and your domains, yours."
       />
       <Suspense fallback={<PanelSkeleton height="h-96" />}>
         <Settings />

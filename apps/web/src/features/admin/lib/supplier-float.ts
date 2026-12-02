@@ -29,7 +29,7 @@ function atTime(value: string, now: Date): string {
 
 /** The runway as a tile's figure: "about 12 days", "Short by $4.20", "Unknown", "No spend". */
 export function runwayValue(float: FloatState): string {
-  if (float.balanceCents === null || float.balanceCents === undefined) return '—'
+  if (float.balanceCents === null || float.balanceCents === undefined) return 'Unknown'
   if (float.shortByCents !== null && float.shortByCents !== undefined && float.shortByCents > 0) {
     return `Short by ${formatUsd(float.shortByCents)}`
   }
@@ -66,7 +66,7 @@ export function balanceTiles(
     {
       key: 'snapshot',
       label: 'Latest snapshot',
-      value: hasBalance ? formatUsd(float.balanceCents) : '—',
+      value: hasBalance ? formatUsd(float.balanceCents) : 'None',
       hint:
         hasBalance && float.takenAt
           ? `Taken ${atTime(float.takenAt, now)}, ${side} side`
@@ -106,7 +106,7 @@ export function balanceTiles(
     {
       key: 'target',
       label: '21-day target',
-      value: targetKnown(float) ? formatUsd(float.target21dCents) : '—',
+      value: targetKnown(float) ? formatUsd(float.target21dCents) : 'Unknown',
       hint: target.text,
       tone: target.tone,
     },
@@ -115,7 +115,7 @@ export function balanceTiles(
       label: 'Alert level',
       value:
         float.alertCents === null || float.alertCents === undefined
-          ? '—'
+          ? 'Not set'
           : formatUsd(float.alertCents),
       hint: below
         ? 'The balance is below it: a float-low alert is open'
@@ -146,7 +146,7 @@ export function ledgerReadLine(
 ): string {
   if (!float.ledgerReadAt) return 'The supplier ledger has not been read on this side yet.'
   const stale =
-    float.burnState === 'stale' ? ' — over 3 hours ago, so burn and runway are stale' : ''
+    float.burnState === 'stale' ? ', over 3 hours ago, so burn and runway are stale' : ''
   return `Supplier ledger last read ${atTime(float.ledgerReadAt, now)}${stale}.`
 }
 

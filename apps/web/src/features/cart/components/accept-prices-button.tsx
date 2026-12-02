@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Spinner } from '@/components/ui/spinner'
 import { acceptCurrentPrices } from '../actions/cart'
 
-const FAILED = 'We couldn’t update your cart. Nothing has changed — please try again.'
+const FAILED = 'We couldn’t update your cart. Nothing has changed. Please try again.'
 
 /** FR-C4 — a changed price is never applied silently; the customer accepts it. */
 export function AcceptPricesButton() {

@@ -30,7 +30,7 @@ export function ReviewScreening({
           body={REVIEW[decision].body}
           rows={[
             { label: REVIEW.rows.name, value: domain },
-            { label: REVIEW.rows.matched, value: matched.join(', ') || '—' },
+            { label: REVIEW.rows.matched, value: matched.join(', ') || 'None' },
             ...(note ? [{ label: REVIEW.rows.note, value: note }] : []),
           ]}
           confirmLabel={REVIEW[decision].confirm}

@@ -29,7 +29,7 @@ export default function RefundsPage() {
       title="Refund policy"
       intro={
         <p>
-          A domain registration is final the moment the registry accepts it — registries do not
+          A domain registration is final the moment the registry accepts it. Registries do not
           refund us, so we cannot refund you. If we cannot register a domain you paid for, you get
           every naira back.
         </p>
@@ -38,21 +38,21 @@ export default function RefundsPage() {
       <LegalSection id="refunded" title="When you get a refund">
         <ul>
           <li>
-            <strong>The registration could not be completed</strong> — for example someone else
+            <strong>The registration could not be completed</strong>: for example someone else
             registered the name moments before, or the registry refused it. Your order shows which
             domain failed and why.
           </li>
           <li>
-            <strong>The renewal could not be completed</strong> — the registry refused it. The
-            domain keeps its old expiry date, and your order says why.
+            <strong>The renewal could not be completed</strong>: the registry refused it. The domain
+            keeps its old expiry date, and your order says why.
           </li>
           <li>
-            <strong>The transfer could not be completed</strong> — the transfer code was refused, or
+            <strong>The transfer could not be completed</strong>: the transfer code was refused, or
             the current registrar or the registry turned the transfer down. The domain stays where
             it was, and your order says why.
           </li>
           <li>
-            <strong>An SSL certificate could not be ordered</strong> — the certificate authority’s
+            <strong>An SSL certificate could not be ordered</strong>: the certificate authority’s
             supplier refused it, or already holds a certificate for that name. Your order says why.
           </li>
           <li>
@@ -84,11 +84,11 @@ export default function RefundsPage() {
       <LegalSection id="not-refunded" title="When a refund is not possible">
         <ul>
           <li>A domain the registry has registered, including if you change your mind.</li>
-          <li>A domain with a spelling mistake — it is registered exactly as it was typed.</li>
+          <li>A domain with a spelling mistake: it is registered exactly as it was typed.</li>
           <li>A renewal the registry has accepted.</li>
-          <li>A transfer that has completed — the domain is then registered with us.</li>
+          <li>A transfer that has completed: the domain is then registered with us.</li>
           <li>
-            An SSL certificate that has been ordered from the certificate authority — whether or not
+            An SSL certificate that has been ordered from the certificate authority, whether or not
             you set it up, approve it or install it.
           </li>
         </ul>
@@ -102,8 +102,8 @@ export default function RefundsPage() {
         <p>
           A certificate is bought from the certificate authority’s supplier the moment we order it,
           and is not refundable once ordered. If it cannot be ordered at all, you get back what you
-          paid for it automatically, as above. While its subscription lasts you can reissue it free
-          — for example if you lose its private key. If a certificate’s key is lost or stolen, email{' '}
+          paid for it automatically, as above. While its subscription lasts you can reissue it free,
+          for example if you lose its private key. If a certificate’s key is lost or stolen, email{' '}
           <EmailLink /> and we ask the supplier to revoke it; revoking does not refund it.
         </p>
       </LegalSection>

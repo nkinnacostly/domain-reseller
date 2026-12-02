@@ -49,7 +49,7 @@ export function SessionsPanel({ sessions }: { sessions: SessionView[] | null }) 
 
       {sessions === null ? (
         <FormMessage tone="error">
-          We couldn't load your devices just now. Refresh the page to try again — you can still sign
+          We couldn't load your devices just now. Refresh the page to try again. You can still sign
           out every other device below.
         </FormMessage>
       ) : (

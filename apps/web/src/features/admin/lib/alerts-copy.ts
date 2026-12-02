@@ -91,7 +91,7 @@ const spaced = (value: string) => value.replace(/_/g, ' ')
 
 /** Words for an alert kind; a drift alert names its drift. */
 export function alertKindLabel(kind: string | null | undefined): string {
-  if (!kind) return '—'
+  if (!kind) return 'Unknown'
   const known = ALERT_KIND_LABEL[kind]
   if (known) return known
   if (kind.startsWith('drift_')) {
@@ -102,7 +102,7 @@ export function alertKindLabel(kind: string | null | undefined): string {
 }
 
 export function driftKindLabel(kind: string | null | undefined): string {
-  if (!kind) return '—'
+  if (!kind) return 'Unknown'
   return DRIFT_KIND_LABEL[kind] ?? spaced(kind)
 }
 
@@ -114,17 +114,16 @@ function text(value: unknown): string | null {
 }
 
 function expires(value: unknown): string | null {
-  const day = typeof value === 'string' ? formatWatDate(value) : '—'
-  return day === '—' ? null : `expires ${day}`
+  if (typeof value !== 'string' || Number.isNaN(new Date(value).getTime())) return null
+  return `expires ${formatWatDate(value)}`
 }
 
 const join = (...parts: (string | null)[]) => {
   const kept = parts.filter((part): part is string => part !== null)
-  return kept.length > 0 ? kept.join(', ') : '—'
+  return kept.length > 0 ? kept.join(', ') : 'Unknown'
 }
 
-const capital = (value: string) =>
-  value === '—' ? value : value[0]?.toUpperCase() + value.slice(1)
+const capital = (value: string) => (value[0]?.toUpperCase() ?? '') + value.slice(1)
 
 /**
  * "Ours vs registry" from a drift's `detail`, as the reconcile writes it
@@ -170,7 +169,7 @@ export function driftComparison(kind: string, detail: unknown): { ours: string; 
         registry: capital(join(renewal(d.renewal_mode))),
       }
     default:
-      return { ours: '—', registry: '—' }
+      return { ours: 'Unknown', registry: 'Unknown' }
   }
 }
 
@@ -253,7 +252,7 @@ export function cronTone(status: string | null): Tone {
 
 /** "3.4 s" — a run's length. */
 export function formatSeconds(seconds: number | null): string {
-  if (seconds === null || !Number.isFinite(seconds)) return '—'
+  if (seconds === null || !Number.isFinite(seconds)) return 'Unknown'
   if (seconds < 10) return `${seconds.toFixed(1)} s`
   if (seconds < 120) return `${Math.round(seconds)} s`
   return `${Math.round(seconds / 60)} min`

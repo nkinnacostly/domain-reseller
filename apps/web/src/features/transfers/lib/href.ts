@@ -18,8 +18,8 @@ export function parseTransferQuery(raw: string): TransferQuery {
 
 export const TRANSFER_QUERY_MESSAGES = {
   empty: 'Type the domain you want to move here',
-  invalid: 'Use letters, numbers and hyphens — for example getpaid.com',
-  'no-extension': 'Include the extension — for example getpaid.com, not just getpaid',
+  invalid: 'Use letters, numbers and hyphens (for example getpaid.com)',
+  'no-extension': 'Include the extension (for example getpaid.com, not just getpaid)',
 } as const
 
 /** Canonical URL for a check, so every entry point agrees on its shape. */

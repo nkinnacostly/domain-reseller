@@ -60,9 +60,9 @@ export async function TopupsSection({ admin, side }: { admin: AdminPrincipal; si
     {
       key: 'reference',
       header: 'Reference',
-      cell: (row) => (row.reference ? <span className="break-all">{row.reference}</span> : '—'),
+      cell: (row) => (row.reference ? <span className="break-all">{row.reference}</span> : 'None'),
     },
-    { key: 'by', header: 'Recorded by', cell: (row) => row.recordedBy ?? '—' },
+    { key: 'by', header: 'Recorded by', cell: (row) => row.recordedBy ?? 'Not recorded' },
     {
       key: 'corrected',
       header: 'Corrected',
@@ -85,7 +85,7 @@ export async function TopupsSection({ admin, side }: { admin: AdminPrincipal; si
               costing={costing}
             />
           ) : (
-            '—'
+            ''
           )
         ) : mayRecord ? (
           <TopupAction
@@ -96,7 +96,7 @@ export async function TopupsSection({ admin, side }: { admin: AdminPrincipal; si
             costing={costing}
           />
         ) : (
-          '—'
+          ''
         ),
     })
   }
@@ -134,19 +134,19 @@ export async function TopupsSection({ admin, side }: { admin: AdminPrincipal; si
 }
 
 function Corrected({ row, history }: { row: Topup; history: readonly TopupHistoryRow[] }) {
-  if (!row.supersedesId) return <>—</>
+  if (!row.supersedesId) return <>No</>
   const earlier = correctionsOf(row, history)
   return (
     <details className="min-w-0">
       <summary className="inline-flex min-h-11 cursor-pointer items-center rounded text-sm text-foreground underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-        Yes — {earlier.length} earlier {earlier.length === 1 ? 'record' : 'records'}
+        Yes, {earlier.length} earlier {earlier.length === 1 ? 'record' : 'records'}
       </summary>
       <ul className="mt-2 space-y-2 text-sm text-muted-foreground">
         {earlier.map((record) => (
           <li key={record.id}>
             <span className="text-foreground">{formatPaid(record.ngnPaidKobo)}</span> ·{' '}
             <span className="break-all">{record.reference}</span> · {record.recordedBy},{' '}
-            {formatWatDate(record.recordedAt)} — corrected
+            {formatWatDate(record.recordedAt)} (corrected)
           </li>
         ))}
       </ul>

@@ -263,7 +263,7 @@ const CODE_ERROR: Record<string, string> = {
     'We cannot reach the registry that holds this domain just now. Please try again later.',
   INTENT_REQUIRED: 'This request could not be confirmed as yours. Ask for the code again.',
 }
-const CODE_FALLBACK = `We could not reach the registry just now. Please try again in a few minutes — if it keeps failing, email ${BUSINESS.email} and we will send the code within five days.`
+const CODE_FALLBACK = `We could not reach the registry just now. Please try again in a few minutes. If it keeps failing, email ${BUSINESS.email} and we will send the code within five days.`
 
 /**
  * FR-DS5, FR-T5, SEC-2: the transfer code, read from the registry for this

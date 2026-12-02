@@ -39,7 +39,7 @@ export default function ContactPage() {
         <ul>
           <li>Send it from the email address on your account, if you have one.</li>
           <li>Include the domain name, and your order number if it is about a purchase.</li>
-          <li>Never send your password or a two-factor code — we will never ask for them.</li>
+          <li>Never send your password or a two-factor code. We will never ask for them.</li>
         </ul>
       </LegalSection>
 

@@ -13,7 +13,7 @@ import { Accordion } from '@/components/ui/accordion'
 export const SSL_FAQS: { q: string; a: string }[] = [
   {
     q: 'Do I need to buy one?',
-    a: 'Often not. Vercel, Netlify and Cloudflare set up a certificate for your site automatically, and many web hosts — Hostinger and most cPanel hosts among them — include one free. Check your host first. Buy one here when your host does not provide one, or for a server you run yourself.',
+    a: 'Often not. Vercel, Netlify and Cloudflare set up a certificate for your site automatically, and many web hosts (Hostinger and most cPanel hosts among them) include one free. Check your host first. Buy one here when your host does not provide one, or for a server you run yourself.',
   },
   {
     q: 'How long does it last?',
@@ -25,11 +25,11 @@ export const SSL_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How is it approved?',
-    a: 'By email. When you set it up you choose one of the addresses the certificate authority offers for your domain — admin@, administrator@, hostmaster@, postmaster@ or webmaster@ — and it emails a link there. The mailbox has to exist, so create one with your email host first if you need to.',
+    a: 'By email. When you set it up you choose one of the addresses the certificate authority offers for your domain (admin@, administrator@, hostmaster@, postmaster@ or webmaster@), and it emails a link there. The mailbox has to exist, so create one with your email host first if you need to.',
   },
   {
     q: 'Does my domain have to be registered with you?',
-    a: 'No. A certificate can be for any domain you control, wherever it is registered — what matters is that you can read email at one of the approval addresses.',
+    a: 'No. A certificate can be for any domain you control, wherever it is registered. What matters is that you can read email at one of the approval addresses.',
   },
   {
     q: 'Can you make the private key and CSR for me?',

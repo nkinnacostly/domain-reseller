@@ -46,8 +46,8 @@ describe('the effective rate, in numeric kobo per cent (§3.2b)', () => {
   it('shows the rate as naira to the dollar, and how it sits against costing', () => {
     expect(formatRate('1620.0000')).toBe('₦1,620.00/$')
     expect(formatRate(1328.1)).toBe('₦1,328.10/$')
-    expect(formatRate(null)).toBe('—')
-    expect(formatRate('not a rate')).toBe('—')
+    expect(formatRate(null)).toBe('Unknown')
+    expect(formatRate('not a rate')).toBe('Unknown')
     expect(rateAgainstCosting('1620.0000', 1328.1)).toBe('22.0% above costing')
     expect(rateAgainstCosting(1200, 1328.1)).toBe('9.6% below costing')
     expect(rateAgainstCosting(1328.1, 1328.1)).toBe('the same as costing')
@@ -87,8 +87,8 @@ describe('naira typed by a person', () => {
     expect(formatPaid(5_832_000)).toBe('₦58,320')
     expect(formatPaid(5_832_050)).toBe('₦58,320.50')
     expect(formatPaid(5)).toBe('₦0.05')
-    expect(formatPaid(null)).toBe('—')
-    expect(formatPaid(1.5)).toBe('—')
+    expect(formatPaid(null)).toBe('Not recorded')
+    expect(formatPaid(1.5)).toBe('Not recorded')
   })
 })
 

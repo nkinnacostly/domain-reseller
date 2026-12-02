@@ -88,7 +88,7 @@ export function AutoRenewGauge({
       </svg>
       <div className="absolute inset-x-0 top-[40%] flex flex-col items-center text-center">
         <span className="text-4xl font-light tracking-tight text-foreground tabular-nums">
-          {share === null ? '—' : `${share}%`}
+          {share === null ? '' : `${share}%`}
         </span>
         <span className="mt-1 text-xs text-muted-foreground">
           {share === null ? 'Nothing to renew yet' : 'Renew automatically'}

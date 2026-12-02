@@ -350,7 +350,7 @@ export async function listOrders(
       : [
           {
             id: order.id,
-            orderNumber: order.order_number ?? '—',
+            orderNumber: order.order_number ?? 'No number',
             testMode: order.test_mode === true,
             createdAt: order.created_at ?? '',
             paidAt: order.paid_at,
@@ -796,7 +796,7 @@ export async function getOrderDetail(
   return {
     order: {
       id: orderId,
-      orderNumber: order.order_number ?? '—',
+      orderNumber: order.order_number ?? 'No number',
       testMode: order.test_mode === true,
       status: order.status ?? '',
       createdAt: order.created_at ?? '',
