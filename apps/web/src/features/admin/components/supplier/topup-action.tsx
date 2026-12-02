@@ -127,7 +127,7 @@ export function TopupAction({
           rows={[
             { label: RECORD_TOPUP.rows.credit, value: creditWords({ usdCents, occurredAt }) },
             { label: RECORD_TOPUP.rows.paid, value: formatPaid(kobo) },
-            { label: RECORD_TOPUP.rows.reference, value: trimmed || '—' },
+            { label: RECORD_TOPUP.rows.reference, value: trimmed || 'None' },
             { label: RECORD_TOPUP.rows.rate, value: rateWords(rate, costing) },
           ]}
           confirmLabel={copy.confirm}

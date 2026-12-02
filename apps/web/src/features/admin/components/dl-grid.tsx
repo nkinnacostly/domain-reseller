@@ -9,7 +9,7 @@ export function DlGrid({ items, className }: { items: DlItem[]; className?: stri
       {items.map((item) => (
         <div key={item.label} className={cn('min-w-0', item.wide && 'sm:col-span-2 xl:col-span-3')}>
           <dt className="text-sm text-muted-foreground">{item.label}</dt>
-          <dd className="mt-1 break-words text-foreground">{item.value ?? '—'}</dd>
+          <dd className="mt-1 break-words text-foreground">{item.value ?? 'None'}</dd>
         </div>
       ))}
     </dl>

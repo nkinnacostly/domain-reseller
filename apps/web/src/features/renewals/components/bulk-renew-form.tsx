@@ -75,7 +75,7 @@ export function BulkRenewForm({
     >
       {testMode ? (
         <FormMessage tone="success">
-          <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys — no
+          <span className="font-medium">Test mode.</span> Payments use Flutterwave test keys. No
           real money moves, and the renewals are made in the registrar’s test system.
         </FormMessage>
       ) : null}
@@ -95,7 +95,7 @@ export function BulkRenewForm({
         >
           {options.map((option) => (
             <option key={option.years} value={option.years}>
-              {option.years} {option.years === 1 ? 'year' : 'years'} — {option.total}
+              {option.years} {option.years === 1 ? 'year' : 'years'}: {option.total}
             </option>
           ))}
         </select>
@@ -179,7 +179,7 @@ export function BulkRenewForm({
         Pay {chosen.total}
       </SubmitButton>
       <p className="text-pretty text-xs/5 text-muted-foreground">
-        You pay once, on Flutterwave’s secure page — card, bank transfer or USSD.{' '}
+        You pay once, on Flutterwave’s secure page, by card, bank transfer or USSD.{' '}
         {PROCESSING_FEE_NOTE} Each renewal is made once the payment is confirmed. If the registry
         refuses one, what you paid for it is refunded automatically.
       </p>

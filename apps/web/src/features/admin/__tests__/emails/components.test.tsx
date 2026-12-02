@@ -322,7 +322,7 @@ describe('NoticeList', () => {
     expect(screen.queryAllByRole('button')).toEqual([])
     expect(document.querySelector('form')).toBeNull()
     expect(screen.getAllByText('a•••@gmail.com').length).toBeGreaterThan(0)
-    expect(screen.getAllByText('Sent 26–35 days before expiry').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Sent 26 to 35 days before expiry').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Bounced').length).toBeGreaterThan(0)
     expect(screen.getAllByText('No report yet').length).toBeGreaterThan(0)
     expect(screen.getAllByText('Not yet').length).toBeGreaterThan(0)
@@ -556,7 +556,7 @@ describe('small parts', () => {
 
   it('links what an email was for by id, or shows a dash', () => {
     const { container } = render(<RelatedLinks />)
-    expect(container).toHaveTextContent('—')
+    expect(container).toHaveTextContent('None')
     render(<RelatedLinks orderId={ids.order} domainId={ids.domain} />)
     expect(screen.getByRole('link', { name: 'Order' })).toHaveAttribute(
       'href',

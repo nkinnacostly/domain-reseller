@@ -145,7 +145,7 @@ describe('the AI page', () => {
     const impact = screen.getByRole('region', { name: 'Is it working?' })
     expect(within(impact).getByText('3 of 40 paid new domains (8%)')).toBeInTheDocument()
     expect(within(impact).getByText('2 of 40 paid new domains (5%)')).toBeInTheDocument()
-    expect(within(impact).getByText(/45% — 9 of 20 domains/)).toBeInTheDocument()
+    expect(within(impact).getByText(/45% \(9 of 20 domains/)).toBeInTheDocument()
     expect(
       within(impact).getByText(/10 asked: 7 answered from the help pages, 2 pointed to email/),
     ).toBeInTheDocument()
@@ -156,7 +156,7 @@ describe('the AI page', () => {
     expect(within(impact).getByText(NOT_MEASURED.supportEmails)).toBeInTheDocument()
     // AI phase 5: the site assistant's lines and its messages.
     const five = within(impact).getByRole('region', {
-      name: 'Phase 5 — one assistant on every page',
+      name: 'Phase 5: one assistant on every page',
     })
     expect(within(five).getByText('6 of 40 paid new domains (15%)')).toBeInTheDocument()
     expect(
@@ -189,7 +189,7 @@ describe('the AI page', () => {
 describe('the AI page’s words', () => {
   it('never divides by nothing', () => {
     expect(shareWords(0, 0, 'paid new domains')).toBe(
-      'None — no paid new domains in the last 30 days.',
+      'None. No paid new domains in the last 30 days.',
     )
     expect(pointedWords(0, 0)).toMatch(/^No domains were registered/)
     expect(screeningWords(0, 0, 0)).toBe('No new names screened.')

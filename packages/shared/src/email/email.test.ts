@@ -222,7 +222,7 @@ describe('renderNotice', () => {
       'getpaid.ai (Registration, 2 years · renews at ₦273,000 every 2 years): ₦273,000',
     )
     expect(text).not.toContain('/yr')
-    expect(version).toBe('order_receipt@3')
+    expect(version).toBe('order_receipt@4')
   })
 
   it('words a certificate line by its term and the price of a new one (FR-SSL-6, N8)', () => {

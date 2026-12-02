@@ -36,13 +36,13 @@ function contactItems(contact: RevealedContact) {
     joined(contact.city, contact.state, contact.zipCode),
   ].filter((line): line is string => Boolean(line?.trim()))
   return [
-    { label: 'Name', value: joined(contact.firstName, contact.lastName) || '—' },
-    { label: 'Organisation', value: contact.company || '—' },
+    { label: 'Name', value: joined(contact.firstName, contact.lastName) || 'None' },
+    { label: 'Organisation', value: contact.company || 'None' },
     {
       label: 'Email',
-      value: contact.email ? <span className="break-all">{contact.email}</span> : '—',
+      value: contact.email ? <span className="break-all">{contact.email}</span> : 'None',
     },
-    { label: 'Phone', value: phone || '—' },
+    { label: 'Phone', value: phone || 'None' },
     {
       label: 'Address',
       value:
@@ -55,7 +55,7 @@ function contactItems(contact: RevealedContact) {
             ))}
           </span>
         ) : (
-          '—'
+          'None'
         ),
       wide: true,
     },

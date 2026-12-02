@@ -126,7 +126,7 @@ export function retryBody(facts: JobFacts): string {
     case 'update_contacts':
       return RETRY_SETTINGS_BODY
     case 'ssl_initialize':
-      return `If the order was already sent, the worker only reads its status — it never buys twice.${
+      return `If the order was already sent, the worker only reads its status. It never buys twice.${
         facts.status !== 'failed'
           ? ''
           : facts.pendingRefundKobo === null
@@ -135,7 +135,7 @@ export function retryBody(facts: JobFacts): string {
       }`
     case 'ssl_configure':
     case 'ssl_reissue':
-      return 'If the order was already sent, the worker only reads its status — it never buys twice.'
+      return 'If the order was already sent, the worker only reads its status. It never buys twice.'
     default:
       return 'The worker picks the job up again on its next run.'
   }
@@ -385,7 +385,7 @@ export function transferStateWords(result: AdminTransferState): string {
     case 'cancelled':
       return `${at}: cancelled at the registry${on(result.finalAt)}`
     case 'completed':
-      return `${at}: landed — record it in the SQL editor (DEPLOY §6)`
+      return `${at}: landed. Record it in the SQL editor (DEPLOY §6)`
     case 'pending':
       return `${at}: still waiting at the registry${result.requestedAt ? ` (asked${on(result.requestedAt)})` : ''}`
     default:
@@ -401,9 +401,9 @@ const RENEW_REASON: Readonly<Record<string, string>> = {
 export function renewCheckWords(result: AdminRenewCheck): string {
   const at = `Read at ${formatWatTime(result.readAt)}`
   if (result.renewable && !result.renewalLock) return `${at}: the registry would renew it`
-  if (result.renewalLock) return `${at}: the registry would not renew it — renewal is locked`
+  if (result.renewalLock) return `${at}: the registry would not renew it (renewal is locked)`
   const why = result.reasonKey ? (RENEW_REASON[result.reasonKey] ?? null) : null
   return why
-    ? `${at}: the registry would not renew it — ${why}`
+    ? `${at}: the registry would not renew it (${why})`
     : `${at}: the registry would not renew it`
 }

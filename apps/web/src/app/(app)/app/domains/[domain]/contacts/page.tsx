@@ -47,7 +47,7 @@ async function Contacts({ params }: { params: Params }) {
     <div className="grid gap-4 xl:grid-cols-[1fr_1.4fr]">
       <Panel labelledBy="registrant-heading" className="h-fit text-sm/6">
         <h2 id="registrant-heading" className={PANEL_HEADING}>
-          Registrant — the legal owner
+          Registrant (the legal owner)
         </h2>
         <RegistrantSummary registrant={domain.registrant} className="mt-2 text-muted-foreground" />
         {alsoHolds ? <p className="mt-3 text-muted-foreground">{alsoHolds}</p> : null}

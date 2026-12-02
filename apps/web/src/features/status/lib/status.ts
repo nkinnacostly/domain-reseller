@@ -103,7 +103,7 @@ export function evaluateStatus(status: PublicStatus): StatusReport {
     state: gatewayUp ? 'operational' : 'delayed',
     detail: gatewayUp
       ? `Running. It last checked in at ${formatStatusTime(status.gatewaySeenAt as string)}.`
-      : `Delayed — paid orders wait in a queue and are processed when it returns. ${
+      : `Delayed. Paid orders wait in a queue and are processed when it returns. ${
           status.gatewaySeenAt
             ? `It last checked in at ${formatStatusTime(status.gatewaySeenAt)}.`
             : 'We have no record of it checking in.'
@@ -116,7 +116,7 @@ export function evaluateStatus(status: PublicStatus): StatusReport {
     meaning: 'Whether any paid order is taking longer than usual to complete.',
     state: status.ordersDelayed ? 'delayed' : 'operational',
     detail: status.ordersDelayed
-      ? 'Delayed — some are taking longer than usual. They stay in the queue until they are processed.'
+      ? 'Delayed. Some are taking longer than usual. They stay in the queue until they are processed.'
       : 'None is waiting longer than usual.',
   }
 
@@ -133,10 +133,10 @@ export function evaluateStatus(status: PublicStatus): StatusReport {
     state: registryUp ? 'operational' : 'delayed',
     detail: registryUp
       ? `The last check finished at ${formatStatusTime(status.registryCheckedAt as string)}.`
-      : `Delayed — ${
+      : `Delayed. ${
           status.registryCheckedAt
-            ? `the last check finished at ${formatStatusTime(status.registryCheckedAt)}`
-            : 'we have no record of a finished check'
+            ? `The last check finished at ${formatStatusTime(status.registryCheckedAt)}`
+            : 'We have no record of a finished check'
         }. Your domains are not affected, but expiry dates and nameservers in your account may be out of date until the next one.`,
   }
 

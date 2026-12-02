@@ -91,7 +91,7 @@ describe('the privacy notice names DeepSeek only while the name finder is on (N9
     expect(item).toHaveTextContent('servers in China')
     // Migration 73: a bought name that contains a listed brand, and only that name.
     expect(item).toHaveTextContent('that name alone is sent for a second opinion')
-    expect(item).toHaveTextContent('your order is never held for it')
+    expect(item).toHaveTextContent('Your order is never held for it')
     expect(item).toHaveTextContent('Nothing that names you is sent')
     // Migration 74: the ops copilot sees an alert's text, masked.
     expect(item).toHaveTextContent('alert’s text with domain names and contact details taken out')

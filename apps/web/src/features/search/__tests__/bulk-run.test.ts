@@ -220,7 +220,7 @@ describe('result rows', () => {
     ])
     expect(rows[1]?.note).toBe("We don't sell .edu")
     expect(rows[2]?.note).toMatch(/Mixes Latin and Cyrillic letters/)
-    expect(rows[3]?.note).toBe('Too short for .io (3–63 characters)')
+    expect(rows[3]?.note).toBe('Too short for .io (3 to 63 characters)')
   })
 
   it('prices only an available name, with both prices (N8)', () => {

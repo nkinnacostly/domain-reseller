@@ -37,7 +37,7 @@ describe('a transfer order', () => {
   it('says a failed transfer is refunded — or, for a test payment, that no money moved', () => {
     expect(orderNotice('failed', false, 'transfer')).toEqual({
       tone: 'error',
-      text: expect.stringMatching(/refunded automatically — see Refunds below/),
+      text: expect.stringMatching(/refunded automatically. See Refunds below/),
     })
     expect(orderNotice('partially_failed', true, 'transfer')?.text).toMatch(/No money moved\.$/)
   })
@@ -78,7 +78,7 @@ describe('a transfer order', () => {
 
   it('shows its status as a transfer', () => {
     const { rerender } = render(<OrderStatus status="paid" kind="transfer" />)
-    expect(screen.getByText('Paid — transfer queued')).toBeInTheDocument()
+    expect(screen.getByText('Paid, transfer queued')).toBeInTheDocument()
     rerender(<OrderStatus status="provisioning" kind="transfer" />)
     expect(screen.getByText('Transferring')).toBeInTheDocument()
     rerender(<OrderStatus status="completed" kind="transfer" />)

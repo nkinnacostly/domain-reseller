@@ -198,7 +198,7 @@ export async function WhoisResult({
           summary={
             <p>
               We asked the .{tld} registry about {domain} but got no usable answer. Registries are
-              sometimes slow or briefly down — try again in a minute.
+              sometimes slow or briefly down. Try again in a minute.
             </p>
           }
         >

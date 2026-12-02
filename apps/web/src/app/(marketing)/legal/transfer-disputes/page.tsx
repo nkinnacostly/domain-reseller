@@ -38,12 +38,12 @@ export default function TransferDisputesPage() {
         <ul>
           <li>
             Turn the transfer lock off and get the domain’s transfer code on its Security page in
-            your account — straight away, after a two-factor check. If that page cannot reach the
+            your account, straight away, after a two-factor check. If that page cannot reach the
             registry, email <EmailLink /> and we send the code within five days.
           </li>
           <li>We never refuse or delay a transfer because of a billing dispute.</li>
           <li>
-            A transfer can be refused only for the reasons the policy allows — for example evidence
+            A transfer can be refused only for the reasons the policy allows, for example evidence
             of fraud, a dispute over who the registrant is, an open UDRP case or court order, or a
             domain registered, transferred or changed owner in the last {TRANSFER_LOCK_DAYS} days.
           </li>

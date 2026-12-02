@@ -51,13 +51,13 @@ describe('ExactResult', () => {
   it('keeps the one-year wording exactly as it was', () => {
     render(<ExactResult row={row()} />)
     expect(screen.getByText('first year')).toBeInTheDocument()
-    expect(screen.getByText(/every year after — higher than the first/)).toBeInTheDocument()
+    expect(screen.getByText(/every year after \(higher than the first\)/)).toBeInTheDocument()
     expect(screen.getByText(/register for up to 10 years/)).toBeInTheDocument()
   })
 
   it('states .ai’s real minimum charge and renewal, with no per-year price (N8, N9b)', () => {
     render(<ExactResult row={ai()} />)
-    expect(screen.getByText('for 2 years — the shortest term .ai allows')).toBeInTheDocument()
+    expect(screen.getByText('for 2 years (the shortest term .ai allows)')).toBeInTheDocument()
     expect(screen.getByText('₦273,000 every 2 years')).toBeInTheDocument()
     expect(screen.getByText('after the first 2 years')).toBeInTheDocument()
     expect(screen.getByRole('article')).not.toHaveTextContent(/\/yr|first year/)
@@ -132,7 +132,7 @@ describe('ExactResult', () => {
 
   it('names the length rule a name breaks (FR-S9)', () => {
     render(<ExactResult row={lengthRow('ab', 'io', { kind: 'too-short', min: 3, max: 63 })} />)
-    expect(screen.getByText('Too short for .io (3–63 characters).')).toBeInTheDocument()
+    expect(screen.getByText('Too short for .io (3 to 63 characters).')).toBeInTheDocument()
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
   })
 })

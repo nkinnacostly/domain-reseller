@@ -71,8 +71,8 @@ describe('which domains can change their settings', () => {
 
 describe('pendingLabel', () => {
   it('says which way a change is going while the registry has not confirmed it', () => {
-    expect(pendingLabel(false)).toBe('Turning off — waiting for the registry')
-    expect(pendingLabel(true)).toBe('Turning on — waiting for the registry')
+    expect(pendingLabel(false)).toBe('Turning off, waiting for the registry')
+    expect(pendingLabel(true)).toBe('Turning on, waiting for the registry')
     expect(pendingLabel(null)).toBeNull()
   })
 })
@@ -181,13 +181,13 @@ describe('activity for registry-side settings', () => {
 
   it('says a delay is the registry’s, and when a change was given up on', () => {
     expect(describeEvent('transfer_lock_delayed', {})).toBe(
-      'Transfer lock change delayed — waiting on the registry',
+      'Transfer lock change delayed, waiting on the registry',
     )
     expect(describeEvent('privacy_delayed', {})).toBe(
-      'Contact privacy change delayed — waiting on the registry',
+      'Contact privacy change delayed, waiting on the registry',
     )
     expect(describeEvent('contacts_delayed', {})).toBe(
-      'Contact change delayed — waiting on the registry',
+      'Contact change delayed, waiting on the registry',
     )
     expect(describeEvent('transfer_lock_not_applied', {})).toBe('Transfer lock change not applied')
     expect(describeEvent('privacy_not_applied', {})).toBe('Contact privacy change not applied')

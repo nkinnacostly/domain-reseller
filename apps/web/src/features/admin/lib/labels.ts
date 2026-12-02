@@ -107,6 +107,6 @@ export const LEDGER_STATE_LABEL: Record<string, string> = {
 
 /** The word for a value from one of the maps above; the value itself when unknown. */
 export function labelFor(map: Record<string, string>, value: string | null | undefined): string {
-  if (value === null || value === undefined || value === '') return '—'
+  if (value === null || value === undefined || value === '') return 'None'
   return map[value] ?? value.replace(/_/g, ' ')
 }

@@ -315,7 +315,7 @@ test.describe('nameserver change', () => {
     await nameserverRow(page, 2).fill('ns2.vercel-dnss.com')
     await form.getByRole('button', { name: 'Save nameservers' }).click()
     await expect(form.getByRole('alert')).toContainText(
-      "ns2.vercel-dnss.com doesn't exist — check the spelling",
+      "ns2.vercel-dnss.com doesn't exist. Check the spelling",
       {
         timeout: 20_000,
       },

@@ -18,7 +18,7 @@ const STEPS = [
   {
     n: '02',
     title: 'Get the auth code',
-    body: 'Ask your current registrar for it — also called the EPP or transfer code. They must give it to you within five days.',
+    body: 'Ask your current registrar for it (also called the EPP or transfer code). They must give it to you within five days.',
   },
   {
     n: '03',

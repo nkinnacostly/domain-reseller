@@ -111,7 +111,7 @@ describe('OrdersList', () => {
     )
     const table = screen.getByRole('table')
     expect(within(table).getByRole('link', { name: 'Account 2a2b2c2d' })).toBeInTheDocument()
-    expect(within(table).getAllByText('—').length).toBeGreaterThan(0)
+    expect(within(table).getAllByText('None').length).toBeGreaterThan(0)
   })
 
   it('refuses an email search, keeps it out of every link, and points to Customers', () => {
@@ -297,7 +297,7 @@ describe('OrderFunnelStrip', () => {
     render(<OrderFunnelStrip funnel={funnel} range={range} />)
     const region = screen.getByRole('region', { name: 'Funnel' })
     expect(
-      within(region).getByText('Orders placed 4 Sept 2026 – 3 Oct 2026 (WAT)'),
+      within(region).getByText('Orders placed 4 Sept 2026 to 3 Oct 2026 (WAT)'),
     ).toBeInTheDocument()
     expect(within(region).getByText('counted since 1 Oct 2026')).toBeInTheDocument()
     expect(within(region).getByText('2 min')).toBeInTheDocument()

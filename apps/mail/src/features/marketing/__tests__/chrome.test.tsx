@@ -113,7 +113,7 @@ describe('the public footer', () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date('2028-03-01T12:00:00Z'))
     render(<p>{await CopyrightYear()}</p>)
-    expect(screen.getByText(`${LAUNCH_YEAR}–2028`)).toBeInTheDocument()
+    expect(screen.getByText(`${LAUNCH_YEAR} to 2028`)).toBeInTheDocument()
   })
 
   it('shows the launch year alone in the launch year', async () => {

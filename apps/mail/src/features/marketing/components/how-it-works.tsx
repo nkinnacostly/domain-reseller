@@ -47,7 +47,7 @@ export const STEPS: Step[] = [
     body: (
       <>
         Post each email to <code className={CODE}>/api/v1/emails</code> with a from, to, subject,
-        and html or text — up to {EMAIL_LIMITS.maxRecipients} recipients. With an{' '}
+        and html or text (up to {EMAIL_LIMITS.maxRecipients} recipients). With an{' '}
         <code className={CODE}>Idempotency-Key</code>, a retry within 24 hours never sends it twice.
         Or send over SMTP through <code className={CODE}>{SMTP_SETTINGS.host}</code>, with the key
         as the password.
@@ -59,7 +59,7 @@ export const STEPS: Step[] = [
     icon: ChartLineUp,
     body: (
       <>
-        Each email moves from queued to sent, then delivered — or bounced, complained or failed.
+        Each email moves from queued to sent, then delivered (or bounced, complained or failed).
         Read its status in your dashboard, or from{' '}
         <code className={CODE}>GET /api/v1/emails/&#123;id&#125;</code>.
       </>

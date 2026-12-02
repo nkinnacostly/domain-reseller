@@ -79,7 +79,7 @@ export function absorbedText(absorbed: boolean | null | undefined): string {
 
 /** "820 ms", "2.4 s". */
 export function durationText(ms: number | null | undefined): string {
-  if (ms === null || ms === undefined || !Number.isFinite(ms)) return '—'
+  if (ms === null || ms === undefined || !Number.isFinite(ms)) return 'None'
   if (ms < 1000) return `${Math.round(ms)} ms`
   return `${(ms / 1000).toFixed(1)} s`
 }
@@ -87,7 +87,7 @@ export function durationText(ms: number | null | undefined): string {
 /** A median wait in words: "45 s", "12 min", "3 h 5 min", "2 days 4 h". */
 export function waitText(seconds: number | null | undefined): string {
   if (seconds === null || seconds === undefined || !Number.isFinite(seconds) || seconds < 0) {
-    return '—'
+    return 'None'
   }
   const s = Math.round(seconds)
   if (s < 60) return `${s} s`
@@ -105,7 +105,7 @@ export function waitText(seconds: number | null | undefined): string {
 
 /** An event type or code as words: `nameservers_requested` → "Nameservers requested". */
 export function sentenceCase(value: string | null | undefined): string {
-  if (!value) return '—'
+  if (!value) return 'None'
   const words = value.replace(/_/g, ' ').trim()
   return words.charAt(0).toUpperCase() + words.slice(1)
 }

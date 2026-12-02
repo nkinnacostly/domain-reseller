@@ -39,7 +39,7 @@ function StatusCell({ status, testMode }: { status: string; testMode: boolean })
 }
 
 function Code({ value }: { value: string | null }) {
-  return value ? <code className="font-mono text-xs break-words">{value}</code> : <>—</>
+  return value ? <code className="font-mono text-xs break-words">{value}</code> : <>None</>
 }
 
 /** The filters every queue list shares: status, kind and the days it was made. */
@@ -170,7 +170,7 @@ export function JobsTable({
       key: 'next',
       header: 'Next try',
       sort: 'next',
-      cell: (row) => (row.status === 'queued' ? formatWat(row.runAfter) : '—'),
+      cell: (row) => (row.status === 'queued' ? formatWat(row.runAfter) : 'None'),
     },
     { key: 'created', header: 'Made', sort: 'created', cell: (row) => formatWat(row.createdAt) },
     { key: 'updated', header: 'Updated', sort: 'updated', cell: (row) => formatWat(row.updatedAt) },

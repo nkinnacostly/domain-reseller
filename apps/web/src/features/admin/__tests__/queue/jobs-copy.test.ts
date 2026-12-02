@@ -112,7 +112,7 @@ describe('Retry, by kind (ADMIN-SPEC §5.2 B4)', () => {
 
   it('says a certificate job never buys twice', () => {
     const words =
-      'If the order was already sent, the worker only reads its status — it never buys twice.'
+      'If the order was already sent, the worker only reads its status. It never buys twice.'
     expect(retryBody(job({ kind: 'ssl_configure' }))).toBe(words)
     expect(retryBody(job({ kind: 'ssl_reissue' }))).toBe(words)
     expect(retryBody(job({ kind: 'ssl_initialize' }))).toBe(words)
@@ -386,7 +386,7 @@ describe('what a live read found', () => {
       /^Read at 14:05 WAT: cancelled at the registry on 30 Sept? 2026$/,
     )
     expect(transferStateWords({ ...base, state: 'completed' })).toBe(
-      'Read at 14:05 WAT: landed — record it in the SQL editor (DEPLOY §6)',
+      'Read at 14:05 WAT: landed. Record it in the SQL editor (DEPLOY §6)',
     )
     expect(transferStateWords({ ...base, state: 'pending' })).toMatch(
       /^Read at 14:05 WAT: still waiting at the registry \(asked on 20 Sept? 2026\)$/,
@@ -409,10 +409,10 @@ describe('what a live read found', () => {
     }
     expect(renewCheckWords(base)).toBe('Read at 14:05 WAT: the registry would renew it')
     expect(renewCheckWords({ ...base, renewalLock: true })).toBe(
-      'Read at 14:05 WAT: the registry would not renew it — renewal is locked',
+      'Read at 14:05 WAT: the registry would not renew it (renewal is locked)',
     )
     expect(renewCheckWords({ ...base, renewable: false, reasonKey: 'PERIOD_NOT_ALLOWED' })).toBe(
-      "Read at 14:05 WAT: the registry would not renew it — the registry doesn't allow that period",
+      "Read at 14:05 WAT: the registry would not renew it (the registry doesn't allow that period)",
     )
     expect(renewCheckWords({ ...base, renewable: false, reasonKey: 'NOT_RENEWABLE' })).toBe(
       'Read at 14:05 WAT: the registry would not renew it',

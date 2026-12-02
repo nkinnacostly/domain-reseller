@@ -21,7 +21,7 @@ describe('a renewal order for several domains', () => {
   it('treats a partial success as normal, and owes a refund only for a live order', () => {
     expect(orderNotice('partially_failed', false, 'renew', 2)).toEqual({
       tone: 'error',
-      text: 'Some domains could not be renewed — each one says why below. What you paid for those is refunded automatically — see Refunds below.',
+      text: 'Some domains could not be renewed. Each one says why below. What you paid for those is refunded automatically. See Refunds below.',
     })
     expect(orderNotice('failed', false, 'renew', 2)?.text).toMatch(/refunded automatically/)
     expect(orderNotice('failed', true, 'renew', 2)?.text).toMatch(/No money moved\.$/)

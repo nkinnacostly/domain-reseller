@@ -132,7 +132,7 @@ test.describe('billing, on a mock Flutterwave', () => {
 
     await row.getByRole('link').click()
     await expect(page.getByRole('heading', { name: 'Receipt', level: 1 })).toBeVisible()
-    await expect(page.getByText('Test payment — not a tax invoice.')).toBeVisible()
+    await expect(page.getByText('Test payment. Not a tax invoice.')).toBeVisible()
     await expect(page.getByText('RC 9771867')).toBeVisible()
     await expect(page.getByText('TIN 2622401595060')).toBeVisible()
     await expect(page.locator('[data-invoice-total]')).toHaveText('₦21,500')

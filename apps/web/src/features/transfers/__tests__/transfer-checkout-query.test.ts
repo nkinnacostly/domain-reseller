@@ -91,7 +91,7 @@ describe('getTransferCheckoutView (FR-T1, FR-T2)', () => {
   it('explains input that is not a domain, before any lookup', async () => {
     await expect(getTransferCheckoutView('getpaid')).resolves.toEqual({
       state: 'invalid',
-      message: 'Include the extension — for example getpaid.com, not just getpaid',
+      message: 'Include the extension (for example getpaid.com, not just getpaid)',
     })
     expect(lookupDomain).not.toHaveBeenCalled()
   })

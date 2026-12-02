@@ -82,7 +82,7 @@ describe('ServiceStatus', () => {
     expect(provisioning).toHaveAttribute('data-state', 'delayed')
     expect(provisioning).toHaveTextContent('Delayed')
     expect(provisioning).toHaveTextContent(
-      'paid orders wait in a queue and are processed when it returns',
+      'Paid orders wait in a queue and are processed when it returns',
     )
   })
 

@@ -153,11 +153,11 @@ export function NameserverForm({
           }}
           className={inputClass}
         >
-          <option value="">Somewhere else — I'll paste them</option>
+          <option value="">Somewhere else (I'll paste them)</option>
           {/* Shown only while chosen, by "Use default DNS": the registrar's own pair is not a host. */}
           {onDefault ? (
             <option value={registrarDefault.id} disabled>
-              Nowhere yet — the registrar's default
+              Nowhere yet (the registrar's default)
             </option>
           ) : null}
           {presets.map((candidate) => (
@@ -190,7 +190,7 @@ export function NameserverForm({
       <fieldset aria-describedby={`${id}-rows-hint`}>
         <legend className="text-sm font-medium text-foreground">Nameservers</legend>
         <p id={`${id}-rows-hint`} className="mt-1 text-xs text-muted-foreground">
-          Two or more, one per row — exactly as your host gave them.
+          Two or more, one per row, exactly as your host gave them.
         </p>
         <ul className="mt-3 space-y-2.5">
           {rows.map((row, index) => (
@@ -268,7 +268,7 @@ export function NameserverForm({
           <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
           <div>
             Your current DNS provider answers for {domain} right now: {currentRecords.join(', ')}.
-            Once you switch, those records stop working unless your new host has them too — copy
+            Once you switch, those records stop working unless your new host has them too. Copy
             anything you still need, such as email (MX) records, first.
           </div>
         </div>
@@ -289,7 +289,7 @@ export function NameserverForm({
       {data && 'ok' in data ? (
         <FormMessage tone="success">
           {data.unchanged
-            ? 'Those are already the nameservers on file — nothing to change.'
+            ? 'Those are already the nameservers on file. Nothing to change.'
             : DELIVERY_MESSAGE[data.delivery]}
           {data.warnings.length ? (
             <ul className="mt-1 list-disc pl-5">

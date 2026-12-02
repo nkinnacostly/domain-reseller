@@ -96,7 +96,7 @@ describe('certificateState', () => {
       label: 'mystery state',
       tone: 'neutral',
     })
-    expect(certificateState(null, null, NOW).label).toBe('—')
+    expect(certificateState(null, null, NOW).label).toBe('None')
   })
 
   it('says Expired for an issued certificate past its date, and warns close to it', () => {
@@ -167,7 +167,7 @@ describe('the supplier’s word', () => {
 describe('statusReadWords', () => {
   it('says what a read found, in our words, with the read time in WAT', () => {
     expect(statusReadWords(read())).toBe(
-      'Read at 12:05 WAT: Active — issued; the certificate expires 20 Apr 2027; the subscription ends 1 Oct 2027',
+      'Read at 12:05 WAT: Active (issued; the certificate expires 20 Apr 2027; the subscription ends 1 Oct 2027)',
     )
     expect(statusReadWords(read({ outcome: 'not_found', status: null }))).toBe(
       'Read at 12:05 WAT: DomainNameAPI has no certificate under this name',
@@ -182,7 +182,7 @@ describe('statusReadWords', () => {
           subscriptionEndsAt: null,
         }),
       ),
-    ).toBe('Read at 12:05 WAT: Waiting for approval — set up, not issued yet')
+    ).toBe('Read at 12:05 WAT: Waiting for approval (set up, not issued yet)')
     expect(
       statusReadWords(
         read({
@@ -194,7 +194,7 @@ describe('statusReadWords', () => {
         }),
       ),
     ).toBe(
-      'Read at 12:05 WAT: Waiting for set-up — not set up yet; the subscription ends 1 Oct 2027',
+      'Read at 12:05 WAT: Waiting for set-up (not set up yet; the subscription ends 1 Oct 2027)',
     )
   })
 
@@ -210,7 +210,7 @@ describe('statusReadWords', () => {
       }),
     )
     expect(words).toBe(
-      'Read at 12:05 WAT: a status word we don’t know — the certificate expires 21 Apr 2027',
+      'Read at 12:05 WAT: a status word we don’t know (the certificate expires 21 Apr 2027)',
     )
     expect(words).not.toContain('BrandNewWord')
     expect(

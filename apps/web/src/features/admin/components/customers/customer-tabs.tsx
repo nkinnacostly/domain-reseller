@@ -197,7 +197,7 @@ const ORDER_COLUMNS: Column<CustomerOrder>[] = [
     key: 'invoice',
     header: 'Invoice',
     className: 'whitespace-nowrap',
-    cell: (row) => row.invoiceNumber ?? '—',
+    cell: (row) => row.invoiceNumber ?? 'None',
   },
 ]
 
@@ -358,7 +358,7 @@ const CERTIFICATE_COLUMNS: Column<CustomerCertificateRow>[] = [
       </span>
     ),
   },
-  { key: 'product', header: 'Product', cell: (row) => row.product ?? '—' },
+  { key: 'product', header: 'Product', cell: (row) => row.product ?? 'None' },
   {
     key: 'status',
     header: 'Status',

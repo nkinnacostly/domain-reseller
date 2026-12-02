@@ -232,7 +232,7 @@ function cronColumns(now: Date): Column<CronJob>[] {
       key: 'schedule',
       header: 'Schedule',
       cell: (row) =>
-        row.schedule ? <code className="font-mono text-sm">{row.schedule}</code> : '—',
+        row.schedule ? <code className="font-mono text-sm">{row.schedule}</code> : 'None',
     },
     { key: 'last', header: 'Last run', cell: (row) => <SeenAt at={row.lastRunAt} now={now} /> },
     {

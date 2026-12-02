@@ -147,7 +147,7 @@ async function Incidents({ searchParams }: { searchParams: Params }) {
                         ) : null}
                       </td>
                       <td className={cn(TD, 'font-mono text-xs')}>
-                        {row.providerReference ?? '—'}
+                        {row.providerReference ?? 'None'}
                       </td>
                       <td className={TD}>
                         {row.resolvedAt ? (

@@ -43,7 +43,7 @@ function kindWords(row: SslProductRow): string {
   if (row.isMultiDomain) {
     parts.push(row.maxNames ? `up to ${formatCount(row.maxNames)} names` : 'several names')
   }
-  return parts.filter(Boolean).join(' · ') || '—'
+  return parts.filter(Boolean).join(' · ') || 'Unknown'
 }
 
 export async function SslProductList({ admin, side }: { admin: AdminPrincipal; side: AdminSide }) {

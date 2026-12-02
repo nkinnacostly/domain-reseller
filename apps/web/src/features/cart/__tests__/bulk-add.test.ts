@@ -138,7 +138,7 @@ describe('addDomainsToCart — refusals first (FR-S5)', () => {
         { domain: 'not_a_name', reason: 'Not a domain we can add' },
         { domain: 'getpaid', reason: 'Not a domain we can add' },
         { domain: 'school.edu', reason: "We don't sell .edu" },
-        { domain: 'ab.io', reason: 'Too short for .io (3–63 characters)' },
+        { domain: 'ab.io', reason: 'Too short for .io (3 to 63 characters)' },
         { domain: 'pаypal.com', reason: 'Not a domain we can add' },
       ],
     })

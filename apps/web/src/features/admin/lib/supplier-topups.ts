@@ -36,9 +36,9 @@ const RATE_FORMAT = new Intl.NumberFormat('en-GB', {
 
 /** "₦1,620.50/$" from a rate in kobo per cent (= naira per dollar). Display only. */
 export function formatRate(rate: string | number | null | undefined): string {
-  if (rate === null || rate === undefined || rate === '') return '—'
+  if (rate === null || rate === undefined || rate === '') return 'Unknown'
   const value = typeof rate === 'number' ? rate : Number(rate)
-  if (!Number.isFinite(value) || value < 0) return '—'
+  if (!Number.isFinite(value) || value < 0) return 'Unknown'
   return `₦${RATE_FORMAT.format(value)}/$`
 }
 
@@ -109,7 +109,7 @@ export function rateLine(rate: string | number | null, costing: number | null | 
  * never rounded to the naira — or a dash before anything is recorded.
  */
 export function formatPaid(kobo: number | null | undefined): string {
-  if (kobo === null || kobo === undefined || !Number.isSafeInteger(kobo)) return '—'
+  if (kobo === null || kobo === undefined || !Number.isSafeInteger(kobo)) return 'Not recorded'
   if (kobo % 100 === 0) return formatNaira(kobo)
   const sign = kobo < 0 ? '−' : ''
   const abs = Math.abs(kobo)

@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { confirmHuman } from '../actions/human'
 
 const DID_NOT_LOAD =
-  "The check didn't load. If something on this device blocks challenges.cloudflare.com, allow it and try again — or wait a few minutes."
+  "The check didn't load. If something on this device blocks challenges.cloudflare.com, allow it and try again, or wait a few minutes."
 
 /**
  * The Turnstile check that earns a search pass (SEC-9): shown in place of

@@ -24,7 +24,7 @@ export const REASON: Record<SuppressionReason, { label: string; tone: Tone; why:
   manual: {
     label: 'Added to the list',
     tone: 'neutral',
-    why: 'Put here on purpose — an unsubscribe, say, or a list brought from another provider.',
+    why: 'Put here on purpose: an unsubscribe, say, or a list brought from another provider.',
   },
 }
 

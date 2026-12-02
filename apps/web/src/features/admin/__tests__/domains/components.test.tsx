@@ -332,7 +332,7 @@ describe('the list’s four states', () => {
     )
     expect(within(table).getByText('Pointed and working')).toBeInTheDocument()
     expect(within(table).getByText('(in 148 days)')).toBeInTheDocument()
-    expect(within(table).getAllByText('On — turning off')).toHaveLength(2)
+    expect(within(table).getAllByText('On, turning off')).toHaveLength(2)
     expect(within(table).getByRole('link', { name: 'Account 2a2b2c2d' })).toHaveAttribute(
       'href',
       `/admin/customers/${USER}`,

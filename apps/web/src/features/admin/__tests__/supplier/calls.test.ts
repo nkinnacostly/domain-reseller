@@ -49,7 +49,7 @@ describe('the calls page’s address', () => {
   it('writes durations people read at a glance', () => {
     expect(formatDuration(820)).toBe('820 ms')
     expect(formatDuration(2400)).toBe('2.4 s')
-    expect(formatDuration(null)).toBe('—')
+    expect(formatDuration(null)).toBe('Unknown')
   })
 
   it('summarises the last 7 Lagos days by default, today included', () => {

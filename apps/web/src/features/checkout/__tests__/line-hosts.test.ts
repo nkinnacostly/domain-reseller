@@ -181,13 +181,13 @@ describe('hostFailure — a refusal shown where it belongs', () => {
         {
           error: NEEDS_FIXING,
           field: 'nameservers',
-          details: ["ns2.host.com doesn't exist — check the spelling."],
+          details: ["ns2.host.com doesn't exist. Check the spelling."],
         },
         undefined,
       ),
     ).toEqual({
       field: 'nameservers',
-      error: `${NEEDS_FIXING} ns2.host.com doesn't exist — check the spelling.`,
+      error: `${NEEDS_FIXING} ns2.host.com doesn't exist. Check the spelling.`,
     })
   })
 
@@ -305,7 +305,7 @@ describe('judgeTypedSets (FR-D4 on every typed set)', () => {
       failure: {
         field: 'nameservers',
         error: NEEDS_FIXING,
-        details: ["ns2.hots.com doesn't exist — check the spelling."],
+        details: ["ns2.hots.com doesn't exist. Check the spelling."],
       },
       warnings: [],
     })
@@ -323,7 +323,7 @@ describe('judgeTypedSets (FR-D4 on every typed set)', () => {
       field: 'lineHosts',
       domain: 'b.com',
       error: NEEDS_FIXING,
-      details: ["ns2.hots.com doesn't exist — check the spelling."],
+      details: ["ns2.hots.com doesn't exist. Check the spelling."],
     })
   })
 

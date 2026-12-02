@@ -60,7 +60,7 @@ describe('NameserverHistory (FR-N5)', () => {
       /^Asked for by us on /,
     )
     expect(sourceText({ kind: 'registry' })).toBe(
-      'Found at the registry — changed outside this panel',
+      'Found at the registry, changed outside this panel',
     )
     expect(sourceText({ kind: 'unknown' })).toBe('Recorded from the registry')
   })
@@ -143,7 +143,7 @@ describe('RevertNameservers (FR-N5, SEC-2, FR-D4)', () => {
     vi.mocked(actions.requestNameservers).mockResolvedValue({
       data: {
         error: 'Some nameservers need fixing before we can use them.',
-        details: ["ns2.vercel-dns.com doesn't exist — check the spelling."],
+        details: ["ns2.vercel-dns.com doesn't exist. Check the spelling."],
       },
     } as never)
     renderRevert()

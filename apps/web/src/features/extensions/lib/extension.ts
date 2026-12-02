@@ -237,7 +237,7 @@ export function extensionFaqs({
               ? ' Renewing costs more than the first year for this extension, so plan for the higher figure.'
               : ''
           } Prices are in naira; ${vat} is added at checkout as its own line.`
-        : 'Prices are briefly unavailable. We would rather show you nothing than a wrong figure — try again in a few minutes.',
+        : 'Prices are briefly unavailable. We would rather show you nothing than a wrong figure. Try again in a few minutes.',
     },
     {
       q: `How long can I register a .${tld} domain for?`,

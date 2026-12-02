@@ -78,7 +78,7 @@ describe('AdminGate', () => {
     session.getAdminSide.mockResolvedValue('test')
     render(await AdminGate({ children: <p>Refunds page</p> }))
     expect(screen.getByText('Refunds page')).toBeInTheDocument()
-    expect(screen.getByRole('note')).toHaveTextContent('Showing test-mode records — no real money')
+    expect(screen.getByRole('note')).toHaveTextContent('Showing test-mode records. No real money.')
   })
 
   it('explains an authenticator that is not linked', async () => {

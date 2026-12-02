@@ -76,7 +76,7 @@ export function settingsAvailability(domain: Subject): Availability {
 /** "Turning off — waiting for the registry", or nothing when no change is waiting. */
 export function pendingLabel(requested: boolean | null): string | null {
   if (requested === null) return null
-  return `Turning ${requested ? 'on' : 'off'} — waiting for the registry`
+  return `Turning ${requested ? 'on' : 'off'}, waiting for the registry`
 }
 
 /**

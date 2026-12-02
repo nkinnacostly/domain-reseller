@@ -8,7 +8,7 @@ import { BUSINESS } from '@/lib/business'
 export const HOME_FAQS = [
   {
     q: 'Do I need hosting before I buy a domain?',
-    a: "No. You can register a domain and point it somewhere later. Until you do, it simply won't resolve to a website — we'll show you exactly how to fix that whenever you're ready.",
+    a: "No. You can register a domain and point it somewhere later. Until you do, it simply won't resolve to a website. We'll show you exactly how to fix that whenever you're ready.",
   },
   {
     q: 'Can I use my domain with Cloudflare, Vercel or my existing host?',
@@ -20,11 +20,11 @@ export const HOME_FAQS = [
   },
   {
     q: 'What happens if I forget to renew?',
-    a: 'Most extensions give you a grace period after expiry — often 30 days — when you can still renew at the normal price. After that the domain enters redemption, where it can be recovered only by paying the registry’s restore fee as well. We email you about a month and about a week before a domain expires, your account shows every domain’s expiry date, and you can renew any domain there before that date at the renewal price shown.',
+    a: 'Most extensions give you a grace period after expiry (often 30 days) when you can still renew at the normal price. After that the domain enters redemption, where it can be recovered only by paying the registry’s restore fee as well. We email you about a month and about a week before a domain expires, your account shows every domain’s expiry date, and you can renew any domain there before that date at the renewal price shown.',
   },
   {
     q: 'Can I transfer a domain I already own?',
-    a: `Yes. It must be at least ${TRANSFER_LOCK_DAYS} days old, unlocked at your current registrar, and you need its authorisation code. Our transfer checker looks it up and tells you what, if anything, is in the way — then you enter the code, we check it with the registry, and you pay. Transfers usually take up to five days.`,
+    a: `Yes. It must be at least ${TRANSFER_LOCK_DAYS} days old, unlocked at your current registrar, and you need its authorisation code. Our transfer checker looks it up and tells you what, if anything, is in the way. Then you enter the code, we check it with the registry, and you pay. Transfers usually take up to five days.`,
   },
   {
     q: 'Can I move my domain away later?',

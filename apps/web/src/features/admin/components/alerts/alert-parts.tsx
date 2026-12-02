@@ -54,7 +54,7 @@ export function SeverityPill({ severity }: { severity: string }) {
 
 /** A Lagos time, with how long ago underneath. */
 export function SeenAt({ at, now }: { at: string | null; now: Date }) {
-  if (!at) return <span className="text-muted-foreground">—</span>
+  if (!at) return <span className="text-muted-foreground">Never</span>
   return (
     <span className="inline-flex flex-col">
       <time dateTime={at} className="whitespace-nowrap">

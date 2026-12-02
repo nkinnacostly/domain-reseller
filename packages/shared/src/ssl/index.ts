@@ -67,7 +67,7 @@ export const SSL_TERM = {
   short: '1-year subscription',
   long: 'A one-year subscription with the certificate authority. Certificates now last at most 200 days, so one certificate does not cover the year: reissue it, free, before it expires. We show each certificate’s expiry date once it is issued.',
   renewal: (price: string) =>
-    `It never renews by itself: when the subscription ends, buy a new certificate — ${price} at today’s price.`,
+    `It never renews by itself: when the subscription ends, buy a new certificate (${price} at today’s price).`,
 } as const
 
 // ── Names ────────────────────────────────────────────────────────────────────
@@ -90,7 +90,7 @@ export const sslHostnameSchema = z
       .string()
       .min(4, 'Enter the full name, for example example.com')
       .max(253)
-      .refine((value) => !value.startsWith('*.'), 'Leave out the "*." — the wildcard adds it')
+      .refine((value) => !value.startsWith('*.'), 'Leave out the "*." (the wildcard adds it)')
       .refine((value) => value.split('.').length >= 2, 'Include the extension, for example .com')
       .refine(
         (value) => value.split('.').every((label) => LABEL.test(label)),

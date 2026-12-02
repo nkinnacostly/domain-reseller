@@ -279,7 +279,7 @@ test.describe('bulk search', () => {
     await expect(unchecked(page)).toContainText(
       'This connection has checked a lot of names in the last few minutes',
     )
-    await expect(unchecked(page)).toContainText('single searches still work meanwhile')
+    await expect(unchecked(page)).toContainText('Single searches still work meanwhile')
   })
 })
 

@@ -112,7 +112,7 @@ export async function ScreeningLists({ admin, side }: { admin: AdminPrincipal; s
                     tone={row.decision === 'abuse' ? 'danger' : 'ok'}
                   />{' '}
                   <span className="text-muted-foreground">
-                    by {row.reviewedBy ?? '—'}, {formatWat(row.reviewedAt)}:
+                    by {row.reviewedBy ?? 'unknown'}, {formatWat(row.reviewedAt)}:
                   </span>{' '}
                   <span className="break-words">{row.reviewNote}</span>
                 </p>

@@ -221,7 +221,7 @@ describe('/admin/pricing/fx', () => {
     expect(within(card).getByRole('heading', { name: '₦1,700.00 to the dollar' })).toBeVisible()
     expect(within(card).getByText('Too old to activate', { exact: true })).toBeVisible()
     expect(
-      within(card).getByText('Too old to activate — the daily job will fetch a fresh one.', {
+      within(card).getByText('Too old to activate. The daily job will fetch a fresh one.', {
         exact: false,
       }),
     ).toHaveTextContent('Quoted 48 hours ago or more.')

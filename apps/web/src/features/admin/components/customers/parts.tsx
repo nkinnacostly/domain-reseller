@@ -13,7 +13,7 @@ export const LINK = cn('rounded text-foreground underline-offset-4 hover:underli
  * A time in a cell: the day, then the time in WAT, each kept whole, so a
  * narrow column breaks between them rather than inside "3 Oct 2026".
  */
-export function When({ at, never = '—' }: { at: string | null | undefined; never?: string }) {
+export function When({ at, never = 'None' }: { at: string | null | undefined; never?: string }) {
   if (!at) return <>{never}</>
   return (
     <time dateTime={at}>
@@ -24,7 +24,7 @@ export function When({ at, never = '—' }: { at: string | null | undefined; nev
 }
 
 /** A day alone, in WAT — for a list, where the time would crowd the columns. */
-export function Day({ at, never = '—' }: { at: string | null | undefined; never?: string }) {
+export function Day({ at, never = 'None' }: { at: string | null | undefined; never?: string }) {
   if (!at) return <>{never}</>
   return (
     <time dateTime={at} className="whitespace-nowrap">

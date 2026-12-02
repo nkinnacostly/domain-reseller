@@ -112,7 +112,7 @@ describe('NameserverForm rows (FR-D1)', () => {
     expect(row(1)).toHaveAttribute('spellcheck', 'false')
     expect(row(1)).toHaveAttribute('autocapitalize', 'none')
     expect(rowsGroup()).toHaveAccessibleDescription(
-      'Two or more, one per row — exactly as your host gave them.',
+      'Two or more, one per row, exactly as your host gave them.',
     )
     expect(host()).toHaveValue('')
   })
@@ -243,7 +243,7 @@ describe('NameserverForm hosts (FR-D1, FR-D2, FR-D3)', () => {
     renderForm()
 
     await user.selectOptions(host(), 'Vercel')
-    await user.selectOptions(host(), "Somewhere else — I'll paste them")
+    await user.selectOptions(host(), "Somewhere else (I'll paste them)")
 
     expect(screen.queryByRole('link', { name: /instructions/ })).not.toBeInTheDocument()
     expect(rowValues()).toEqual(['ns1.vercel-dns.com', 'ns2.vercel-dns.com'])
@@ -255,7 +255,7 @@ describe('NameserverForm hosts (FR-D1, FR-D2, FR-D3)', () => {
       within(host())
         .getAllByRole('option')
         .map((option) => option.textContent),
-    ).toEqual(["Somewhere else — I'll paste them", 'Vercel', 'Cloudflare'])
+    ).toEqual(["Somewhere else (I'll paste them)", 'Vercel', 'Cloudflare'])
   })
 })
 
@@ -269,11 +269,11 @@ describe('NameserverForm “Use default DNS” (migration 35)', () => {
     expect(rowValues()).toEqual(['ns1.registrar.test', 'ns2.registrar.test'])
     expect(host()).toHaveValue(REGISTRAR_DEFAULT.id)
     expect(within(host()).getByRole('option', { selected: true })).toHaveTextContent(
-      "Nowhere yet — the registrar's default",
+      "Nowhere yet (the registrar's default)",
     )
     // Not a host: it cannot be picked from the list, and there are no host instructions.
     expect(
-      within(host()).getByRole('option', { name: "Nowhere yet — the registrar's default" }),
+      within(host()).getByRole('option', { name: "Nowhere yet (the registrar's default)" }),
     ).toBeDisabled()
     expect(screen.queryByRole('link', { name: /instructions/ })).not.toBeInTheDocument()
     expect(form()).toHaveTextContent("These are the registrar's own nameservers")
@@ -304,7 +304,7 @@ describe('NameserverForm “Use default DNS” (migration 35)', () => {
 
     expect(rowValues()).toEqual(['ns1.vercel-dns.com', 'ns2.vercel-dns.com'])
     expect(
-      within(host()).queryByRole('option', { name: "Nowhere yet — the registrar's default" }),
+      within(host()).queryByRole('option', { name: "Nowhere yet (the registrar's default)" }),
     ).not.toBeInTheDocument()
   })
 
@@ -389,7 +389,7 @@ describe('NameserverForm saving (FR-D1, FR-D4)', () => {
     await user.click(save())
 
     expect(await within(form()).findByRole('status')).toHaveTextContent(
-      'Those are already the nameservers on file — nothing to change.',
+      'Those are already the nameservers on file. Nothing to change.',
     )
   })
 
@@ -409,7 +409,7 @@ describe('NameserverForm saving (FR-D1, FR-D4)', () => {
     answer({
       data: {
         error: 'Some nameservers need fixing before we can use them.',
-        details: ['ns1.tpyo.com doesn’t exist — check the spelling.', 'ns2.tpyo.com also'],
+        details: ['ns1.tpyo.com doesn’t exist. Check the spelling.', 'ns2.tpyo.com also'],
       },
     })
     const user = userEvent.setup()
@@ -423,7 +423,7 @@ describe('NameserverForm saving (FR-D1, FR-D4)', () => {
       within(alert)
         .getAllByRole('listitem')
         .map((item) => item.textContent),
-    ).toEqual(['ns1.tpyo.com doesn’t exist — check the spelling.', 'ns2.tpyo.com also'])
+    ).toEqual(['ns1.tpyo.com doesn’t exist. Check the spelling.', 'ns2.tpyo.com also'])
   })
 
   it('shows a refusal with no list when there are no details', async () => {

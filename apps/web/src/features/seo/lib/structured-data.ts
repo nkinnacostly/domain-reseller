@@ -69,7 +69,7 @@ export function organizationLd(site: string): JsonLdNode {
     areaServed: { '@type': 'Country', name: 'Nigeria' },
     knowsAbout: ['Domain names', 'Domain registration', 'Domain transfers', 'DNS nameservers'],
     // CMP-1: we resell; the accredited registrar is our supplier's, as the footer says.
-    disambiguatingDescription: `${BRAND_NAME} is operated by ${BUSINESS.operator}, an authorised reseller — not itself ICANN-accredited. .com registrations are sponsored by ${SPONSORING_REGISTRAR.name} (IANA ID ${SPONSORING_REGISTRAR.ianaId}).`,
+    disambiguatingDescription: `${BRAND_NAME} is operated by ${BUSINESS.operator}, an authorised reseller, not itself ICANN-accredited. .com registrations are sponsored by ${SPONSORING_REGISTRAR.name} (IANA ID ${SPONSORING_REGISTRAR.ianaId}).`,
   }
 }
 

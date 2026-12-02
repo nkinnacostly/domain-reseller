@@ -72,8 +72,8 @@ export default function ResendPage() {
           </li>
           <li>
             <strong>Bring your suppression list.</strong> Under Suppressions, import the addresses
-            that bounced, complained or unsubscribed with Resend — a CSV export, or one address a
-            line — so this account never sends to them.
+            that bounced, complained or unsubscribed with Resend (a CSV export, or one address a
+            line), so this account never sends to them.
           </li>
         </ol>
         <p>
@@ -139,8 +139,8 @@ export default function ResendPage() {
 
       <DocsSection id="other-languages" title="Other languages">
         <p>
-          We test Resend’s Node.js SDK only. For another language, call the HTTP API directly — the{' '}
-          <Link href="/docs/quickstart">quickstart</Link> has curl, Node, Python and PHP — or write
+          We test Resend’s Node.js SDK only. For another language, call the HTTP API directly (the{' '}
+          <Link href="/docs/quickstart">quickstart</Link> has curl, Node, Python and PHP), or write
           to <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> and tell us which SDK you
           use.
         </p>

@@ -36,5 +36,5 @@ export const STAGE_NOTE: Record<TransferStage, (testMode: boolean) => string> = 
   not_transferred: (testMode) =>
     testMode
       ? 'The transfer didn’t go through. This was a test payment, so no money moved.'
-      : 'The transfer didn’t go through. What you paid is refunded automatically — the order shows its progress.',
+      : 'The transfer didn’t go through. What you paid is refunded automatically. The order shows its progress.',
 }

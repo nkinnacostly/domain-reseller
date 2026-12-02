@@ -15,7 +15,7 @@ import { graph, organizationLd, websiteLd } from '@/features/seo/lib/structured-
 import { env } from '@/lib/env'
 
 export const metadata: Metadata = pageMetadata({
-  title: `${PRODUCT_NAME} — transactional email for Nigerian businesses`,
+  title: `${PRODUCT_NAME} | Transactional email for Nigerian businesses`,
   absolute: true,
   description:
     'Send receipts, sign-in links and alerts from your own domain with one HTTP call, or over SMTP from WordPress, Laravel or Django. Start on the Free plan, no card needed; paid plans priced in naira, every cap shown.',

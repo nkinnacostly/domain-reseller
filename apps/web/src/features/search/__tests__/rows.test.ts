@@ -108,7 +108,7 @@ describe('international names in results (FR-S8)', () => {
   it('says an extension did not take the name when its registry refused it', () => {
     const [row] = toSearchRows([result('xn--caf-dma', 'com', 'restricted')], prices)
     expect(row && refusalNote(row)).toBe(
-      'Not available for this extension — its registry did not accept this international name',
+      'Not available for this extension: its registry did not accept this international name',
     )
   })
 
@@ -131,7 +131,7 @@ describe('lengthRow (FR-S9)', () => {
   })
 
   it('says which rule it breaks', () => {
-    expect(refusalNote(row)).toBe('Too short for .io (3–63 characters)')
+    expect(refusalNote(row)).toBe('Too short for .io (3 to 63 characters)')
   })
 
   it('is never offered as a suggestion', () => {

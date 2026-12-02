@@ -107,9 +107,8 @@ export default function RegistrationAgreementPage() {
           <li>You will not use the domain for anything unlawful, or for abuse.</li>
           <li>
             If you let someone else use the domain, you remain the registrant and are responsible
-            for harm caused by its wrongful use — unless you promptly name that person and give
-            their current contact details to anyone who shows reasonable evidence of actionable
-            harm.
+            for harm caused by its wrongful use, unless you promptly name that person and give their
+            current contact details to anyone who shows reasonable evidence of actionable harm.
           </li>
         </ul>
       </LegalSection>
@@ -124,8 +123,8 @@ export default function RegistrationAgreementPage() {
           <Link href="/legal/udrp">domain name disputes</Link>.
         </p>
         <p>
-          For disputes arising from the use of the domain, you submit — without prejudice to other
-          jurisdictions that may apply — to the jurisdiction of the courts where you live and where
+          For disputes arising from the use of the domain, you submit (without prejudice to other
+          jurisdictions that may apply) to the jurisdiction of the courts where you live and where
           the registrar is located.
         </p>
         <p>
@@ -150,7 +149,7 @@ export default function RegistrationAgreementPage() {
         </p>
         <p>
           Registration is complete only when the registry confirms it. If it cannot be completed
-          after you have paid, you get a full refund — see the{' '}
+          after you have paid, you get a full refund. See the{' '}
           <Link href="/legal/refunds">refund policy</Link>. Once registered, a domain cannot be
           refunded.
         </p>
@@ -170,7 +169,7 @@ export default function RegistrationAgreementPage() {
           done only once the registry shows the new expiry date; if the registry refuses it, what
           you paid is refunded. Automatic renewal is not switched on yet: the auto-renew setting
           records what you want, and nothing is charged without you paying for it. A domain in
-          redemption cannot be renewed online — email <EmailLink /> for the cost of restoring it.
+          redemption cannot be renewed online. Email <EmailLink /> for the cost of restoring it.
         </p>
         <p>
           If a domain expires, it usually stops working. Most generic extensions then allow a

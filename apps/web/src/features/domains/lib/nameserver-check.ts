@@ -23,10 +23,10 @@ export function judgeNameservers(
   for (const [host, lookup] of lookups) {
     if (host === apex || host.endsWith(`.${apex}`)) {
       blocking.push(
-        `${host} is inside ${domain} itself, so it needs glue records. That is not available yet — use your host's nameservers.`,
+        `${host} is inside ${domain} itself, so it needs glue records. That is not available yet. Use your host's nameservers.`,
       )
     } else if (lookup === 'nxdomain') {
-      blocking.push(`${host} doesn't exist — check the spelling.`)
+      blocking.push(`${host} doesn't exist. Check the spelling.`)
     } else if (lookup === 'no-answer') {
       warnings.push(
         `${host} didn't answer just now. It may be busy; double-check it with your host.`,

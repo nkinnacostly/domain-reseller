@@ -81,21 +81,21 @@ describe('an order in words', () => {
   it('writes durations and waits plainly', () => {
     expect(durationText(820)).toBe('820 ms')
     expect(durationText(2400)).toBe('2.4 s')
-    expect(durationText(null)).toBe('—')
+    expect(durationText(null)).toBe('None')
     expect(waitText(45)).toBe('45 s')
     expect(waitText(720)).toBe('12 min')
     expect(waitText(3600)).toBe('1 h')
     expect(waitText(3 * 3600 + 300)).toBe('3 h 5 min')
     expect(waitText(86_400)).toBe('1 day')
     expect(waitText(2 * 86_400 + 4 * 3600)).toBe('2 days 4 h')
-    expect(waitText(null)).toBe('—')
-    expect(waitText(-1)).toBe('—')
+    expect(waitText(null)).toBe('None')
+    expect(waitText(-1)).toBe('None')
   })
 
   it('turns codes into sentences', () => {
     expect(sentenceCase('nameservers_requested')).toBe('Nameservers requested')
     expect(sentenceCase('card')).toBe('Card')
-    expect(sentenceCase(null)).toBe('—')
+    expect(sentenceCase(null)).toBe('None')
   })
 })
 

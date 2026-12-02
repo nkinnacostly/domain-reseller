@@ -29,7 +29,7 @@ export default function AiAssistantsPage() {
       intro={
         <p>
           Ask an AI assistant to find you a domain name, and it can check with us whether the name
-          is free and what it costs in naira — then hand you a link to buy it here.
+          is free and what it costs in naira, then hand you a link to buy it here.
         </p>
       }
     >
@@ -44,15 +44,15 @@ export default function AiAssistantsPage() {
       <LegalSection id="tools" title="What it can do">
         <ul>
           <li>
-            <strong>Search domain names</strong> — whether a name is free on the extension you ask
+            <strong>Search domain names</strong>: whether a name is free on the extension you ask
             for and on popular ones, each free name with its price and its renewal price.
           </li>
           <li>
-            <strong>Domain prices</strong> — what an extension costs to register, renew and transfer
+            <strong>Domain prices</strong>: what an extension costs to register, renew and transfer
             in.
           </li>
           <li>
-            <strong>Link to buy</strong> — a link to this site listing the names you chose, with
+            <strong>Link to buy</strong>: a link to this site listing the names you chose, with
             their prices. Opening it adds nothing to your cart.
           </li>
         </ul>

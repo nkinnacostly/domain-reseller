@@ -199,7 +199,7 @@ const PAYMENT_COLUMNS: Column<OrderPayment>[] = [
     key: 'reference',
     header: 'Flutterwave reference',
     cell: (payment) => (
-      <code className="font-mono text-sm break-all">{payment.providerReference ?? '—'}</code>
+      <code className="font-mono text-sm break-all">{payment.providerReference ?? 'None'}</code>
     ),
   },
   {
@@ -300,7 +300,7 @@ function refundColumns(lines: Map<string, string>): Column<OrderRefund>[] {
         refund.lastErrorCode ? (
           <code className="font-mono text-xs">{refund.lastErrorCode}</code>
         ) : (
-          '—'
+          'None'
         ),
     },
   ]
@@ -358,7 +358,7 @@ const INCIDENT_COLUMNS: Column<OrderIncident>[] = [
     cell: (incident) =>
       incident.resolvedAt
         ? `${formatWat(incident.resolvedAt)}${incident.resolvedBy ? ` by ${incident.resolvedBy}` : ''}`
-        : '—',
+        : 'Not yet',
   },
 ]
 
@@ -401,7 +401,9 @@ function jobColumns(lines: Map<string, string>): Column<OrderJob>[] {
       key: 'for',
       header: 'For',
       cell: (job) => (
-        <span className="break-all">{(job.orderItemId && lines.get(job.orderItemId)) || '—'}</span>
+        <span className="break-all">
+          {(job.orderItemId && lines.get(job.orderItemId)) || 'None'}
+        </span>
       ),
     },
     {
@@ -419,7 +421,7 @@ function jobColumns(lines: Map<string, string>): Column<OrderJob>[] {
       key: 'error',
       header: 'Last error',
       cell: (job) =>
-        job.lastErrorCode ? <code className="font-mono text-xs">{job.lastErrorCode}</code> : '—',
+        job.lastErrorCode ? <code className="font-mono text-xs">{job.lastErrorCode}</code> : 'None',
     },
     { key: 'started', header: 'Queued', cell: (job) => <When at={job.createdAt} /> },
     { key: 'finished', header: 'Finished', cell: (job) => <When at={job.finishedAt} /> },
@@ -448,14 +450,14 @@ const CALL_COLUMNS: Column<SupplierCall>[] = [
     key: 'http',
     header: 'HTTP',
     numeric: true,
-    cell: (call) => (call.httpStatus === null ? '—' : String(call.httpStatus)),
+    cell: (call) => (call.httpStatus === null ? 'None' : String(call.httpStatus)),
   },
   { key: 'duration', header: 'Took', numeric: true, cell: (call) => durationText(call.durationMs) },
   {
     key: 'code',
     header: 'Supplier code',
     cell: (call) =>
-      call.errorCode ? <code className="font-mono text-xs">{call.errorCode}</code> : '—',
+      call.errorCode ? <code className="font-mono text-xs">{call.errorCode}</code> : 'None',
   },
   {
     key: 'job',
@@ -466,7 +468,7 @@ const CALL_COLUMNS: Column<SupplierCall>[] = [
           Job {shortId(call.jobId)}
         </Link>
       ) : (
-        '—'
+        'None'
       ),
   },
 ]

@@ -200,7 +200,7 @@ describe('planHosts — FR-D4 before payment, on every typed set', () => {
       failure: {
         field: 'nameservers',
         error: NEEDS_FIXING,
-        details: ["ns2.host.com doesn't exist — check the spelling."],
+        details: ["ns2.host.com doesn't exist. Check the spelling."],
       },
     })
   })
@@ -226,7 +226,7 @@ describe('planHosts — FR-D4 before payment, on every typed set', () => {
       failure: {
         field: 'lineHosts',
         domain: 'getpaid.co',
-        details: ["ns2.dns-parkng.com doesn't exist — check the spelling."],
+        details: ["ns2.dns-parkng.com doesn't exist. Check the spelling."],
       },
     })
   })

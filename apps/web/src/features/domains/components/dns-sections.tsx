@@ -43,7 +43,7 @@ export async function ResolverViews({
               {view.state === 'answered'
                 ? view.nameservers.join(', ')
                 : view.state === 'nxdomain'
-                  ? 'Not in DNS yet — no nameservers answer for this name'
+                  ? 'Not in DNS yet. No nameservers answer for this name'
                   : 'No answer just now'}
             </span>
           </li>

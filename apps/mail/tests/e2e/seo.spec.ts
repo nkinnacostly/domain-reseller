@@ -70,9 +70,9 @@ for (const path of [...LEGAL_PAGES, '/legal']) {
     request,
   }) => {
     const html = await (await request.get(path)).text()
-    expect(html).toContain('<!-- Draft — pending legal review -->')
+    expect(html).toContain('<!-- Draft: pending legal review -->')
     await page.goto(path)
-    await expect(page.getByText('Draft — pending legal review', { exact: true })).toBeVisible()
+    await expect(page.getByText('Draft: pending legal review', { exact: true })).toBeVisible()
   })
 }
 

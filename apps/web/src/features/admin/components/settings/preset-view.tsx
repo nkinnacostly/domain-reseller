@@ -191,14 +191,14 @@ export async function PresetFacts({ preset, side }: { preset: PresetRow; side: A
         },
         {
           label: 'Failing since',
-          value: preset.checkFailedSince ? formatWat(preset.checkFailedSince) : '—',
+          value: preset.checkFailedSince ? formatWat(preset.checkFailedSince) : 'None',
         },
         { label: 'Hidden', value: hiddenWords(preset) },
         {
           label: `In use (${SIDE_NAME[side]} side)`,
           value: usage === null ? 'Could not be read' : usageWords(usage.get(preset.id)),
         },
-        { label: 'Notes', value: preset.notes ?? '—', wide: true },
+        { label: 'Notes', value: preset.notes ?? 'None', wide: true },
       ]}
     />
   )

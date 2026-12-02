@@ -12,7 +12,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }))
 describe('OrderStatus', () => {
   it.each([
     ['awaiting_payment', 'Awaiting payment'],
-    ['paid', 'Paid — registration queued'],
+    ['paid', 'Paid, registration queued'],
     ['provisioning', 'Registering'],
     ['completed', 'Completed'],
     ['partially_failed', 'Partly failed'],
@@ -29,7 +29,7 @@ describe('OrderStatus', () => {
   })
 
   it.each([
-    ['paid', 'Paid — renewal queued'],
+    ['paid', 'Paid, renewal queued'],
     ['provisioning', 'Renewing'],
     ['completed', 'Completed'],
     ['failed', 'Failed'],
@@ -104,7 +104,7 @@ describe('OrderRefunds (FR-R3)', () => {
 
   it('says a test refund moves no money', () => {
     render(<OrderRefunds refunds={[refund({ testMode: true })]} />)
-    expect(screen.getByRole('listitem')).toHaveTextContent('Test refund — no money moves.')
+    expect(screen.getByRole('listitem')).toHaveTextContent('Test refund. No money moves.')
   })
 
   it('shows a state it does not know as it is', () => {

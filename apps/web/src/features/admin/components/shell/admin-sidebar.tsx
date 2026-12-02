@@ -37,7 +37,7 @@ function SidebarContent({
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/admin"
-          aria-label={`${BRAND_NAME} admin — overview`}
+          aria-label={`${BRAND_NAME} admin overview`}
           className={cn('w-fit rounded-full', FOCUS)}
         >
           <Brand />
@@ -135,7 +135,7 @@ export async function AdminSidebar() {
       <header className="sticky top-0 z-40 flex items-center justify-between gap-3 border-border border-b bg-background/95 px-4 py-2.5 sm:px-6 lg:hidden print:hidden">
         <Link
           href="/admin"
-          aria-label={`${BRAND_NAME} admin — overview`}
+          aria-label={`${BRAND_NAME} admin overview`}
           className={cn('rounded-full', FOCUS)}
         >
           <Brand />

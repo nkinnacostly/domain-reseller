@@ -100,7 +100,7 @@ function kindColumns(params: OutboxParams): Column<KindRow>[] {
       key: 'category',
       header: 'Category',
       cell: (row) =>
-        CATEGORY_LABEL[row.category as keyof typeof CATEGORY_LABEL] ?? (row.category || '—'),
+        CATEGORY_LABEL[row.category as keyof typeof CATEGORY_LABEL] ?? (row.category || 'None'),
     },
     figure('total', 'Queued'),
     figure('sent', 'Sent'),

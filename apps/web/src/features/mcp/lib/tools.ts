@@ -67,6 +67,6 @@ export const VAT_NOTE = (vatPct: number) =>
 export function inputProblem(error: z.ZodError): string {
   const issue = error.issues[0]
   return issue
-    ? `Check the input: ${issue.path.join('.') || 'arguments'} — ${issue.message}`
+    ? `Check the input (${issue.path.join('.') || 'arguments'}): ${issue.message}`
     : 'Check the input.'
 }

@@ -75,7 +75,7 @@ const linkClass = cn(
 )
 
 function draftCell(draft: DraftRow | undefined) {
-  if (!draft) return '—'
+  if (!draft) return 'None'
   const check = draftCheckWords(draft)
   return (
     <span className="flex flex-col items-start gap-1">

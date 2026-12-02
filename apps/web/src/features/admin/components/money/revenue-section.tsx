@@ -267,7 +267,7 @@ export function TotalTiles({ totals, side }: { totals: RevenueFigures; side: Adm
       key: 'chargeRefunds',
       label: 'Charge refunds',
       value: naira(totals.chargeRefundKobo),
-      hint: `${on} · no VAT; duplicates, over- and underpayments, empty orders — cash in only`,
+      hint: `${on} · no VAT; duplicates, over- and underpayments, empty orders (cash in only)`,
     },
     {
       key: 'fees',

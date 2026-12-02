@@ -183,7 +183,7 @@ export async function CallsList({
     {
       key: 'domain',
       header: 'Domain',
-      cell: (row) => <span className="break-all">{row.domainName ?? '—'}</span>,
+      cell: (row) => <span className="break-all">{row.domainName ?? 'None'}</span>,
     },
     { key: 'outcome', header: 'Outcome', cell: (row) => <OutcomePill outcome={row.outcome} /> },
     {
@@ -197,7 +197,7 @@ export async function CallsList({
               .join(' · ')}
           </span>
         ) : (
-          '—'
+          'None'
         ),
     },
     {
@@ -226,7 +226,7 @@ export async function CallsList({
             Open the certificate job
           </Link>
         ) : (
-          '—'
+          'None'
         ),
     },
   ]

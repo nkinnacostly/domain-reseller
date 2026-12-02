@@ -68,7 +68,7 @@ function Step({
       return (
         <Waiting
           title="Ordering your certificate."
-          body="We are buying it from the certificate authority’s supplier. This page updates by itself — usually within a minute."
+          body="We are buying it from the certificate authority’s supplier. This page updates by itself, usually within a minute."
         />
       )
     case 'awaiting_setup':
@@ -117,7 +117,7 @@ function Step({
           </ol>
           <FormMessage tone="success">
             <Mail className="sr-only" aria-hidden="true" />
-            Not there? Check spam, and that the mailbox exists — most email hosts let you create an
+            Not there? Check spam, and that the mailbox exists. Most email hosts let you create an
             admin@ or webmaster@ address. If nothing arrives within a day, email{' '}
             <a href={`mailto:${BUSINESS.email}`} className="underline underline-offset-2">
               {BUSINESS.email}
@@ -132,7 +132,7 @@ function Step({
         <div className="space-y-4">
           <p className="max-w-2xl text-pretty text-sm/6 text-muted-foreground">
             Install it on your server or hosting together with the private key you made the request
-            with — your host’s SSL settings ask for both, and usually the chain too. Visitors see it
+            with. Your host’s SSL settings ask for both, and usually the chain too. Visitors see it
             only once it is installed.
           </p>
           {days !== null && days <= REISSUE_SOON_DAYS ? (
@@ -161,7 +161,7 @@ function Step({
           {certificateFailureReason(certificate.last_error_code)}{' '}
           {certificate.test_mode
             ? 'This was a test payment, so no money moved.'
-            : 'What you paid for it is refunded automatically — see the order.'}
+            : 'What you paid for it is refunded automatically. See the order.'}
         </FormMessage>
       )
     default:

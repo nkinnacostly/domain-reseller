@@ -85,7 +85,7 @@ export function lengthRow(name: string, tld: string, issue: LengthIssue): Search
 export function refusalNote(row: SearchRow): string | null {
   if (row.lengthIssue) return describeLengthIssue(row.lengthIssue, row.name, row.tld)
   if (row.status === 'restricted' && isIdn(row.domain)) {
-    return 'Not available for this extension — its registry did not accept this international name'
+    return 'Not available for this extension: its registry did not accept this international name'
   }
   return null
 }

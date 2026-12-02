@@ -54,8 +54,8 @@ export function DiffTable({
               <th scope="row" className="py-2 pr-4 text-left font-medium text-foreground">
                 {row.label}
               </th>
-              <td className="py-2 pr-4 break-words text-foreground">{row.ours ?? '—'}</td>
-              <td className="py-2 pr-4 break-words text-foreground">{row.theirs ?? '—'}</td>
+              <td className="py-2 pr-4 break-words text-foreground">{row.ours ?? 'None'}</td>
+              <td className="py-2 pr-4 break-words text-foreground">{row.theirs ?? 'None'}</td>
               <td className="py-2 text-xs whitespace-nowrap">
                 {row.differs ? (
                   <span className="font-medium text-foreground">Differs</span>

@@ -36,13 +36,13 @@ export function ExtensionPrices({
           : {
               label: `First ${prices.registerYears} years`,
               value: prices.register,
-              note: `To register it today — ${shortestTermNote(tld)}`,
+              note: `To register it today (${shortestTermNote(tld)})`,
             },
         {
           label: 'Renewal',
           value: prices.renew,
           note: `${renewalWhen(prices.registerYears, prices.renewYears)}${
-            prices.renewalIsHigher ? ' — more than the first year' : ''
+            prices.renewalIsHigher ? ' (more than the first year)' : ''
           }`,
         },
         {
@@ -68,7 +68,7 @@ export function ExtensionPrices({
             </h2>
             <p className="mt-4 text-pretty text-muted-foreground">
               {blocks
-                ? `In naira, for the whole term — the .${tld} registry sells no single year — with the renewal price beside the first price.`
+                ? `In naira, for the whole term (the .${tld} registry sells no single year), with the renewal price beside the first price.`
                 : 'In naira, per year, with the renewal price beside the first-year price.'}
             </p>
           </div>
@@ -91,7 +91,7 @@ export function ExtensionPrices({
                 >
                   <dt className="text-sm font-medium text-muted-foreground">{card.label}</dt>
                   <dd className="mt-2 text-3xl font-bold tracking-tight text-foreground tabular-nums">
-                    {card.value ?? '—'}
+                    {card.value ?? 'Not available'}
                   </dd>
                   <dd className="mt-1 text-sm text-muted-foreground">{card.note}</dd>
                 </div>

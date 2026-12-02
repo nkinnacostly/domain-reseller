@@ -113,7 +113,7 @@ const domainPath = (domain: string, tab = '') =>
 const certificatePath = (id: string) => `/app/ssl/${encodeURIComponent(id)}`
 
 const SECURITY_FOOTER =
-  'This is a security notice. We send one for every sign-in from a new device and every change to your password, two-factor authentication, or a domain’s nameservers, transfer lock or contacts — so they cannot be switched off.'
+  'This is a security notice. We send one for every sign-in from a new device and every change to your password, two-factor authentication, or a domain’s nameservers, transfer lock or contacts, so they cannot be switched off.'
 
 const NOT_YOU =
   'If you did not do this, change your password now, sign out the devices you do not recognise in your settings, and reply to this email so we can help.'
@@ -200,16 +200,17 @@ const REFUND_REASON: Record<string, (domainName: string | null) => string> = {
   underpayment: () => 'for a payment that was less than the order total, which paid for nothing',
   empty_order: () => 'for a payment for an order with nothing in it',
   late_payment: () =>
-    'for a payment that arrived after the order had closed, when its prices no longer held — nothing was registered',
+    'for a payment that arrived after the order had closed, when its prices no longer held. Nothing was registered',
   over_limit: () =>
-    'for an order paid after it was cancelled, which would have gone over the number of new domains an account can buy in a day — nothing was registered',
+    'for an order paid after it was cancelled, which would have gone over the number of new domains an account can buy in a day. Nothing was registered',
 }
 
 export const NOTICE_TEMPLATES = {
   order_receipt: template({
     // 2: a renewal sold only in blocks reads "every 2 years", not "/yr" (migration 37).
     // 3: SSL certificate lines, with the price of a new one beside them (FR-SSL-6, N8).
-    version: 3,
+    // 4: the same words, punctuated without dashes.
+    version: 4,
     category: 'transactional',
     schema: z.object({
       order_id: z.string().min(1),
@@ -239,7 +240,7 @@ export const NOTICE_TEMPLATES = {
     }),
     subject: (d) => `Receipt for order ${d.order_number}`,
     content: (d, context) => ({
-      heading: 'Thank you — your payment is in',
+      heading: 'Thank you, your payment is in',
       blocks: [
         ...(context.testMode ? [{ kind: 'note', text: TEST_NOTE } as const] : []),
         {
@@ -319,7 +320,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   transfer_started: template({
-    version: 1,
+    // 2: the same words, punctuated without dashes.
+    version: 2,
     category: 'transactional',
     schema: z.object({ domain }),
     subject: (d) => `The transfer of ${d.domain} has started`,
@@ -328,7 +330,7 @@ export const NOTICE_TEMPLATES = {
       blocks: [
         {
           kind: 'text',
-          text: `We have sent the transfer request for ${d.domain} to the registry. Your current registrar may email you to confirm it — approving that can speed things up.`,
+          text: `We have sent the transfer request for ${d.domain} to the registry. Your current registrar may email you to confirm it. Approving that can speed things up.`,
         },
         {
           kind: 'text',
@@ -358,7 +360,8 @@ export const NOTICE_TEMPLATES = {
 
   // FR-SSL-4: bought from the CA; the customer's turn to set it up.
   ssl_ready: template({
-    version: 1,
+    // 2: the same words, punctuated without dashes.
+    version: 2,
     category: 'transactional',
     schema: z.object({
       certificate_id: z.string().min(1),
@@ -371,7 +374,7 @@ export const NOTICE_TEMPLATES = {
       blocks: [
         {
           kind: 'text',
-          text: `We ordered your ${d.product} from the certificate authority. Before it can be issued, it needs a certificate request (CSR) — paste one from your server, or let us make one — and the address that approves it.`,
+          text: `We ordered your ${d.product} from the certificate authority. Before it can be issued, it needs a certificate request (CSR) and the address that approves it. Paste a CSR from your server, or let us make one.`,
         },
         {
           kind: 'text',
@@ -388,7 +391,8 @@ export const NOTICE_TEMPLATES = {
 
   // FR-SSL-7: issued by the CA; ready to download.
   ssl_issued: template({
-    version: 1,
+    // 2: the same words, punctuated without dashes.
+    version: 2,
     category: 'transactional',
     schema: z.object({
       certificate_id: z.string().min(1),
@@ -415,7 +419,7 @@ export const NOTICE_TEMPLATES = {
         href: link(context, certificatePath(d.certificate_id)),
       },
       footer: [
-        'Before it expires, reissue it from the same page — reissues are free while your subscription lasts. We do not install certificates for you.',
+        'Before it expires, reissue it from the same page. Reissues are free while your subscription lasts. We do not install certificates for you.',
       ],
     }),
   }),
@@ -464,7 +468,8 @@ export const NOTICE_TEMPLATES = {
   refund_sent: template({
     // 2: a refund for a certificate that could not be ordered (FR-SSL-3).
     // 3: words for late_payment and over_limit refunds (migration 61).
-    version: 3,
+    // 4: the same words, punctuated without dashes.
+    version: 4,
     category: 'transactional',
     schema: z.object({
       order_id: z.string().min(1),
@@ -492,7 +497,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   nameservers_changed: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ domain, nameservers: z.array(z.string()).min(1), at: iso }),
     subject: (d) => `Nameservers changed for ${d.domain}`,
@@ -515,7 +521,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   transfer_lock_changed: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ domain, locked: z.boolean(), at: iso }),
     subject: (d) =>
@@ -541,7 +548,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   contacts_changed: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ domain, at: iso }),
     subject: (d) => `Contact details changed for ${d.domain}`,
@@ -560,7 +568,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   auth_code_revealed: template({
-    version: 1,
+    // 2: its text and the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ domain, at: iso }),
     subject: (d) => `Transfer code viewed for ${d.domain}`,
@@ -569,7 +578,7 @@ export const NOTICE_TEMPLATES = {
       blocks: [
         {
           kind: 'text',
-          text: `On ${lagosDateTime(d.at)} someone signed in to your account viewed the transfer code for ${d.domain}. With it — and the transfer lock off — the domain can be moved to another registrar.`,
+          text: `On ${lagosDateTime(d.at)} someone signed in to your account viewed the transfer code for ${d.domain}. With it, and the transfer lock off, the domain can be moved to another registrar.`,
         },
         { kind: 'note', text: `${NOT_YOU} Keep the transfer lock on.` },
       ],
@@ -579,7 +588,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   new_sign_in: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ device: z.string().min(1).max(80), at: iso }),
     subject: () => 'New sign-in to your account',
@@ -598,7 +608,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   password_changed: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ at: iso }),
     subject: () => 'Your password was changed',
@@ -620,7 +631,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   two_factor_on: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ at: iso }),
     subject: () => 'Two-factor authentication is on',
@@ -639,7 +651,8 @@ export const NOTICE_TEMPLATES = {
   }),
 
   two_factor_off: template({
-    version: 1,
+    // 2: the security footer, punctuated without dashes.
+    version: 2,
     category: 'security',
     schema: z.object({ at: iso }),
     subject: () => 'Two-factor authentication was turned off',
@@ -659,7 +672,8 @@ export const NOTICE_TEMPLATES = {
 
   // §7.4 ERRP — compliance notices. The post-expiry one must say how to restore.
   expiry_notice: template({
-    version: 1,
+    // 2: the same words, punctuated without dashes.
+    version: 2,
     category: 'compliance',
     schema: z.object({
       domain,
@@ -677,7 +691,7 @@ export const NOTICE_TEMPLATES = {
         href: link(context, domainPath(d.domain, 'renew')),
       }
       const why =
-        'This is a required renewal reminder. We send one about a month and one about a week before a domain expires, and one just after — they cannot be switched off.'
+        'This is a required renewal reminder. We send one about a month and one about a week before a domain expires, and one just after. They cannot be switched off.'
       if (d.notice === 'errp_post') {
         return {
           heading: `${d.domain} has expired`,
@@ -688,7 +702,7 @@ export const NOTICE_TEMPLATES = {
             },
             {
               kind: 'text',
-              text: 'Most extensions give you a grace period after expiry — often 30 days — when you can still renew at the normal price from your account.',
+              text: 'Most extensions give you a grace period after expiry (often 30 days) when you can still renew at the normal price from your account.',
             },
             {
               kind: 'text',
@@ -753,7 +767,8 @@ export const NOTICE_TEMPLATES = {
     // 2: the subject names no account, and the inviter is their confirmed
     // address — no free text an inviter writes reaches the subject (security
     // audit, 8 Oct 2026; migration 60).
-    version: 2,
+    // 3: the same words, punctuated without dashes.
+    version: 3,
     category: 'transactional',
     schema: z.object({
       accountName: z.string().min(1).max(100),
@@ -769,7 +784,7 @@ export const NOTICE_TEMPLATES = {
       blocks: [
         {
           kind: 'text',
-          text: `${d.invitedBy} invited you to join their team, “${shorten(d.accountName, 60)}”, as ${MAIL_ROLE[d.role]}. MyDomainsHub Mail sends an app’s email — receipts, sign-in codes and the like — through one API.`,
+          text: `${d.invitedBy} invited you to join their team, “${shorten(d.accountName, 60)}”, as ${MAIL_ROLE[d.role]}. MyDomainsHub Mail sends an app’s email (receipts, sign-in codes and the like) through one API.`,
         },
         {
           kind: 'text',

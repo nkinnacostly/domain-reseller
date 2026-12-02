@@ -296,7 +296,7 @@ describe('the certificate list', () => {
     )
     const list = screen.getByRole('list', { name: 'Your SSL certificates' })
     expect(within(list).getAllByRole('listitem')).toHaveLength(7)
-    expect(list).toHaveTextContent('Expires on 20 Apr 2027 — in 199 days.')
+    expect(list).toHaveTextContent('Expires on 20 Apr 2027, in 199 days.')
     expect(list).toHaveTextContent('Next: send the request and choose who approves it.')
     expect(list).toHaveTextContent('Expired on 1 Sept 2026.')
     expect(list).toHaveTextContent('what you paid is refunded')

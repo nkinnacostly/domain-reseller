@@ -102,7 +102,7 @@ function Reason({ row, canRedact }: { row: AuditEntry; canRedact: boolean }) {
       <span className="text-muted-foreground">Redacted on {formatWatDate(row.redactedAt)}</span>
     )
   }
-  if (!row.reason) return <>—</>
+  if (!row.reason) return <>None</>
   return (
     <span className="flex flex-col items-end gap-1 sm:items-start">
       <span className="break-words">{row.reason}</span>
@@ -137,7 +137,7 @@ function Details({ row }: { row: AuditEntry }) {
   const facts: { label: string; value: React.ReactNode }[] = [
     {
       label: 'Sign-in',
-      value: row.session ? <code className="font-mono">{row.session}</code> : '—',
+      value: row.session ? <code className="font-mono">{row.session}</code> : 'None',
     },
     {
       label: 'Target',
@@ -155,14 +155,14 @@ function Details({ row }: { row: AuditEntry }) {
     },
     {
       label: 'A test record',
-      value: row.targetTestMode === null ? '—' : row.targetTestMode ? 'yes' : 'no',
+      value: row.targetTestMode === null ? 'unknown' : row.targetTestMode ? 'yes' : 'no',
     },
     {
       label: 'Request id',
       value: row.requestId ? (
         <code className="font-mono break-all select-all">{row.requestId}</code>
       ) : (
-        '—'
+        'None'
       ),
     },
   ]
@@ -250,7 +250,7 @@ function columns(params: AuditParams, canRedact: boolean): Column<AuditEntry, Au
     {
       key: 'side',
       header: 'Side',
-      cell: (row) => (row.side ? labelFor(SIDE_LABEL, row.side) : '—'),
+      cell: (row) => (row.side ? labelFor(SIDE_LABEL, row.side) : 'None'),
     },
     {
       key: 'reason',
@@ -262,7 +262,11 @@ function columns(params: AuditParams, canRedact: boolean): Column<AuditEntry, Au
       key: 'request',
       header: 'Request id',
       cell: (row) =>
-        row.requestId ? <code className="font-mono text-xs">{shortId(row.requestId)}</code> : '—',
+        row.requestId ? (
+          <code className="font-mono text-xs">{shortId(row.requestId)}</code>
+        ) : (
+          'None'
+        ),
     },
     { key: 'details', header: 'Details', cell: (row) => <Details row={row} /> },
   ]

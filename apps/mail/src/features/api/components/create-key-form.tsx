@@ -159,7 +159,7 @@ export function NewKeyPanel({ created, onDone }: { created: NewKey; onDone: () =
     <section aria-labelledby={`${id}-title`} className="space-y-4">
       <FormMessage tone="success">
         <p id={`${id}-title`} className="font-medium">
-          Key “{created.name}” is ready — {PERMISSION_LABEL[created.permission].toLowerCase()}
+          Key “{created.name}” is ready ({PERMISSION_LABEL[created.permission].toLowerCase()})
         </p>
         <p>
           Copy it now and keep it somewhere safe, like your app’s secret settings. This is the only

@@ -46,7 +46,7 @@ export function SignUpForm({ next }: { next?: string }) {
           <p className="font-medium">Check your email</p>
           <p className="mt-1">
             We sent a confirmation link to <strong className="font-medium">{sentTo}</strong>. Open
-            it to finish creating your account — it can take a minute to arrive, so check spam too.
+            it to finish creating your account. It can take a minute to arrive, so check spam too.
           </p>
         </FormMessage>
         {resent ? <FormMessage tone="success">Sent again.</FormMessage> : null}

@@ -12,7 +12,7 @@ import { cn } from '@/lib/utils'
 export type Quote = { tld: string; firstYear: string; renewal: string }
 
 const EXAMPLE = 'getpaid'
-const DASH = '—'
+const NO_PRICE = 'N/A'
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -69,7 +69,7 @@ export function DomainsScreen({ lead, host }: { lead: Quote | null; host: string
           <ActivePill />
         </div>
         <p className="mt-3 text-[0.625rem] text-brand-muted-foreground">Renews at</p>
-        <p className="text-xl font-bold tracking-tight">{lead ? `${lead.renewal}/yr` : DASH}</p>
+        <p className="text-xl font-bold tracking-tight">{lead ? `${lead.renewal}/yr` : NO_PRICE}</p>
       </div>
 
       <ul className="mt-4 divide-y divide-border rounded-2xl border border-border">
@@ -112,13 +112,13 @@ export function SearchScreen({ lead, more }: { lead: Quote | null; more: Quote[]
           <div>
             <p className="text-[0.625rem] text-muted-foreground">First year</p>
             <p className="text-lg font-bold tracking-tight text-foreground">
-              {lead?.firstYear ?? DASH}
+              {lead?.firstYear ?? NO_PRICE}
             </p>
           </div>
           <div className="text-right">
             <p className="text-[0.625rem] text-muted-foreground">Renews at</p>
             <p className="text-xs font-semibold text-foreground">
-              {lead ? `${lead.renewal}/yr` : DASH}
+              {lead ? `${lead.renewal}/yr` : NO_PRICE}
             </p>
           </div>
         </div>
@@ -178,25 +178,25 @@ export function CheckoutScreen({
           <span className="truncate">
             {EXAMPLE}.{lead?.tld ?? 'com'}
           </span>
-          <span>{lead?.firstYear ?? DASH}</span>
+          <span>{lead?.firstYear ?? NO_PRICE}</span>
         </div>
         <p className="mt-1 text-[0.625rem] text-muted-foreground">
-          1 year · renews at {lead ? `${lead.renewal}/yr` : DASH}
+          1 year · renews at {lead ? `${lead.renewal}/yr` : NO_PRICE}
         </p>
       </div>
 
       <div className="mt-4 space-y-2 text-xs">
         <div className="flex justify-between">
           <span className="text-muted-foreground">Subtotal</span>
-          <span className="text-foreground">{lead?.firstYear ?? DASH}</span>
+          <span className="text-foreground">{lead?.firstYear ?? NO_PRICE}</span>
         </div>
         <div className="flex justify-between">
           <span className="text-muted-foreground">VAT{vat ? ` (${vat.pct}%)` : ''}</span>
-          <span className="text-foreground">{vat?.amount ?? DASH}</span>
+          <span className="text-foreground">{vat?.amount ?? NO_PRICE}</span>
         </div>
         <div className="flex justify-between border-border border-t pt-2 font-semibold text-foreground">
           <span>Total</span>
-          <span>{vat?.total ?? DASH}</span>
+          <span>{vat?.total ?? NO_PRICE}</span>
         </div>
       </div>
 

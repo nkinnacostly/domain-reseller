@@ -34,12 +34,12 @@ const LOOK_AT_THE_CHARGE = 'Look at the charge in the Flutterwave dashboard befo
 export const PLAYBOOK: Readonly<Record<string, PlaybookEntry>> = {
   OVER_SINGLE_LIMIT: entry(
     'The refund is above the automatic limit for one refund, so it waits for a person.',
-    'Check the order, then approve it — or keep it held.',
+    'Check the order, then approve it or keep it held.',
     ['approve_refund'],
   ),
   OVER_DAILY_LIMIT: entry(
     'Refunds sent in the last 24 hours plus this one are above the daily automatic limit.',
-    'Check the order, then approve it — or keep it held until tomorrow.',
+    'Check the order, then approve it or keep it held until tomorrow.',
     ['approve_refund'],
   ),
   REGISTERED_AT_REGISTRY: entry(
@@ -48,7 +48,7 @@ export const PLAYBOOK: Readonly<Record<string, PlaybookEntry>> = {
     ['retry_job', 'read_registry'],
   ),
   CHARGE_NOT_OURS: entry(
-    'The charge at Flutterwave does not match our record — another reference, amount or currency. A refund is never sent to a charge that is not provably this order’s.',
+    'The charge at Flutterwave does not match our record: another reference, amount or currency. A refund is never sent to a charge that is not provably this order’s.',
     `Don’t refund. ${LOOK_AT_THE_CHARGE} If the row looks tampered with, rotate SUPABASE_SECRET_KEY. Cancel the refund once understood.`,
     ['cancel_refund'],
   ),
@@ -84,7 +84,7 @@ export const PLAYBOOK: Readonly<Record<string, PlaybookEntry>> = {
   ),
   PROVIDER_REFUND_FAILED: entry(
     'Flutterwave accepted the refund, then the money bounced.',
-    'Fix the cause — often our Flutterwave balance — then retry. The bounced reference is kept and the retry gets a new one.',
+    'Fix the cause (often our Flutterwave balance), then retry. The bounced reference is kept and the retry gets a new one.',
     ['retry_refund'],
   ),
   INSUFFICIENT_BALANCE: entry(
@@ -125,14 +125,14 @@ const PREFIXES: readonly [string, PlaybookEntry][] = [
     'FLW_HTTP_',
     entry(
       'Flutterwave refused the refund.',
-      'Read the code and fix the cause — often our Flutterwave balance — then retry.',
+      'Read the code and fix the cause (often our Flutterwave balance), then retry.',
       ['retry_refund'],
     ),
   ],
 ]
 
 export const NO_PLAYBOOK: PlaybookEntry = entry(
-  'No playbook entry — read the job’s supplier calls first.',
+  'No playbook entry. Read the job’s supplier calls first.',
   'Read the supplier calls and the timeline, then decide; ask before anything that moves money.',
   [],
 )

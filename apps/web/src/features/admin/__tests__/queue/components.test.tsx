@@ -1025,7 +1025,7 @@ describe('LiveRead', () => {
     await user.click(screen.getByRole('button', { name: 'Read the transfer state' }))
     await user.click(screen.getByRole('button', { name: 'Check renewability' }))
     await waitFor(() =>
-      expect(screen.getByText(/landed — record it in the SQL editor/)).toBeInTheDocument(),
+      expect(screen.getByText(/landed\. Record it in the SQL editor/)).toBeInTheDocument(),
     )
     await waitFor(() =>
       expect(

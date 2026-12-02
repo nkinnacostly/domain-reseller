@@ -231,7 +231,7 @@ describe('A host per domain — the server’s answer', () => {
         error: 'Some nameservers need fixing before we can use them.',
         field: 'lineHosts',
         domain: 'paidly.com',
-        details: ["ns2.hots.com doesn't exist — check the spelling."],
+        details: ["ns2.hots.com doesn't exist. Check the spelling."],
       },
     } as never)
     const form = renderForm()
@@ -251,7 +251,7 @@ describe('A host per domain — the server’s answer', () => {
 
     const box = await screen.findByLabelText('Nameservers for paidly.com')
     expect(box).toHaveAccessibleDescription(
-      "Some nameservers need fixing before we can use them. ns2.hots.com doesn't exist — check the spelling.",
+      "Some nameservers need fixing before we can use them. ns2.hots.com doesn't exist. Check the spelling.",
     )
     expect(box).toHaveFocus()
     expect(perDomain()).toHaveAttribute('open')
@@ -284,7 +284,7 @@ describe('A host per domain — the server’s answer', () => {
       data: {
         error: 'Some nameservers need fixing before we can use them.',
         field: 'nameservers',
-        details: ["ns2.host.cmo doesn't exist — check the spelling."],
+        details: ["ns2.host.cmo doesn't exist. Check the spelling."],
       },
     } as never)
     renderForm()
@@ -298,7 +298,7 @@ describe('A host per domain — the server’s answer', () => {
     await user.click(pay())
 
     const box = await screen.findByLabelText('Nameservers from your host')
-    expect(box).toHaveAccessibleDescription(/ns2\.host\.cmo doesn't exist — check the spelling\.$/)
+    expect(box).toHaveAccessibleDescription(/ns2\.host\.cmo doesn't exist. Check the spelling\.$/)
     expect(box).toHaveFocus()
   })
 })

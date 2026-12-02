@@ -127,7 +127,7 @@ describe('SignInForm — email me a link', () => {
     const form = screen.getByRole('form', { name: 'Email me a sign-in link' })
     expect(screen.queryByRole('form', { name: 'Sign in' })).not.toBeInTheDocument()
     expect(within(form).getByRole('textbox', { name: 'Email' })).toHaveAccessibleDescription(
-      /no password needed/,
+      /No password needed/,
     )
   })
 

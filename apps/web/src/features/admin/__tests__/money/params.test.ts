@@ -139,8 +139,8 @@ describe('bucket names', () => {
       end: '2026-09-06',
       partial: true,
     })
-    expect(bucketLabel('2026-08-31', 'week', range)).toBe('2–6 Sept 2026')
-    expect(bucketLabel('2026-09-28', 'week', range)).toBe('28 Sept – 3 Oct 2026')
+    expect(bucketLabel('2026-08-31', 'week', range)).toBe('2 to 6 Sept 2026')
+    expect(bucketLabel('2026-09-28', 'week', range)).toBe('28 Sept to 3 Oct 2026')
     expect(bucketSpan('2026-09-07', 'week', range).partial).toBe(false)
   })
 
@@ -149,7 +149,7 @@ describe('bucket names', () => {
       'September 2026',
     )
     expect(bucketLabel('2026-10-01', 'month', { from: '2026-09-01', to: '2026-10-03' })).toBe(
-      '1–3 Oct 2026',
+      '1 to 3 Oct 2026',
     )
     // February in a leap year ends on the 29th.
     expect(bucketSpan('2028-02-01', 'month', { from: '2028-01-01', to: '2028-12-31' }).end).toBe(
@@ -158,7 +158,7 @@ describe('bucket names', () => {
   })
 
   it('writes a span across years in full', () => {
-    expect(formatSpan('2025-12-29', '2026-01-04')).toBe('29 Dec 2025 – 4 Jan 2026')
+    expect(formatSpan('2025-12-29', '2026-01-04')).toBe('29 Dec 2025 to 4 Jan 2026')
     expect(formatSpan('2026-10-03', '2026-10-03')).toBe('3 Oct 2026')
   })
 })

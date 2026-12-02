@@ -80,7 +80,7 @@ describe('renewability (FR-RN1, FR-RN5)', () => {
   it('sends a domain in redemption to email for a restore quote (FR-RN6)', () => {
     const check = renewability({ ...DOMAIN, status: 'redemption' }, OPTIONS)
     expect(check.ok).toBe(false)
-    expect(!check.ok && check.reason).toMatch(/restore.*email hello@mydomainshub\.com/)
+    expect(!check.ok && check.reason).toMatch(/restore.*Email hello@mydomainshub\.com/)
   })
 
   it('refuses a domain the registry is deleting', () => {

@@ -84,7 +84,7 @@ describe('AddToCartButton — adding', () => {
     await user.click(screen.getByRole('button', { name: 'Add getpaid.com to cart' }))
 
     expect(addToCart).toHaveBeenCalledWith({ domain: 'getpaid.com' })
-    const link = await screen.findByRole('link', { name: 'In your cart — view' })
+    const link = await screen.findByRole('link', { name: 'In your cart: view' })
     expect(link).toHaveAttribute('href', '/cart')
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
@@ -118,7 +118,7 @@ describe('AcceptPricesButton (FR-C4)', () => {
     await vi.waitFor(() => expect(acceptCurrentPrices).toHaveBeenCalled())
     expect(refresh).not.toHaveBeenCalled()
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'We couldn’t update your cart. Nothing has changed — please try again.',
+      'We couldn’t update your cart. Nothing has changed. Please try again.',
     )
   })
 

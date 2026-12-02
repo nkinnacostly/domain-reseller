@@ -10,7 +10,7 @@ export const SHARE_IMAGE = {
   url: '/opengraph-image.png',
   width: 1200,
   height: 630,
-  alt: `${BRAND_NAME} — domain names, priced in naira, with the renewal price shown upfront.`,
+  alt: `${BRAND_NAME}: domain names, priced in naira, with the renewal price shown upfront.`,
 } as const
 
 /** Search engines may show long snippets and large image previews (Google's robots meta rules). */

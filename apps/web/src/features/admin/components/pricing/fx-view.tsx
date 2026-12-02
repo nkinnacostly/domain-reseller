@@ -263,7 +263,7 @@ export function HeldRateCard({
             label: 'Prices would be built at',
             value: chargedWords(row.costingRate, row.bufferPct, row.charged),
           },
-          { label: 'Why it was held', value: row.reviewReason ?? '—', wide: true },
+          { label: 'Why it was held', value: row.reviewReason ?? 'No reason given', wide: true },
         ]}
       />
       {offers.blockedBy ? (

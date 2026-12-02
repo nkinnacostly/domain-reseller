@@ -72,7 +72,7 @@ function driftColumns(now: Date): Column<DriftRow, DriftSort>[] {
             ) : null}
           </span>
         ) : (
-          <span className="text-muted-foreground">—</span>
+          <span className="text-muted-foreground">Never</span>
         ),
     },
   ]

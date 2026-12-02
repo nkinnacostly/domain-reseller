@@ -45,8 +45,8 @@ export function PrivacyControl({
     ? `Not offered for .${tld} domains. Country-code registries set their own rules for what their public records show, so we offer privacy on generic extensions only.`
     : (pendingLabel(pending) ??
       (enabled
-        ? 'On — your name, email and phone are kept out of public lookups.'
-        : 'Off — your details can appear in public lookups (RDAP, formerly WHOIS).'))
+        ? 'On. Your name, email and phone are kept out of public lookups.'
+        : 'Off. Your details can appear in public lookups (RDAP, formerly WHOIS).'))
 
   return (
     <div className="space-y-4">

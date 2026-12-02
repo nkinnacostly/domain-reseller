@@ -40,8 +40,8 @@ export default function TermsPage() {
 
       <LegalSection id="service" title="The service">
         <p>
-          An API, and an SMTP relay that sends the same way, for transactional email — receipts,
-          sign-in links, alerts — from domains you have verified, through Amazon Simple Email
+          An API, and an SMTP relay that sends the same way, for transactional email (receipts,
+          sign-in links, alerts) from domains you have verified, through Amazon Simple Email
           Service, and a record of what happened to each email. It does not include newsletters,
           contact lists, a template editor, inbound email, dedicated IP addresses, or open and click
           tracking.
@@ -51,8 +51,8 @@ export default function TermsPage() {
       <LegalSection id="account" title="Your account">
         <ul>
           <li>
-            Give us accurate details when you sign up — your business name, website, what you will
-            send and roughly how much — and keep them up to date.
+            Give us accurate details when you sign up (your business name, website, what you will
+            send and roughly how much) and keep them up to date.
           </li>
           <li>
             You are responsible for everyone you add to your account, and for what they do with it.

@@ -200,7 +200,6 @@ describe('AutoRenewGauge', () => {
   it('says there is nothing to renew rather than showing a percentage', () => {
     render(<AutoRenewGauge share={null} on={0} held={0} />)
     const gauge = screen.getByRole('img', { name: 'Auto-renew: no domains to renew yet' })
-    expect(gauge).toHaveTextContent('—')
     expect(gauge).toHaveTextContent('Nothing to renew yet')
     expect(gauge).not.toHaveTextContent('%')
   })

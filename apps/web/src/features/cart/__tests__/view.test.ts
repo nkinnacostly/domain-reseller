@@ -46,7 +46,7 @@ describe('toLineView', () => {
 
   it('offers every period the registry allows, each with its total', () => {
     expect(view.periodOptions.map((option) => option.years)).toEqual([1, 2, 3])
-    expect(view.periodOptions[1]?.label).toMatch(/^2 years — ₦[\d,]+$/)
+    expect(view.periodOptions[1]?.label).toMatch(/^2 years: ₦[\d,]+$/)
   })
 
   it('shows when the price hold ends, in Lagos time', () => {
@@ -87,7 +87,7 @@ describe('toLineView — lines whose quote no longer stands', () => {
 
   it('says “1 year”, not “1 years”', () => {
     expect(toLineView(priceLine(stored, net, later, 30), net).periodOptions[0]?.label).toMatch(
-      /^1 year — /,
+      /^1 year: /,
     )
     expect(
       toLineView(priceLine(stored, undefined, later, 30), undefined).periodOptions[0]?.label,
@@ -139,7 +139,7 @@ describe('toLineView — an extension sold only in blocks (.ai)', () => {
     expect(view.periodOptions).toEqual(
       [2, 4, 6, 8, 10].map((years) => ({
         years,
-        label: `${years} years — ${formatNaira(years * ai.registration.priceKobo)}`,
+        label: `${years} years: ${formatNaira(years * ai.registration.priceKobo)}`,
       })),
     )
     expect(view.periodNote).toBe('The .ai registry sells 2, 4, 6, 8 or 10 years at a time.')

@@ -50,7 +50,7 @@ export function ExtensionControls({
   returnTo: string
 }) {
   const { name } = extension
-  const heldWords = held === null ? '—' : held.toLocaleString('en-GB')
+  const heldWords = held === null ? 'Could not be read' : held.toLocaleString('en-GB')
   const featuredWords = extension.featuredRank === null ? 'No' : `Rank ${extension.featuredRank}`
 
   return (
@@ -60,7 +60,7 @@ export function ExtensionControls({
           <ConfirmAction
             trigger={`Resume .${name}`}
             title={resumeCopy(name).title}
-            rows={[{ label: 'Paused because', value: extension.pausedReason ?? '—' }]}
+            rows={[{ label: 'Paused because', value: extension.pausedReason ?? 'No reason given' }]}
             body={resumeCopy(name).body}
             confirmLabel={EXTENSIONS_COPY.resumeConfirm}
             reason="required"
@@ -114,7 +114,7 @@ export function ExtensionControls({
             title={unfeatureCopy(name).title}
             rows={[
               { label: 'Rank', value: String(extension.featuredRank) },
-              { label: 'Tagline', value: extension.featuredTagline ?? '—' },
+              { label: 'Tagline', value: extension.featuredTagline ?? 'None' },
             ]}
             body={unfeatureCopy(name).body}
             confirmLabel={EXTENSIONS_COPY.unfeatureConfirm}
@@ -241,8 +241,8 @@ function FeatureForm({
           {
             label: 'Tagline',
             value: featured
-              ? `${extension.featuredTagline || '—'} → ${tagline.trim() || '—'}`
-              : tagline.trim() || '—',
+              ? `${extension.featuredTagline || 'None'} → ${tagline.trim() || 'None'}`
+              : tagline.trim() || 'None',
           },
         ]}
         body={copy.body}

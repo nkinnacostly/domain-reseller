@@ -31,7 +31,7 @@ export function FinalCta({ tlds }: { tlds: string[] }) {
                 Find the name before someone else does
               </h2>
               <p className="mt-4 max-w-lg text-pretty text-brand-muted-foreground">
-                Good domains go quickly. Check yours — it takes a few seconds and costs nothing to
+                Good domains go quickly. Check yours. It takes a few seconds and costs nothing to
                 look.
               </p>
               <div className="mt-8 max-w-2xl">

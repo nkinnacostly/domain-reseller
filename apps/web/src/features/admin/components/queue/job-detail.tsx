@@ -60,7 +60,7 @@ export function JobNotFound({ side, noun = 'job' }: { side: AdminSide; noun?: st
   return (
     <EmptyState
       title={`This ${noun} isn't on the ${side === 'test' ? 'Test' : 'Live'} side.`}
-      body="It may be on the other side — switch sides above — or the link may be wrong."
+      body="It may be on the other side (switch sides above), or the link may be wrong."
       action={
         <Link href="/admin/queue" className={LINK}>
           Back to the queue
@@ -88,9 +88,9 @@ export function CallTrace({ calls, empty }: { calls: SupplierCallRow[]; empty: s
       key: 'code',
       header: 'Code',
       cell: (call) =>
-        call.errorCode ? <code className="font-mono text-xs">{call.errorCode}</code> : '—',
+        call.errorCode ? <code className="font-mono text-xs">{call.errorCode}</code> : 'None',
     },
-    { key: 'http', header: 'HTTP', numeric: true, cell: (call) => call.httpStatus ?? '—' },
+    { key: 'http', header: 'HTTP', numeric: true, cell: (call) => call.httpStatus ?? 'None' },
     {
       key: 'duration',
       header: 'Took',
@@ -368,7 +368,7 @@ export function JobDetailBody({
     },
     { label: 'Attempts', value: job.attempts },
     { label: 'Made', value: formatWat(job.createdAt) },
-    { label: 'Next try', value: job.status === 'queued' ? formatWat(job.runAfter) : '—' },
+    { label: 'Next try', value: job.status === 'queued' ? formatWat(job.runAfter) : 'None' },
     { label: 'Updated', value: formatWat(job.updatedAt) },
     { label: 'Finished', value: formatWat(job.finishedAt) },
   ]

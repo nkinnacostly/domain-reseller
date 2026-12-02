@@ -49,7 +49,7 @@ async function Checkout() {
   const { lines, certificates, totals } = view.cart
   if (totals.needsAcknowledgement || totals.unavailableCount > 0) {
     return back(
-      'Something in your cart changed — a price, or an extension we no longer sell. Review it first.',
+      'Something in your cart changed: a price, or an extension we no longer sell. Review it first.',
     )
   }
 

@@ -62,7 +62,7 @@ test.describe('receipts', () => {
     await expect(receipt.locator('[data-invoice-number]')).toHaveText(/^TEST-INV-\d{6}$/)
     const invoice = (await receipt.locator('[data-invoice-number]').textContent()) ?? ''
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(`Receipt ${invoice}`)
-    await expect(receipt).toContainText('Test payment — not a tax invoice.')
+    await expect(receipt).toContainText('Test payment. Not a tax invoice.')
     await expect(receipt.getByRole('region', { name: 'From' })).toContainText('CLOOP UNIVERSE TECH')
     const billed = receipt.getByRole('region', { name: 'Billed to' })
     await expect(billed).toContainText('Ada Okafor')

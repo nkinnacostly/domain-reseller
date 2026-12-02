@@ -78,7 +78,7 @@ export function LabelManager({ labels }: { labels: LabelWithCount[] }) {
           </h2>
           <p className="max-w-xl text-pretty text-sm/6 text-muted-foreground">
             Group your domains by client, project or anything else. Put a label on a domain from its
-            page, or on many at once from your domains list — then filter the list by it.
+            page, or on many at once from your domains list, then filter the list by it.
           </p>
         </section>
       ) : (
@@ -227,7 +227,7 @@ function LabelCard({
               )}
             >
               Show {label.domainCount === 1 ? 'it' : 'them'}
-              <span className="sr-only"> — domains labelled {label.name}</span>
+              <span className="sr-only">: domains labelled {label.name}</span>
             </Link>
           </>
         )}

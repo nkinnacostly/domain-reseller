@@ -113,7 +113,7 @@ export function RegistrantFields({
         error={field('zipCode').error}
         hint={
           country === 'NG'
-            ? 'Nigerian postcodes are 6 digits — 100001 is central Lagos.'
+            ? 'Nigerian postcodes are 6 digits (100001 is central Lagos).'
             : undefined
         }
       >

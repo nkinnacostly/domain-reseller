@@ -107,7 +107,7 @@ export default function LimitsPage() {
 
       <DocsSection id="caps" title="Your plan">
         <p>
-          Each plan has a cap a day and a cap a month — see <Link href="/pricing">pricing</Link>.
+          Each plan has a cap a day and a cap a month. See <Link href="/pricing">pricing</Link>.
           Caps count recipients, not requests: an email to three people counts three. Days and
           months run on Lagos time. An email counts on the day it is to go, so a scheduled email
           counts on the day it is scheduled for, a moved one moves with it, and a canceled one is

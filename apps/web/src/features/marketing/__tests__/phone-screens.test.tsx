@@ -76,10 +76,10 @@ describe('DomainsScreen', () => {
     expect(screen.getByText('Vercel')).toBeInTheDocument()
   })
 
-  it('falls back to .com and a dash, never an invented price, when prices are withheld', () => {
+  it('falls back to .com and N/A, never an invented price, when prices are withheld', () => {
     render(<DomainsScreen lead={null} host={null} />)
     expect(screen.getByText('getpaid.com')).toBeInTheDocument()
-    expect(screen.getByText('—')).toBeInTheDocument()
+    expect(screen.getByText('N/A')).toBeInTheDocument()
     expect(screen.getByText('Your host')).toBeInTheDocument()
     expect(screen.queryByText(/₦/)).not.toBeInTheDocument()
   })
@@ -101,13 +101,13 @@ describe('SearchScreen', () => {
     }
   })
 
-  it('shows dashes and no other extensions when the catalogue has nothing to quote', () => {
+  it('shows N/A and no other extensions when the catalogue has nothing to quote', () => {
     render(<SearchScreen lead={null} more={[]} />)
 
     const lead = screen.getByTestId('search-quote')
     expect(lead).toHaveTextContent('getpaid.com')
     expect(lead).not.toHaveTextContent('₦')
-    expect(screen.getAllByText('—')).toHaveLength(2)
+    expect(screen.getAllByText('N/A')).toHaveLength(2)
     expect(screen.queryByText('More extensions')).not.toBeInTheDocument()
   })
 })
@@ -126,13 +126,13 @@ describe('CheckoutScreen', () => {
     }
   })
 
-  it('shows dashes rather than a made-up total when VAT or prices are missing', () => {
+  it('shows N/A rather than a made-up total when VAT or prices are missing', () => {
     render(<CheckoutScreen lead={null} vat={null} />)
 
     expect(screen.getByText('getpaid.com')).toBeInTheDocument()
-    expect(screen.getByText('1 year · renews at —')).toBeInTheDocument()
+    expect(screen.getByText('1 year · renews at N/A')).toBeInTheDocument()
     expect(screen.getByText('VAT')).toBeInTheDocument()
-    expect(screen.getByText('Total').nextElementSibling).toHaveTextContent('—')
+    expect(screen.getByText('Total').nextElementSibling).toHaveTextContent('N/A')
     expect(screen.queryByText(/₦/)).not.toBeInTheDocument()
   })
 })

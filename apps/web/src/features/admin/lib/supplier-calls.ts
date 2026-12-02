@@ -115,7 +115,7 @@ export function operationLabel(operation: string): string {
 
 /** "820 ms", "2.4 s". */
 export function formatDuration(ms: number | null | undefined): string {
-  if (ms === null || ms === undefined || !Number.isFinite(ms)) return '—'
+  if (ms === null || ms === undefined || !Number.isFinite(ms)) return 'Unknown'
   if (ms < 1000) return `${Math.round(ms)} ms`
   return `${(ms / 1000).toFixed(1)} s`
 }

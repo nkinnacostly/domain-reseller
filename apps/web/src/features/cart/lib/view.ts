@@ -49,7 +49,7 @@ export function toLineView(line: PricedLine, pricing: TldPricing | undefined): L
   const periodOptions = pricing
     ? pricing.registerPeriods.map((count) => ({
         years: count,
-        label: `${yearsText(count)} — ${formatNaira(periodTotalKobo(pricing, count))}`,
+        label: `${yearsText(count)}: ${formatNaira(periodTotalKobo(pricing, count))}`,
       }))
     : [{ years: line.periodYears, label: yearsText(line.periodYears) }]
   const periods = pricing?.registerPeriods ?? []
@@ -101,11 +101,11 @@ export type SslLineView = {
 
 export function coversText(kind: SslLineKind, site: string, includedNames: number): string {
   if (kind === 'wildcard') {
-    return `Every name one level under ${site} — *.${site}, such as www.${site}`
+    return `Every name one level under ${site} (*.${site}), such as www.${site}`
   }
   if (kind === 'multi') {
     const more = includedNames - 1
-    return `${site} and up to ${more} more ${more === 1 ? 'name' : 'names'} under ${namesBase(site)} — you list them when you set it up`
+    return `${site} and up to ${more} more ${more === 1 ? 'name' : 'names'} under ${namesBase(site)}, which you list when you set it up`
   }
   return `${site} only`
 }

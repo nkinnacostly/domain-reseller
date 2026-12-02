@@ -69,23 +69,23 @@ function ReviewCard({
       <dl className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
         <div className="min-w-0">
           <dt className="text-xs text-muted-foreground">Website</dt>
-          <dd className="break-words">{row.website ?? '—'}</dd>
+          <dd className="break-words">{row.website ?? 'Not set'}</dd>
         </div>
         <div>
           <dt className="text-xs text-muted-foreground">Expected a month</dt>
           <dd>
             {row.expectedMonthlyVolume === null
-              ? '—'
+              ? 'Not set'
               : `${formatCount(row.expectedMonthlyVolume)} emails`}
           </dd>
         </div>
         <div className="min-w-0 sm:col-span-2">
           <dt className="text-xs text-muted-foreground">What it will send</dt>
-          <dd className="break-words whitespace-pre-line">{row.useCase ?? '—'}</dd>
+          <dd className="break-words whitespace-pre-line">{row.useCase ?? 'Not set'}</dd>
         </div>
         <div>
           <dt className="text-xs text-muted-foreground">Owner</dt>
-          <dd>{row.ownerEmail ?? '—'}</dd>
+          <dd>{row.ownerEmail ?? 'None'}</dd>
         </div>
       </dl>
       <ul className="mt-4 space-y-1.5" aria-label="Before it can leave the sandbox">

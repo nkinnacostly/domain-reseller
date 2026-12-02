@@ -21,7 +21,7 @@ function nextLine(certificate: CertificateSummary, now: Date): string {
       if (days === null) return 'Issued.'
       return days === 0
         ? `Expired on ${DATE.format(new Date(certificate.expires_at as string))}.`
-        : `Expires on ${DATE.format(new Date(certificate.expires_at as string))} — in ${days} ${days === 1 ? 'day' : 'days'}.`
+        : `Expires on ${DATE.format(new Date(certificate.expires_at as string))}, in ${days} ${days === 1 ? 'day' : 'days'}.`
     }
     case 'failed':
       return 'It could not be ordered; what you paid is refunded.'

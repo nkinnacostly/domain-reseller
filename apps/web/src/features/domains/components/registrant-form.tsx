@@ -111,7 +111,7 @@ export function RegistrantForm({
         </FormMessage>
       ) : null}
       {errors ? (
-        <FormMessage tone="error">Some details need fixing — they’re marked above.</FormMessage>
+        <FormMessage tone="error">Some details need fixing. They’re marked above.</FormMessage>
       ) : null}
 
       <SubmitButton pending={save.isPending} pendingLabel="Saving…" className="sm:w-auto">

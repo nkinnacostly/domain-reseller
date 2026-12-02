@@ -25,20 +25,20 @@ const PERCENT = new Intl.NumberFormat('en-GB', { maximumFractionDigits: 2 })
 /** "₦1,330.57": naira to the dollar. A rate, not an amount of money. */
 export function formatRate(rate: number | null | undefined): string {
   return rate === null || rate === undefined || !Number.isFinite(rate)
-    ? '—'
+    ? 'Unknown'
     : `₦${RATE.format(rate)}`
 }
 
 /** "4%", "4.25%", "7.5%". */
 export function formatPercent(value: number | null | undefined): string {
   return value === null || value === undefined || !Number.isFinite(value)
-    ? '—'
+    ? 'Unknown'
     : `${PERCENT.format(value)}%`
 }
 
 /** "+20.6%", "−4.4%": a move, signed, to one decimal place. */
 export function formatMove(pct: number | null | undefined): string {
-  if (pct === null || pct === undefined || !Number.isFinite(pct)) return '—'
+  if (pct === null || pct === undefined || !Number.isFinite(pct)) return 'None'
   const tenths = Math.round(pct * 10) / 10
   if (tenths === 0) return '0.0%'
   return `${tenths > 0 ? '+' : '−'}${Math.abs(tenths).toFixed(1)}%`
@@ -120,7 +120,7 @@ export function settingNote(key: PricingKey | 'vat_pct', activeBufferPct: number
         ? 'Added to each rate the FX job fetches.'
         : `Added to each rate the FX job fetches. The active rate carries its own: ${formatPercent(activeBufferPct)}.`
     case 'icann_fee_cents':
-      return 'A year, on generic extensions only — not on country codes such as .ng, nor on SSL certificates.'
+      return 'A year, on generic extensions only, not on country codes such as .ng, nor on SSL certificates.'
     case 'fx_move_threshold_pct':
       return 'A fetched rate that moves further than this from the active one is held for review.'
     case 'vat_pct':
@@ -203,12 +203,12 @@ export function buildSteps({
 }): string[] {
   return [
     "A year's cost from DomainNameAPI's catalogue, which the gateway syncs every day,",
-    `plus the ICANN fee — ${formatIcannFee(settings.icannFeeCents)} a year — on generic extensions,`,
+    `plus the ICANN fee (${formatIcannFee(settings.icannFeeCents)} a year) on generic extensions,`,
     active
       ? active.bufferPct > 0
         ? `at the active rate plus its ${formatPercent(active.bufferPct)} buffer, ${formatRate(active.charged)} to the dollar,`
         : `at the active rate, ${formatRate(active.charged)} to the dollar,`
-      : 'at the active exchange rate — there is none, so the site shows no prices —',
+      : 'at the active exchange rate (there is none, so the site shows no prices),',
     `plus the margin, ${formatMargin(settings.marginNgn)},`,
     'rounded up to the next ₦100: one year’s price.',
     `A longer registration is the first term at that price and each later year at the renewal price. SSL certificates are priced the same way, without the ICANN fee. VAT (${formatPercent(settings.vatPct)}) is added at checkout, never in list prices.`,
@@ -299,7 +299,7 @@ export const FX_STATUS_TONE: Record<string, Tone> = {
 }
 
 /** The spec's words, and the wrapper's (RATE_TOO_OLD). */
-export const TOO_OLD = 'Too old to activate — the daily job will fetch a fresh one.'
+export const TOO_OLD = 'Too old to activate. The daily job will fetch a fresh one.'
 
 export const BLOCK_DETAIL: Record<RateBlock, string> = {
   too_old: `Quoted ${RATE_MAX_AGE_HOURS} hours ago or more.`,
@@ -353,7 +353,7 @@ export function activateCopy({
       label: 'Current',
       value: active
         ? `${formatRate(active.costingRate)} (quoted ${formatWat(active.quotedAt)}, since ${formatWat(active.effectiveFrom)})`
-        : 'None — the site shows no prices',
+        : 'None, so the site shows no prices',
     },
     {
       label: 'New',
@@ -363,7 +363,7 @@ export function activateCopy({
   if (rate.bufferPct > 0 || (active && active.bufferPct > 0)) {
     rows.push({
       label: 'Buffer',
-      value: `${active ? formatPercent(active.bufferPct) : '—'} → ${formatPercent(rate.bufferPct)}`,
+      value: `${active ? formatPercent(active.bufferPct) : 'None'} → ${formatPercent(rate.bufferPct)}`,
     })
   }
   rows.push({ label: 'Move', value: formatMove(move) })
@@ -402,7 +402,7 @@ export function rejectCopy({
         label: 'Rate',
         value: `${formatRate(rate.costingRate)} (${rate.source}, quoted ${formatWat(rate.quotedAt)})`,
       },
-      { label: 'Held because', value: reviewReason ?? '—' },
+      { label: 'Held because', value: reviewReason ?? 'No reason given' },
     ],
     body: `${
       active

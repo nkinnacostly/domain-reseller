@@ -45,10 +45,10 @@ describe('alert kinds', () => {
     expect(alertKindLabel('drift_unknown_domain')).toBe('Registry drift: not in our records')
     expect(alertKindLabel('drift_brand_new')).toBe('Registry drift: brand new')
     expect(alertKindLabel('something_new')).toBe('something new')
-    expect(alertKindLabel(null)).toBe('—')
+    expect(alertKindLabel(null)).toBe('Unknown')
     expect(driftKindLabel('supplier_renewed')).toBe(DRIFT_KIND_LABEL.supplier_renewed)
     expect(driftKindLabel('odd_kind')).toBe('odd kind')
-    expect(driftKindLabel(undefined)).toBe('—')
+    expect(driftKindLabel(undefined)).toBe('Unknown')
   })
 })
 
@@ -97,16 +97,22 @@ describe('ours against the registry, from a drift row', () => {
     ).toEqual({ ours: 'Auto-renew off, expires 1 Nov 2026', registry: 'Renewal mode AutoRenew' })
   })
 
-  it('shows a dash, never raw JSON, for an unknown kind or a missing field', () => {
-    expect(driftComparison('new_kind', { anything: 'x' })).toEqual({ ours: '—', registry: '—' })
-    expect(driftComparison('status_mismatch', null)).toEqual({ ours: '—', registry: '—' })
+  it('shows Unknown, never raw JSON, for an unknown kind or a missing field', () => {
+    expect(driftComparison('new_kind', { anything: 'x' })).toEqual({
+      ours: 'Unknown',
+      registry: 'Unknown',
+    })
+    expect(driftComparison('status_mismatch', null)).toEqual({
+      ours: 'Unknown',
+      registry: 'Unknown',
+    })
     expect(driftComparison('supplier_renewed', { ours: 'not a date', registry: 42 })).toEqual({
-      ours: '—',
-      registry: '—',
+      ours: 'Unknown',
+      registry: 'Unknown',
     })
     expect(driftComparison('supplier_may_renew', {})).toEqual({
       ours: 'Auto-renew off',
-      registry: '—',
+      registry: 'Unknown',
     })
   })
 
@@ -162,8 +168,8 @@ describe('health words', () => {
   })
 
   it('writes lengths and counts plainly', () => {
-    expect(formatSeconds(null)).toBe('—')
-    expect(formatSeconds(Number.NaN)).toBe('—')
+    expect(formatSeconds(null)).toBe('Unknown')
+    expect(formatSeconds(Number.NaN)).toBe('Unknown')
     expect(formatSeconds(0.5)).toBe('0.5 s')
     expect(formatSeconds(42.4)).toBe('42 s')
     expect(formatSeconds(600)).toBe('10 min')

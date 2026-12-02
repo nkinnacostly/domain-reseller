@@ -292,7 +292,7 @@ describe('small parts', () => {
       />,
     )
     expect(screen.getByText('MDH-1')).toBeInTheDocument()
-    expect(screen.getByText('—')).toBeInTheDocument()
+    expect(screen.getByText('None')).toBeInTheDocument()
 
     render(
       <Timeline

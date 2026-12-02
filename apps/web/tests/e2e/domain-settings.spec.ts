@@ -115,13 +115,13 @@ test.describe('registry-side settings on a sandbox domain', () => {
     const unlocking = saved(page)
     await page.getByRole('button', { name: 'Turn off transfer lock' }).click()
     await unlocking
-    await expect(lock).toHaveAccessibleDescription('Turning off — waiting for the registry')
+    await expect(lock).toHaveAccessibleDescription('Turning off, waiting for the registry')
     await expect(lock).not.toBeChecked()
 
     await settleDomainChange(domain.id, 'set_transfer_lock')
     await page.reload()
     await expect(page.getByRole('switch', { name: 'Transfer lock' })).toHaveAccessibleDescription(
-      /^Off — /,
+      /^Off\. /,
     )
 
     // FR-DS3: a refusal is shown as one, and the domain keeps what it had.
@@ -130,7 +130,7 @@ test.describe('registry-side settings on a sandbox domain', () => {
     const asking = saved(page)
     await privacy.click()
     await asking
-    await expect(privacy).toHaveAccessibleDescription('Turning on — waiting for the registry')
+    await expect(privacy).toHaveAccessibleDescription('Turning on, waiting for the registry')
     await settleDomainChange(domain.id, 'set_privacy', 'REGISTRY_REFUSED')
     await page.reload()
     await expect(page.getByRole('switch', { name: 'Contact privacy' })).not.toBeChecked()
@@ -182,7 +182,7 @@ test.describe('registry-side settings on a sandbox domain', () => {
     await expect(form.getByRole('status')).toContainText('Saved and sent to the registry.')
 
     await page.reload()
-    const registrant = page.getByRole('region', { name: 'Registrant — the legal owner' })
+    const registrant = page.getByRole('region', { name: 'Registrant (the legal owner)' })
     await expect(registrant).toContainText('Waiting for the registry')
     await expect(registrant).toContainText('Ada Obi')
     expect((await axe(page)).violations).toEqual([])

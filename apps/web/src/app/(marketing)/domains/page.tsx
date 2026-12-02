@@ -12,9 +12,9 @@ import { PageJsonLd } from '@/features/seo/components/breadcrumb-json-ld'
 import { pageMetadata } from '@/features/seo/lib/metadata'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'All domain extensions, A–Z',
+  title: 'All domain extensions, A to Z',
   description:
-    'Every domain extension you can register with us, from .com and .org to .africa and .io — each with its own page showing the first-year and renewal price in naira.',
+    'Every domain extension you can register with us, from .com and .org to .africa and .io, each with its own page showing the first-year and renewal price in naira.',
   path: '/domains',
 })
 

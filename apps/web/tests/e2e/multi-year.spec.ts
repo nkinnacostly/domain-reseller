@@ -69,7 +69,7 @@ test.describe('an extension sold only in blocks (.ai)', () => {
     const card = exact(page)
     await expect(card.getByRole('heading', { name: `${name}.ai` })).toBeVisible()
     await expect(card.locator('[data-price="first-year"]')).toHaveText(/^₦[\d,]+$/)
-    await expect(card).toContainText('for 2 years — the shortest term .ai allows')
+    await expect(card).toContainText('for 2 years (the shortest term .ai allows)')
     await expect(card.locator('[data-price="renewal"]')).toHaveText(/^₦[\d,]+ every 2 years$/)
     await expect(card).toContainText('after the first 2 years')
     await expect(card).not.toContainText('/yr')
@@ -91,9 +91,9 @@ test.describe('an extension sold only in blocks (.ai)', () => {
     await expect(period).toHaveValue('2')
     const options = await period.locator('option').allTextContents()
     expect(options.map((option) => Number(option.split(' ')[0]))).toEqual([2, 4, 6, 8, 10])
-    const two = kobo(options[0]?.split('—')[1] ?? '')
+    const two = kobo(options[0]?.split(':')[1] ?? '')
     options.forEach((option, index) => {
-      expect(kobo(option.split('—')[1] ?? ''), option).toBe(two * (index + 1))
+      expect(kobo(option.split(':')[1] ?? ''), option).toBe(two * (index + 1))
     })
     await expect(period).toHaveAccessibleDescription(
       'The .ai registry sells 2, 4, 6, 8 or 10 years at a time.',
@@ -135,7 +135,7 @@ test.describe('an extension sold only in blocks (.ai)', () => {
         .getByLabel('Registration period')
         .locator('option')
         .allTextContents()
-      const price = kobo(twoYears?.split('—')[1] ?? '')
+      const price = kobo(twoYears?.split(':')[1] ?? '')
 
       await page.getByRole('link', { name: 'Continue to checkout' }).click()
       await expect(page).toHaveURL(/\/app\/checkout$/)

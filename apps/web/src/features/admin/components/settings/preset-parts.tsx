@@ -54,7 +54,7 @@ export function hiddenWords(preset: PresetRow): string {
 }
 
 export function SourceLink({ url }: { url: string }) {
-  if (!/^https:\/\//.test(url)) return <span className="break-all">{url || '—'}</span>
+  if (!/^https:\/\//.test(url)) return <span className="break-all">{url || 'None'}</span>
   return (
     <a
       href={url}
@@ -74,7 +74,7 @@ export function SourceLink({ url }: { url: string }) {
 
 /** "3 domains · 1 order · 2 lines" on one side, or a dash when it could not be read. */
 export function usageWords(usage: PresetUsage | null | undefined): string {
-  if (!usage) return '—'
+  if (!usage) return 'Unknown'
   const part = (count: number, one: string, many: string) =>
     `${formatCount(count)} ${count === 1 ? one : many}`
   return [

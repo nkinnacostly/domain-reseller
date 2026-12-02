@@ -35,8 +35,8 @@ export default function AcceptableUsePage() {
       <LegalSection id="transactional" title="Transactional email only">
         <p>
           For now, {BUSINESS.product} is for transactional email: messages a person expects because
-          of something they did or an account they hold with you — receipts, sign-in and
-          verification links, password resets, alerts and account notices.
+          of something they did or an account they hold with you (receipts, sign-in and verification
+          links, password resets, alerts and account notices).
         </p>
         <p>
           Newsletters, promotions and other bulk marketing are not allowed until we offer the tools
@@ -47,7 +47,7 @@ export default function AcceptableUsePage() {
       <LegalSection id="recipients" title="Who you send to">
         <ul>
           <li>
-            <strong>No purchased, rented, shared or scraped lists</strong> — not even “opt-in” ones.
+            <strong>No purchased, rented, shared or scraped lists</strong>, not even “opt-in” ones.
           </li>
           <li>Send only to people who gave their address to you, for what you send them.</li>
           <li>

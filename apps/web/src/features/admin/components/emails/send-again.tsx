@@ -34,7 +34,7 @@ export function SendAgain({
 }) {
   const rows: ConfirmRow[] = [
     { label: 'Email', value: kind },
-    { label: 'To', value: <span className="font-mono text-xs">{maskedTo ?? '—'}</span> },
+    { label: 'To', value: <span className="font-mono text-xs">{maskedTo ?? 'None'}</span> },
     { label: 'Failed after', value: tries(attempts) },
     ...(lastErrorSafe
       ? [{ label: 'Last error', value: <span className="text-xs">{lastErrorSafe}</span> }]

@@ -132,7 +132,7 @@ describe('CurrentPlan', () => {
     render(<CurrentPlan accountId={ACCOUNT_ID} overview={overview(starterOverview())} canAct />)
     const plan = screen.getByRole('region', { name: 'Your plan' })
     expect(plan).toHaveTextContent('₦21,500 a month: ₦20,000 plus 7.5% VAT')
-    expect(plan).toHaveTextContent('Paid for 6 October 2026 – 6 November 2026')
+    expect(plan).toHaveTextContent('Paid for 6 October 2026 to 6 November 2026')
     expect(plan).toHaveTextContent('Card on file: Visa ending 4242')
     expect(plan).toHaveTextContent('Test payments')
     expect(screen.queryByRole('button')).toBeNull()
@@ -252,7 +252,7 @@ describe('invoices', () => {
     if (!invoice) throw new Error('fixture')
     const { unmount } = render(<InvoiceDocument invoice={invoice} />)
     expect(screen.getByRole('heading', { name: 'Receipt', level: 1 })).toBeInTheDocument()
-    expect(screen.getByText('Test payment — not a tax invoice.')).toBeInTheDocument()
+    expect(screen.getByText('Test payment. Not a tax invoice.')).toBeInTheDocument()
     unmount()
     render(
       <InvoiceDocument

@@ -87,7 +87,7 @@ describe('ContactRoleForm (FR-DS1, SEC-2)', () => {
     answer({ data: { ok: true } })
     const form = renderForm()
     await user.click(within(form).getByRole('radio', { name: 'A saved contact' }))
-    await user.selectOptions(within(form).getByLabelText('Saved contact'), 'Accounts — Bola Ade')
+    await user.selectOptions(within(form).getByLabelText('Saved contact'), 'Accounts (Bola Ade)')
     await user.click(within(form).getByRole('button', { name: 'Save billing contact' }))
     expect(changeContactRole).toHaveBeenCalledWith({
       domainId: DOMAIN_ID,

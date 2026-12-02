@@ -121,7 +121,7 @@ export async function searchDomains(args: Record<string, unknown>): Promise<Tool
   const free = results.filter((row) => 'words' in row)
   const lines = results.map((row) =>
     'words' in row
-      ? `- ${row.domain}: available — ${row.words}`
+      ? `- ${row.domain}: available, ${row.words}`
       : `- ${row.domain}: ${row.status === 'registered' ? 'taken' : row.status === 'premium' ? 'premium, not sold here' : 'could not be checked'}`,
   )
   logger.info(

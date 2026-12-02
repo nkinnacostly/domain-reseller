@@ -73,7 +73,7 @@ export default function PrivacyPage() {
         <p>
           How {BUSINESS.brand} handles your personal data, and your rights under the Nigeria Data
           Protection Act 2023. Registering a domain means sharing some details with registries
-          around the world — this notice explains exactly what, and why.
+          around the world. This notice explains exactly what, and why.
         </p>
       }
     >
@@ -104,14 +104,14 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Your domains and orders:</strong> the domains you buy, their settings (such as
-            nameservers), and your orders and payments — amount, method and Flutterwave’s reference.{' '}
+            nameservers), and your orders and payments (amount, method and Flutterwave’s reference).{' '}
             <strong>We never receive your card details</strong>; Flutterwave handles them.
           </li>
           <li>
             <strong>SSL certificates:</strong> the names each certificate is for, the certificate
             request (CSR) you send, the address you chose to approve it, the contact you give for
             it, and the issued certificate. If you ask us to make the private key and CSR for you,
-            our supplier makes the key and we pass it to your browser once —{' '}
+            our supplier makes the key and we pass it to your browser once;{' '}
             <strong>we do not store or log it</strong>.
           </li>
           <li>
@@ -126,7 +126,7 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>The devices you sign in from:</strong> the browser and system each one reports,
-            such as “Chrome on macOS” — no address — so we can email you when a new one signs in.
+            such as “Chrome on macOS” (no address), so we can email you when a new one signs in.
           </li>
           <li>
             <strong>The emails we send you:</strong> what each was about, when it was sent and
@@ -137,13 +137,13 @@ export default function PrivacyPage() {
             include IP addresses and the addresses of pages you visit, for a short time. To stop one
             connection from overloading search, we count the searches it runs, the names it checks
             in bulk search and the names it adds to a cart in one go, against a one-way hash of the
-            IP address — never the address itself.
+            IP address, never the address itself.
           </li>
           {usesAnalytics ? (
             <li>
               <strong>If you allow analytics:</strong> Google Analytics records which of our public
-              pages you open — each page’s address without anything after a “?”, so never what you
-              searched for — the page that sent you, when, and what your browser reports: its type,
+              pages you open (each page’s address without anything after a “?”, so never what you
+              searched for), the page that sent you, when, and what your browser reports: its type,
               your device and screen, your language and a rough location, worked out from your IP
               address, which Google says it does not store. Its cookies tell your visits apart. It
               never runs on the cart, checkout, your account or the sign-in pages.
@@ -170,39 +170,39 @@ export default function PrivacyPage() {
       <LegalSection id="why" title="Why we use it, and on what legal basis">
         <ul>
           <li>
-            <strong>To run your account and register your domains</strong> — necessary to perform
-            our contract with you.
+            <strong>To run your account and register your domains</strong>: necessary to perform our
+            contract with you.
           </li>
           <li>
-            <strong>To send a domain’s contact details to the registrar and registry</strong> — the
-            registrant and the administrative, technical and billing contacts — which the
-            registration itself requires — necessary to perform the contract, and required by the
+            <strong>To send a domain’s contact details to the registrar and registry</strong> (the
+            registrant and the administrative, technical and billing contacts), which the
+            registration itself requires: necessary to perform the contract, and required by the
             registry’s and ICANN’s rules.
           </li>
           <li>
-            <strong>To order and manage your SSL certificates</strong> — sending the certificate
+            <strong>To order and manage your SSL certificates</strong> (sending the certificate
             request, names, approval address and contact to our supplier and the certificate
-            authority — necessary to perform the contract, and required by the certificate
+            authority): necessary to perform the contract, and required by the certificate
             authority’s rules.
           </li>
           <li>
-            <strong>To take payments and keep tax and accounting records</strong> — contract and
+            <strong>To take payments and keep tax and accounting records</strong>: contract and
             legal obligation.
           </li>
           <li>
-            <strong>To keep the service secure and handle abuse and fraud</strong> — our legitimate
+            <strong>To keep the service secure and handle abuse and fraud</strong>: our legitimate
             interest in protecting you, us and others. That includes the security emails we send
             when a new device signs in or a sensitive setting changes.
           </li>
           <li>
-            <strong>To email you receipts, news of your domains and renewal reminders</strong> —
+            <strong>To email you receipts, news of your domains and renewal reminders</strong>:
             necessary to perform our contract; the renewal reminders are also required by ICANN’s
             Expired Registration Recovery Policy.
           </li>
           {usesAnalytics ? (
             <li>
-              <strong>To see which of our public pages help people (Google Analytics)</strong> —
-              your consent, which you can withdraw at any time under Cookies below.
+              <strong>To see which of our public pages help people (Google Analytics)</strong>: your
+              consent, which you can withdraw at any time under Cookies below.
             </li>
           ) : null}
         </ul>
@@ -213,80 +213,80 @@ export default function PrivacyPage() {
         <ul>
           <li>
             <strong>Our registration supplier DomainNameAPI</strong> and its ICANN-accredited
-            registrar, {SPONSORING_REGISTRAR.name} ({SPONSORING_REGISTRAR.country}) — registrant
+            registrar, {SPONSORING_REGISTRAR.name} ({SPONSORING_REGISTRAR.country}): registrant
             details, to register and manage your domain.
           </li>
           <li>
-            <strong>The registry for your extension</strong> — for example Verisign (United States)
+            <strong>The registry for your extension</strong>: for example Verisign (United States)
             for .com. Registries receive registrant details and may publish some of them.
           </li>
           <li>
             <strong>For SSL certificates: DomainNameAPI and Sectigo</strong>, the certificate
-            authority — the certificate request, the names, the approval address and the certificate
-            contact. Sectigo emails the approval address, and publishes every certificate it issues,
-            with the names in it, in public Certificate Transparency logs, as browsers require. A
-            private key made for you passes through DomainNameAPI’s system and ours on its way to
-            your browser.
+            authority (the certificate request, the names, the approval address and the certificate
+            contact). Sectigo emails the approval address, and publishes every certificate it
+            issues, with the names in it, in public Certificate Transparency logs, as browsers
+            require. A private key made for you passes through DomainNameAPI’s system and ours on
+            its way to your browser.
           </li>
           <li>
-            <strong>Flutterwave</strong> — to process your payment. Its payment notifications reach
+            <strong>Flutterwave</strong>: to process your payment. Its payment notifications reach
             us through a webhook service we operate for our businesses.
           </li>
           <li>
-            <strong>Supabase</strong> — our database and sign-in provider; your data is stored in
+            <strong>Supabase</strong>: our database and sign-in provider; your data is stored in
             London, United Kingdom.
           </li>
           <li>
-            <strong>Fly.io</strong> — runs our registration service, in London, United Kingdom.
+            <strong>Fly.io</strong> runs our registration service, in London, United Kingdom.
           </li>
           <li>
-            <strong>Google</strong> — only if you choose to sign in with Google: it confirms who you
+            <strong>Google</strong> (only if you choose to sign in with Google): it confirms who you
             are to us (United States).
           </li>
           <li>
-            <strong>Vercel</strong> — hosts this website (United States, with servers worldwide).
+            <strong>Vercel</strong> hosts this website (United States, with servers worldwide).
           </li>
           {usesAnalytics ? (
             <li>
-              <strong>Google Analytics</strong> — only if you allow analytics: the public pages you
+              <strong>Google Analytics</strong> (only if you allow analytics): the public pages you
               open and what your browser reports, as above, to give us visit statistics (United
               States). Google signals and ad personalisation are switched off.
             </li>
           ) : null}
           {sendsWithSes ? (
             <li>
-              <strong>Amazon Web Services (Amazon SES)</strong> — sends our emails: your email
-              address and each message (United Kingdom, London region).
+              <strong>Amazon Web Services (Amazon SES)</strong> sends our emails: your email address
+              and each message (United Kingdom, London region).
             </li>
           ) : (
             <li>
-              <strong>Brevo</strong> — sends our emails: your email address and each message
-              (France, European Union).
+              <strong>Brevo</strong> sends our emails: your email address and each message (France,
+              European Union).
             </li>
           )}
           {usesAi ? (
             <li>
-              <strong>DeepSeek</strong> — suggests names in our name finder, answers questions in
-              the help centre and in the assistant on each page from our own help pages, works out
-              what you are asking the assistant for, and explains a domain’s nameserver checks when
-              you ask. It receives only what you type in the name finder, the help centre or the
+              <strong>DeepSeek</strong> suggests names in our name finder, answers questions in the
+              help centre and in the assistant on each page from our own help pages, works out what
+              you are asking the assistant for, and explains a domain’s nameserver checks when you
+              ask. It receives only what you type in the name finder, the help centre or the
               assistant (with the conversation so far), with email addresses and phone numbers taken
               out first, and the nameservers and check results, with your domain’s name taken out.
               When a domain bought from us has a name containing a well-known brand, bank or
               government service, that name alone is sent for a second opinion on whether a person
-              should check it for phishing — your order is never held for it. When our staff ask it
+              should check it for phishing. Your order is never held for it. When our staff ask it
               about an operations alert, it receives the alert’s text with domain names and contact
               details taken out. When you ask the copilot on your domains page, it receives your
-              instruction with domain names, email addresses and phone numbers taken out — never
-              your list of domains. DeepSeek keeps what it receives on servers in China. Nothing
-              that names you is sent.
+              instruction with domain names, email addresses and phone numbers taken out, never your
+              list of domains. DeepSeek keeps what it receives on servers in China. Nothing that
+              names you is sent.
             </li>
           ) : null}
           {hasBotCheck ? (
             <li>
-              <strong>Cloudflare Turnstile</strong> — tells people from bots when you sign up, ask
-              for a sign-in link or a password reset, run a bulk search, or search many times in a
-              few minutes. It sees your IP address and signals from your browser (United States).
+              <strong>Cloudflare Turnstile</strong> tells people from bots when you sign up, ask for
+              a sign-in link or a password reset, run a bulk search, or search many times in a few
+              minutes. It sees your IP address and signals from your browser (United States).
             </li>
           ) : null}
           <li>
@@ -355,7 +355,7 @@ export default function PrivacyPage() {
             Analytics’ cookies. None for advertising.
           </p>
         ) : (
-          <p>We only use cookies the site needs to work — none for analytics or advertising.</p>
+          <p>We only use cookies the site needs to work, none for analytics or advertising.</p>
         )}
         <ul>
           <li>
@@ -413,7 +413,7 @@ export default function PrivacyPage() {
       <LegalSection id="security" title="How we protect it">
         <p>
           Everything travels over encrypted connections. Access to our systems is restricted, and
-          you can protect your account with two-factor authentication — changing nameservers and
+          you can protect your account with two-factor authentication. Changing nameservers and
           other sensitive settings requires it.
         </p>
       </LegalSection>
@@ -424,7 +424,7 @@ export default function PrivacyPage() {
           <li>give you a copy of your personal data;</li>
           <li>correct it if it is wrong;</li>
           <li>
-            delete it — except what we must keep, such as the details of a domain that is still
+            delete it, except what we must keep, such as the details of a domain that is still
             registered, or tax records;
           </li>
           <li>restrict or object to how we use it;</li>

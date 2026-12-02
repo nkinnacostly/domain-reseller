@@ -229,7 +229,7 @@ describe('humanCheckError', () => {
       'Finish the “Verify you are human” check first: tick its box if you see one, or reload the page if none appears.',
     )
     expect(humanCheckError({ ok: false, reason: 'unanswered' })).toMatch(
-      /the check didn't answer\. Try again in a moment\.$/,
+      /The check didn't answer\. Try again in a moment\.$/,
     )
   })
 })

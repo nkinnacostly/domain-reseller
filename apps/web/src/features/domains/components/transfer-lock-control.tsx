@@ -55,8 +55,8 @@ export function TransferLockControl({
   const state =
     pendingLabel(pending) ??
     (locked
-      ? 'On — nobody can move this domain to another registrar.'
-      : 'Off — this domain can be moved to another registrar with its transfer code.')
+      ? 'On. Nobody can move this domain to another registrar.'
+      : 'Off. This domain can be moved to another registrar with its transfer code.')
 
   return (
     <div className="space-y-4">

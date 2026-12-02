@@ -9,7 +9,7 @@ import { env } from '@/lib/env'
 
 export const metadata: Metadata = pageMetadata({
   title: 'About us',
-  description: `Who runs ${BUSINESS.brand}, how our prices are made, and what we do and do not do — domain registration for Nigeria, priced in naira.`,
+  description: `Who runs ${BUSINESS.brand}, how our prices are made, and what we do and do not do. Domain registration for Nigeria, priced in naira.`,
   path: '/about',
 })
 
@@ -40,8 +40,8 @@ export default function AboutPage() {
     >
       <LegalSection id="what" title="What we do">
         <p>
-          Search for a name and see straight away whether it is free, across hundreds of extensions
-          — from .com and .org to .africa and .io. Pay by card or bank transfer through Flutterwave.
+          Search for a name and see straight away whether it is free, across hundreds of extensions,
+          from .com and .org to .africa and .io. Pay by card or bank transfer through Flutterwave.
           Then point your domain at your host, and manage its nameservers, transfer lock, privacy,
           contacts and renewals yourself. You can also{' '}
           <Link href="/transfer">transfer a domain in</Link> from another registrar.
@@ -50,7 +50,7 @@ export default function AboutPage() {
 
       <LegalSection id="prices" title="Prices you can plan around">
         <p>
-          Every price is in naira and shown next to its renewal price, on every screen — some
+          Every price is in naira and shown next to its renewal price, on every screen. Some
           extensions renew higher than their first year, and we say so. A price is our supplier’s
           US-dollar price at the day’s exchange rate, plus the ICANN fee on generic extensions and
           the same flat margin on every extension. VAT is added at checkout as its own line. The{' '}

@@ -40,22 +40,22 @@ describe('the runway, in words (§5.2 B1)', () => {
     })
     expect(runwayLine(stale, new Date('2026-10-03T18:00:00Z'))).toEqual({
       tone: 'warning',
-      text: 'Runway unknown — the supplier ledger was last read at 14:15 WAT (then about 8 days)',
+      text: 'Runway unknown: the supplier ledger was last read at 14:15 WAT (then about 8 days)',
     })
     // Another day: the date too, so "14:15" is never yesterday's.
     expect(runwayLine(stale, new Date('2026-10-04T18:00:00Z')).text).toBe(
-      'Runway unknown — the supplier ledger was last read at 3 Oct 2026, 14:15 WAT (then about 8 days)',
+      'Runway unknown: the supplier ledger was last read at 3 Oct 2026, 14:15 WAT (then about 8 days)',
     )
     expect(runwayLine({ ...stale, lastKnownRunway: null }, NOW).text).not.toContain('then')
     expect(runwayLine({ ...stale, ledgerReadAt: null }, NOW).text).toBe(
-      'Runway unknown — the supplier ledger has not been read on this side',
+      'Runway unknown: the supplier ledger has not been read on this side',
     )
   })
 
   it('short history: unknown until the mirror holds 7 days', () => {
     expect(runwayLine(floatState({ burnState: 'short_history', runwayDays: null }), NOW)).toEqual({
       tone: 'neutral',
-      text: 'Runway unknown — the supplier ledger holds under 7 days of history',
+      text: 'Runway unknown: the supplier ledger holds under 7 days of history',
     })
   })
 

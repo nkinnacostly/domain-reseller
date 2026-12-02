@@ -53,7 +53,7 @@ describe('BulkAddSelected (FR-S5)', () => {
     await press(['getpaid.com'])
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      'Nothing could be added.getpaid.com — Taken while you were looking',
+      'Nothing could be added.getpaid.com: Taken while you were looking',
     )
     expect(screen.queryByRole('link', { name: 'View cart' })).not.toBeInTheDocument()
   })

@@ -174,7 +174,7 @@ export async function ExtensionList({
   const [page, held] = await Promise.all([listExtensions(admin, side, params), getHeldCounts(side)])
   if (!page) return <ErrorState title="The extensions couldn't be loaded." />
 
-  const heldOf = (name: string) => (held === null ? '—' : formatCount(held.get(name) ?? 0))
+  const heldOf = (name: string) => (held === null ? 'Unknown' : formatCount(held.get(name) ?? 0))
   const columns: Column<ExtensionRow, ExtensionSort>[] = [
     {
       key: 'name',
@@ -189,7 +189,7 @@ export async function ExtensionList({
       sort: 'rank',
       cell: (row) =>
         row.featuredRank === null ? (
-          '—'
+          'No'
         ) : (
           <span>
             Rank {row.featuredRank}
@@ -332,7 +332,7 @@ export async function ExtensionPanel({
             value:
               extension.featuredRank === null
                 ? 'No'
-                : `Rank ${extension.featuredRank}${extension.featuredTagline ? ` — ${extension.featuredTagline}` : ''}`,
+                : `Rank ${extension.featuredRank}${extension.featuredTagline ? ` (${extension.featuredTagline})` : ''}`,
           },
           {
             label: `Held domains (${SIDE_NAME[side]} side)`,

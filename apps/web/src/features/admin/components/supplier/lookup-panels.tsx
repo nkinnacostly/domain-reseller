@@ -118,7 +118,7 @@ function ReadButton({
 }
 
 const yesNo = (value: boolean | null | undefined) =>
-  value === null || value === undefined ? '—' : value ? 'On' : 'Off'
+  value === null || value === undefined ? 'Unknown' : value ? 'On' : 'Off'
 
 function Result({ auditId, readAt, items }: { auditId: number; readAt: string; items: DlItem[] }) {
   return (
@@ -156,14 +156,14 @@ function domainItems(which: string, data: DomainAnswer): DlItem[] {
     }
     return [
       { label: 'Domain', value: d.name },
-      { label: 'Status', value: d.status ?? '—' },
+      { label: 'Status', value: d.status ?? 'Unknown' },
       { label: 'Expires', value: formatWatDate(d.expiresAt) },
       { label: 'Redemption ends', value: formatWatDate(d.rgpExpiresAt) },
       { label: 'Transfer lock', value: yesNo(d.transferLock) },
       { label: 'Privacy', value: yesNo(d.privacy) },
       {
         label: 'Nameservers',
-        value: d.nameservers.length > 0 ? d.nameservers.join(', ') : '—',
+        value: d.nameservers.length > 0 ? d.nameservers.join(', ') : 'None',
         wide: true,
       },
     ]
@@ -178,7 +178,7 @@ function domainItems(which: string, data: DomainAnswer): DlItem[] {
       },
       { label: 'Requested', value: formatWat(t.requestedAt) },
       { label: 'Decided', value: formatWat(t.finalAt) },
-      { label: "DomainNameAPI's word", value: t.supplierStatus ?? '—' },
+      { label: "DomainNameAPI's word", value: t.supplierStatus ?? 'None' },
     ]
   }
   if (which === 'renew') {
@@ -197,7 +197,7 @@ function domainItems(which: string, data: DomainAnswer): DlItem[] {
     { label: 'Domain', value: v.name },
     { label: 'Registrant verified', value: v.isVerified ? 'Yes' : 'Not yet' },
     { label: 'Verified', value: formatWat(v.verifiedAt) },
-    { label: 'What was verified', value: v.fieldType ?? '—' },
+    { label: 'What was verified', value: v.fieldType ?? 'Not stated' },
   ]
 }
 
@@ -389,7 +389,7 @@ export function SslLookup() {
                 ]
               : [
                   { label: 'Certificate', value: read.result.data.name },
-                  { label: 'Status', value: read.result.data.status ?? '—' },
+                  { label: 'Status', value: read.result.data.status ?? 'Unknown' },
                   { label: 'Set up', value: yesNo(read.result.data.isConfigured) },
                   { label: 'Issued', value: yesNo(read.result.data.isIssued) },
                   {
@@ -543,7 +543,7 @@ export function RegistryListing() {
           <p className="text-sm text-muted-foreground">
             {page.total === 0
               ? 'No domains in our DomainNameAPI account on this side.'
-              : `${page.total} ${page.total === 1 ? 'domain' : 'domains'} on the ${page.side} side; showing ${skip + 1}–${skip + page.items.length}.`}{' '}
+              : `${page.total} ${page.total === 1 ? 'domain' : 'domains'} on the ${page.side} side; showing ${skip + 1} to ${skip + page.items.length}.`}{' '}
             Read {formatWat(page.readAt)} · audit entry #{read.result.auditId}
           </p>
           {page.items.length > 0 ? (

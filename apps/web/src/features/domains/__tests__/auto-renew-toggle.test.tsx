@@ -22,7 +22,7 @@ describe('AutoRenewToggle (FR-RN2)', () => {
     render(<AutoRenewToggle domainId={DOMAIN_ID} autoRenew renewal="₦21,500/yr" />)
     expect(toggle()).toBeChecked()
     expect(toggle()).toHaveAccessibleDescription(
-      'At ₦21,500/yr. Automatic renewal isn’t switched on yet — this records what you want. Until it is, renew from the Renew tab.',
+      'At ₦21,500/yr. Automatic renewal isn’t switched on yet. This records what you want. Until it is, renew from the Renew tab.',
     )
   })
 
@@ -30,7 +30,7 @@ describe('AutoRenewToggle (FR-RN2)', () => {
     render(<AutoRenewToggle domainId={DOMAIN_ID} autoRenew={false} renewal={null} />)
     expect(toggle()).not.toBeChecked()
     expect(toggle()).toHaveAccessibleDescription(
-      'Automatic renewal isn’t switched on yet — this records what you want. Until it is, renew from the Renew tab.',
+      'Automatic renewal isn’t switched on yet. This records what you want. Until it is, renew from the Renew tab.',
     )
   })
 

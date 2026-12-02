@@ -164,14 +164,14 @@ export function formatDay(day: string): string {
   return DAY_MONTH_YEAR.format(asDate(day))
 }
 
-/** "3 Sep – 3 Oct 2026", "29 Dec 2025 – 4 Jan 2026", "1–4 Oct 2026", or one day. */
+/** "3 Sep to 3 Oct 2026", "29 Dec 2025 to 4 Jan 2026", "1 to 4 Oct 2026", or one day. */
 export function formatSpan(from: string, to: string): string {
   if (from === to) return formatDay(from)
   const [fy, fm] = from.split('-')
   const [ty, tm] = to.split('-')
-  if (fy !== ty) return `${formatDay(from)} – ${formatDay(to)}`
-  if (fm !== tm) return `${DAY_MONTH.format(asDate(from))} – ${formatDay(to)}`
-  return `${Number(from.slice(8))}–${formatDay(to)}`
+  if (fy !== ty) return `${formatDay(from)} to ${formatDay(to)}`
+  if (fm !== tm) return `${DAY_MONTH.format(asDate(from))} to ${formatDay(to)}`
+  return `${Number(from.slice(8))} to ${formatDay(to)}`
 }
 
 /** The last day of the bucket that starts on `bucket`. */

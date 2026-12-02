@@ -43,7 +43,7 @@ const domainIds = z
   .min(1, 'Choose at least one domain.')
   .max(BULK_MAX, `Choose at most ${BULK_MAX} domains at a time.`)
 
-const FAILED = 'That change could not be started. Nothing was changed — please try again.'
+const FAILED = 'That change could not be started. Nothing was changed. Please try again.'
 
 async function start(
   ctx: Ctx,

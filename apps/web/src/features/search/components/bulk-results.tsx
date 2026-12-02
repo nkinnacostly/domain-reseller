@@ -49,7 +49,7 @@ export function BulkResults() {
       <p className="mt-12 flex max-w-2xl items-start gap-2 text-pretty text-xs/5 text-muted-foreground">
         <ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
         We never sell or share what you search for. A search goes to our registrar only to check
-        availability, and a CSV file you upload is read on your device — only the names in it are
+        availability, and a CSV file you upload is read on your device. Only the names in it are
         sent, to be checked.
       </p>
     </>
@@ -262,7 +262,7 @@ const FILTER_LABEL: Record<RowFilter, string> = {
 
 const EMPTY_FILTER: Record<RowFilter, string> = {
   all: 'Nothing to show yet.',
-  available: 'None of these are available — try other extensions, or other names.',
+  available: 'None of these are available. Try other extensions, or other names.',
   taken: 'None of these are taken.',
   premium: 'None of these are premium names.',
   unchecked: 'Every name has been checked.',
@@ -360,13 +360,13 @@ function whyUnchecked(reason: FailReason, one: boolean): string {
   const them = one ? 'it' : 'them'
   switch (reason) {
     case 'limited':
-      return `This connection has checked a lot of names in the last few minutes, so we stopped there to keep the registry quick for everyone. Wait a few minutes, then check ${them} again — single searches still work meanwhile.`
+      return `This connection has checked a lot of names in the last few minutes, so we stopped there to keep the registry quick for everyone. Wait a few minutes, then check ${them} again. Single searches still work meanwhile.`
     case 'unconfirmed':
-      return `You passed the check, but the next request didn’t carry its pass — your browser may be blocking cookies for this site, or your connection changed. Check ${them} again to take the check once more.`
+      return `You passed the check, but the next request didn’t carry its pass. Your browser may be blocking cookies for this site, or your connection changed. Check ${them} again to take the check once more.`
     case 'busy':
-      return `A lot of bulk searches are running right now. Your list is fine — check ${them} again in a moment.`
+      return `A lot of bulk searches are running right now. Your list is fine. Check ${them} again in a moment.`
     case 'unavailable':
-      return `The registry didn't answer for ${them} this time. Your list is fine — check ${them} again in a moment.`
+      return `The registry didn't answer for ${them} this time. Your list is fine. Check ${them} again in a moment.`
     case 'stopped':
       return `You stopped the search before ${one ? 'it was' : 'they were'} checked.`
   }

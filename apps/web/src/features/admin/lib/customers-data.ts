@@ -69,7 +69,7 @@ export function toCustomerRow(row: CustomerRowAnswer): CustomerRow {
   return {
     userId: row.user_id,
     accountType: row.account_type,
-    maskedEmail: row.masked_email ?? '—',
+    maskedEmail: row.masked_email ?? 'None',
     joinedAt: row.joined_at,
     domainsHeld: Number(row.domains_held ?? 0),
     ordersPaid: Number(row.orders_paid ?? 0),
@@ -98,7 +98,7 @@ export type CustomerAllowance = z.infer<typeof allowanceSchema>
 
 const customerSchema = z.object({
   userId: z.uuid(),
-  maskedEmail: z.string().catch('—'),
+  maskedEmail: z.string().catch('None'),
   accountType: z.string().nullable().catch(null),
   joinedAt: when,
   emailConfirmed: z.boolean().catch(false),
@@ -120,7 +120,7 @@ export function parseCustomer(json: unknown): CustomerDetail | null {
 
 const foundSchema = z.object({
   userId: z.uuid(),
-  maskedEmail: z.string().catch('—'),
+  maskedEmail: z.string().catch('None'),
   joinedAt: when,
   domainsHeld: count,
   ordersPaid: count,

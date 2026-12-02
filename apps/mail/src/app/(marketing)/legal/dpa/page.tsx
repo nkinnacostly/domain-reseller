@@ -61,8 +61,8 @@ export default function DpaPage() {
 
       <LegalSection id="instructions" title="Your instructions">
         <p>
-          We process this data only to provide the service — that is, on the instructions you give
-          through the API and your account — or where the law requires us to, in which case we tell
+          We process this data only to provide the service (that is, on the instructions you give
+          through the API and your account) or where the law requires us to, in which case we tell
           you unless the law forbids it. You are responsible for having a lawful basis, and your
           recipients’ consent where it is needed, for every email you send.
         </p>

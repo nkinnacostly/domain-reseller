@@ -108,14 +108,14 @@ describe('the rest of a transfer’s page', () => {
 describe('describeEvent — transfers in', () => {
   it('says the request went to the registry, and who it waits on', () => {
     expect(describeEvent('transfer_submitted', {})).toBe(
-      'Transfer request sent to the registry — waiting on the current registrar',
+      'Transfer request sent to the registry, waiting on the current registrar',
     )
   })
 
   it('says it transferred in, with the expiry the registry holds', () => {
     expect(
       describeEvent('transferred_in', { expires_at: '2027-03-01T10:00:00Z', sandbox: false }),
-    ).toBe('Transferred in — expires 1 March 2027')
+    ).toBe('Transferred in, expires 1 March 2027')
     expect(describeEvent('transferred_in', { sandbox: true })).toBe(
       'Transferred into the registrar’s test system',
     )
@@ -125,6 +125,6 @@ describe('describeEvent — transfers in', () => {
     expect(describeEvent('transfer_failed', { code: 'TRANSFER_LOCKED' })).toBe(
       'Transfer failed: The domain is locked at its current registrar.',
     )
-    expect(describeEvent('transfer_delayed', {})).toBe('Transfer delayed — waiting on the registry')
+    expect(describeEvent('transfer_delayed', {})).toBe('Transfer delayed, waiting on the registry')
   })
 })

@@ -42,4 +42,4 @@ export const BUSINESS = {
  * (MAIL-SPEC §14.5). Every legal page says so on the page and in an HTML
  * comment; drop both together once the review is done.
  */
-export const LEGAL_DRAFT_NOTICE = 'Draft — pending legal review'
+export const LEGAL_DRAFT_NOTICE = 'Draft: pending legal review'

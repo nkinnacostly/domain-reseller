@@ -162,10 +162,9 @@ export function CertificateSetupForm({
       <fieldset className={SECTION}>
         <legend className={LEGEND}>1. The certificate request (CSR)</legend>
         <p className="text-pretty text-sm/6 text-muted-foreground">
-          A CSR tells the certificate authority the name —{' '}
-          <span className="font-mono">{commonName}</span> — and carries the public half of a key.
-          The private half stays with whoever made it, and your server needs it to use the
-          certificate.
+          A CSR tells the certificate authority the name (
+          <span className="font-mono">{commonName}</span>) and carries the public half of a key. The
+          private half stays with whoever made it, and your server needs it to use the certificate.
         </p>
         <div
           role="radiogroup"
@@ -177,7 +176,7 @@ export function CertificateSetupForm({
               [
                 'own',
                 'I have a CSR',
-                'Made on your server or by your host — the safest way: your key never leaves it.',
+                'Made on your server or by your host. This is the safest way: your key never leaves it.',
               ],
               [
                 'generate',
@@ -263,8 +262,8 @@ export function CertificateSetupForm({
                   <span>
                     <span className="font-medium">Save this private key now.</span> It is shown
                     once: we do not keep it, and nobody can show it to you again. Without it the
-                    certificate cannot be installed — you would have to set it up again with a new
-                    one. Keep it secret: anyone with it can pretend to be your site.
+                    certificate cannot be installed, and you would have to set it up again with a
+                    new one. Keep it secret: anyone with it can pretend to be your site.
                   </span>
                 </p>
                 <TextFile
@@ -402,7 +401,7 @@ export function CertificateSetupForm({
         <legend className={LEGEND}>{multi ? '3' : '2'}. Who approves it</legend>
         <p className="text-pretty text-sm/6 text-muted-foreground">
           The certificate authority emails this address to confirm you control{' '}
-          {isWildcard ? commonName.slice(2) : commonName}. Choose one you can read — if none of them
+          {isWildcard ? commonName.slice(2) : commonName}. Choose one you can read. If none of them
           reaches you yet, set one up with your email host first.
         </p>
         {approvers.isPending || (!emails && !approversError) ? (

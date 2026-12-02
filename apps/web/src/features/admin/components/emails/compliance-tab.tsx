@@ -98,7 +98,7 @@ export function noticeColumns(): Column<NoticeRow, NoticeSort>[] {
       header: 'To (masked)',
       cell: (row) => <Masked value={row.maskedRecipient} />,
     },
-    { key: 'template', header: 'Template', cell: (row) => row.templateVersion ?? '—' },
+    { key: 'template', header: 'Template', cell: (row) => row.templateVersion ?? 'None' },
     {
       key: 'delivery',
       header: 'Delivery',

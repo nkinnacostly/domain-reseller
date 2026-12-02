@@ -133,7 +133,7 @@ export function PricingTable({ rows }: { rows: PublicPriceRow[] }) {
                     {row.renew}
                   </span>
                   {row.renewalIsHigher ? (
-                    <span className="sr-only"> — higher than the first year</span>
+                    <span className="sr-only"> (higher than the first year)</span>
                   ) : null}
                   {row.renewYears > 1 ? (
                     <span className="block text-muted-foreground text-xs">
@@ -142,7 +142,7 @@ export function PricingTable({ rows }: { rows: PublicPriceRow[] }) {
                   ) : null}
                 </td>
                 <td className="py-3 pr-4 text-right tabular-nums text-muted-foreground">
-                  {row.transfer ?? '—'}
+                  {row.transfer ?? 'Not available'}
                 </td>
                 <td className="py-3 text-right">
                   {/* nofollow: a search calls the supplier, so crawlers are kept off (robots.ts). */}
@@ -164,7 +164,7 @@ export function PricingTable({ rows }: { rows: PublicPriceRow[] }) {
 
       {shown.some((row) => row.registerYears > 1 || row.renewYears > 1) ? (
         <p className="mt-4 text-pretty text-muted-foreground text-xs">
-          Where a price is for more than a year — “for 2 years”, “every 2 years” — it is for the
+          Where a price is for more than a year (“for 2 years”, “every 2 years”), it is for the
           whole term: that registry sells nothing shorter.
         </p>
       ) : null}

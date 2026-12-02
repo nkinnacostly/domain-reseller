@@ -149,7 +149,7 @@ export async function RefundsView({ searchParams }: { searchParams: Promise<Sear
       key: 'code',
       header: 'Code',
       cell: (row) =>
-        row.lastErrorCode ? <code className="font-mono text-xs">{row.lastErrorCode}</code> : '—',
+        row.lastErrorCode ? <code className="font-mono text-xs">{row.lastErrorCode}</code> : 'None',
     },
     {
       key: 'updated',
@@ -191,7 +191,7 @@ export async function RefundsView({ searchParams }: { searchParams: Promise<Sear
             <StatTile
               label="Typical time to refund"
               value={
-                stats.medianHoursToComplete === null ? '—' : `${stats.medianHoursToComplete} h`
+                stats.medianHoursToComplete === null ? 'None' : `${stats.medianHoursToComplete} h`
               }
               hint={
                 stats.medianHoursToComplete === null

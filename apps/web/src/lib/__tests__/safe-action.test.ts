@@ -193,7 +193,7 @@ describe('elevatedAction (SEC-2)', () => {
   it('holds sensitive changes for a day after a password reset (FR-A6)', async () => {
     session({ profile: { password_reset_at: hoursAgo(1) } })
     const result = await sensitive()
-    expect(result.serverError).toMatch(/paused for 24 hours after a password reset — until /)
+    expect(result.serverError).toMatch(/paused for 24 hours after a password reset, until /)
     expect(result.data).toBeUndefined()
   })
 

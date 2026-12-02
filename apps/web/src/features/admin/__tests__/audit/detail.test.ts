@@ -22,7 +22,7 @@ describe('detailLines', () => {
     ).toEqual([
       line('before.status', 'held'),
       line('before.amount_kobo', '₦12,500'),
-      line('before.last_error_code', '—'),
+      line('before.last_error_code', 'None'),
       line('limits.single_kobo', '₦100,000'),
       line('limits.daily_kobo', '₦500,000'),
       line('after.status', 'queued'),
@@ -145,7 +145,7 @@ describe('detailLines', () => {
   it('shows other values as text', () => {
     expect(detailLines({ big: 1.5e300, undef: undefined })).toEqual([
       line('big', '1.5e+300'),
-      line('undef', '—'),
+      line('undef', 'None'),
     ])
   })
 })

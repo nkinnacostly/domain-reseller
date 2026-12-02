@@ -224,7 +224,7 @@ test.describe('contact profiles and the four contacts', () => {
     const roles = page.getByRole('region', { name: 'Administrative, technical and billing' })
     await expect(roles.getByRole('definition').nth(2)).toContainText('Bola Ade')
     await expect(roles.getByRole('definition').first()).toContainText('Same as the registrant')
-    await expect(page.getByRole('region', { name: 'Registrant — the legal owner' })).toContainText(
+    await expect(page.getByRole('region', { name: 'Registrant (the legal owner)' })).toContainText(
       'Also the administrative and technical contact.',
     )
   })

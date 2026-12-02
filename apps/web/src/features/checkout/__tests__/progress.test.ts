@@ -26,7 +26,7 @@ describe('order progress (§13.4 steps 7–8)', () => {
   it('treats a partial success as normal, and owes a refund for the rest (FR-R2)', () => {
     expect(orderNotice('partially_failed', false)).toEqual({
       tone: 'error',
-      text: 'Some domains could not be registered — each one says why below. What you paid for those is refunded automatically — see Refunds below.',
+      text: 'Some domains could not be registered. Each one says why below. What you paid for those is refunded automatically. See Refunds below.',
     })
   })
 
@@ -75,7 +75,7 @@ describe('order progress (§13.4 steps 7–8)', () => {
   it('promises a refund for a failed live order', () => {
     expect(orderNotice('failed', false)).toEqual({
       tone: 'error',
-      text: 'We could not register the domains in this order — each one says why below. What you paid is refunded automatically — see Refunds below.',
+      text: 'We could not register the domains in this order. Each one says why below. What you paid is refunded automatically. See Refunds below.',
     })
   })
 
@@ -115,7 +115,7 @@ describe('renewal orders (FR-RN1)', () => {
   it('promises a refund for a failed live renewal, and none for a test one', () => {
     expect(orderNotice('failed', false, 'renew')).toEqual({
       tone: 'error',
-      text: 'We could not renew this domain — it says why below. What you paid is refunded automatically — see Refunds below.',
+      text: 'We could not renew this domain. It says why below. What you paid is refunded automatically. See Refunds below.',
     })
     expect(orderNotice('partially_failed', true, 'renew')?.text).toMatch(/No money moved\.$/)
   })
@@ -161,9 +161,9 @@ describe('the return from Flutterwave (?payment=)', () => {
   it('thanks a paid order, reassures a pending one, and names the address for a mismatch', () => {
     expect(paymentNotice('paid', 'renew', EMAIL)).toEqual({
       tone: 'success',
-      text: 'Payment received — thank you.',
+      text: 'Payment received. Thank you.',
     })
-    expect(paymentNotice('pending', 'register', EMAIL)?.text).toMatch(/nothing is charged twice/)
+    expect(paymentNotice('pending', 'register', EMAIL)?.text).toMatch(/Nothing is charged twice/)
     expect(paymentNotice('mismatch', 'register', EMAIL)?.text).toMatch(/email hello@example\.com/)
   })
 

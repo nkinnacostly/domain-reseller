@@ -58,7 +58,7 @@ export const ADMIN_ERROR_WORDS: Readonly<Record<string, string>> = {
   // ── Refunds ──
   NOT_HELD: 'This refund is no longer held. Reload the page to see where it is.',
   LINE_NOT_FAILED:
-    "This refund's line didn't fail — it was registered after all — so no money is owed back.",
+    "This refund's line didn't fail. It was registered after all, so no money is owed back.",
   NOT_RETRYABLE: "This can't be retried from where it is now. Reload the page.",
   OWNER_ONLY: 'Only the owner can do this to a cancelled refund.',
   LINE_RETRIED:
@@ -101,11 +101,11 @@ export const ADMIN_ERROR_WORDS: Readonly<Record<string, string>> = {
   READ_TRANSFER_FIRST:
     'Read the transfer state first: it must show the registry refused or cancelled it, in the last 15 minutes.',
   ALREADY_SENT:
-    'This certificate order may have reached the supplier, so it is only read from now on — never failed or sent again.',
+    'This certificate order may have reached the supplier, so from now on it is only read. It is never failed or sent again.',
 
   // ── Prices, limits and extensions ──
   NOT_PENDING: 'This rate is no longer waiting for review.',
-  RATE_TOO_OLD: 'Too old to activate — the daily job will fetch a fresh one.',
+  RATE_TOO_OLD: 'Too old to activate. The daily job will fetch a fresh one.',
   NEWER_RATE_ACTIVE: 'A newer rate is already active. Reject this one.',
   UNKNOWN_KEY: "That setting can't be changed here.",
   // Shared by settings, prices, extension ranks and a top-up's naira.
@@ -136,7 +136,7 @@ export const ADMIN_ERROR_WORDS: Readonly<Record<string, string>> = {
   NOT_FAILED: 'Only a failed email can be sent again.',
   COMPLAINED: 'The recipient reported this email as spam. It is not sent again.',
   BOUNCED: 'This email bounced. It is not sent again.',
-  NOT_SYNCABLE: 'Only a live domain — active, expired or in redemption — can be read again.',
+  NOT_SYNCABLE: 'Only a live domain (active, expired or in redemption) can be read again.',
   NO_GATEWAY: 'No gateway is reading this side right now, so nothing would read it.',
   BAD_QUERY: 'Search by an exact email address, order number or domain.',
   // A reveal's details come only with a new request key (D4).

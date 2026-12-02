@@ -32,8 +32,8 @@ export function parseWhoisQuery(raw: string): TransferQuery {
 
 export const WHOIS_QUERY_MESSAGES = {
   empty: 'Type the domain you want to look up',
-  invalid: 'Use letters, numbers and hyphens — for example getpaid.com',
-  'no-extension': 'Include the extension — for example getpaid.com, not just getpaid',
+  invalid: 'Use letters, numbers and hyphens (for example getpaid.com)',
+  'no-extension': 'Include the extension (for example getpaid.com, not just getpaid)',
 } as const
 
 /** Canonical URL for a lookup, so the form and every link agree on its shape. */
@@ -51,7 +51,7 @@ const STATUS_MEANING: Record<string, string> = {
   ok: 'Registered and working, with nothing pending.',
   inactive: 'It has no nameservers, so it does not lead anywhere yet.',
   'client transfer prohibited':
-    'Its registrar has locked it against transfers — the usual protection against theft.',
+    'Its registrar has locked it against transfers. This is the usual protection against theft.',
   'server transfer prohibited': 'The registry has locked it against transfers.',
   'client delete prohibited': 'Its registrar will not let it be deleted.',
   'server delete prohibited': 'The registry will not let it be deleted.',

@@ -70,7 +70,7 @@ export default function ErrorsPage() {
             <code>Idempotency-Key</code>, so a request that did get through is not sent twice.
           </li>
           <li>
-            A network error or a timeout leaves you not knowing: send again with the same key — the
+            A network error or a timeout leaves you not knowing: send again with the same key. The
             first answer comes back if the first request arrived.
           </li>
           <li>Every other error needs a change to the request first.</li>

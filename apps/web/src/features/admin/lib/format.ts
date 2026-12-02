@@ -37,25 +37,25 @@ const valid = (value: string | Date | null | undefined): Date | null => {
 /** "2 Oct 2026, 14:05 WAT" — or a dash for nothing. */
 export function formatWat(value: string | Date | null | undefined): string {
   const date = valid(value)
-  return date ? `${WAT_DATE_TIME.format(date)} WAT` : '—'
+  return date ? `${WAT_DATE_TIME.format(date)} WAT` : 'None'
 }
 
 /** "14:05 WAT". */
 export function formatWatTime(value: string | Date | null | undefined): string {
   const date = valid(value)
-  return date ? `${WAT_TIME.format(date)} WAT` : '—'
+  return date ? `${WAT_TIME.format(date)} WAT` : 'None'
 }
 
 /** "2 Oct 2026". */
 export function formatWatDate(value: string | Date | null | undefined): string {
   const date = valid(value)
-  return date ? WAT_DATE.format(date) : '—'
+  return date ? WAT_DATE.format(date) : 'None'
 }
 
 /** "just now", "5 min ago", "3 h ago", "4 days ago" — or "in 2 days" for the future. */
 export function ago(value: string | Date | null | undefined, now: Date): string {
   const date = valid(value)
-  if (!date) return '—'
+  if (!date) return 'None'
   const seconds = Math.round((now.getTime() - date.getTime()) / 1000)
   const future = seconds < 0
   const s = Math.abs(seconds)
@@ -72,7 +72,7 @@ export function ago(value: string | Date | null | undefined, now: Date): string 
 
 /** "$43.38" from integer cents (D24). Never a float USD. */
 export function formatUsd(cents: number | null | undefined): string {
-  if (cents === null || cents === undefined) return '—'
+  if (cents === null || cents === undefined) return 'None'
   return formatUsdCents(cents)
 }
 
@@ -83,7 +83,7 @@ export function formatUsd(cents: number | null | undefined): string {
  * all — SQL's null — is shown as a dash; an empty one masks as SQL masks it.
  */
 export function maskEmail(email: string | null | undefined): string {
-  if (email === null || email === undefined) return '—'
+  if (email === null || email === undefined) return 'None'
   if (!email.includes('@')) return '•••'
   // split_part(p_email, '@', n): the local part before the first @, the
   // domain between the first and the second. One character of the local
@@ -94,19 +94,19 @@ export function maskEmail(email: string | null | undefined): string {
 
 /** The last three digits only: "•••• 123". */
 export function maskPhone(phone: string | null | undefined): string {
-  if (!phone) return '—'
+  if (!phone) return 'None'
   const digits = phone.replace(/\D/g, '')
   return digits.length <= 3 ? '••••' : `•••• ${digits.slice(-3)}`
 }
 
 /** The first eight characters of an id: enough to tell rows apart on screen. */
 export function shortId(id: string | null | undefined): string {
-  if (!id) return '—'
+  if (!id) return 'None'
   return id.replace(/-/g, '').slice(0, 8)
 }
 
 /** A whole count with thousands separators. */
 export function formatCount(value: number | null | undefined): string {
-  if (value === null || value === undefined) return '—'
+  if (value === null || value === undefined) return 'None'
   return Math.round(value).toLocaleString('en-GB')
 }

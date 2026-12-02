@@ -82,7 +82,7 @@ describe('sending', () => {
     expect(message.subject).toBe('Your password was changed')
     expect(message.text).toContain('Hi Ada,')
     expect(message.tags).toEqual(['security', 'password_changed'])
-    expect(store.sent).toHaveBeenCalledWith('e1', 'gw-1', '<m1>', 'password_changed@1')
+    expect(store.sent).toHaveBeenCalledWith('e1', 'gw-1', '<m1>', 'password_changed@2')
   })
 
   it('sends MyDomainsHub Mail’s notices under Mail’s name, linking to Mail', async () => {

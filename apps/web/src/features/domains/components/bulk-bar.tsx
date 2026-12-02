@@ -401,8 +401,8 @@ function AutoRenewPanel({ domainIds, returnTo, onCancel }: PanelProps) {
       />
       {/* N9b — the same words as the one-domain switch: this is a preference for now. */}
       <p className="text-pretty text-sm/6 text-muted-foreground">
-        Automatic renewal isn’t switched on yet — this records what you want. Until it is, renew
-        from the Renew button above.
+        Automatic renewal isn’t switched on yet. This records what you want. Until it is, renew from
+        the Renew button above.
       </p>
       <Problem problem={problemOf(save.result)} returnTo={returnTo} />
       <Buttons
@@ -631,7 +631,7 @@ function NameserversPanel({ domainIds, presets, hasTwoFactor, returnTo, onCancel
           }}
           className={inputClass}
         >
-          <option value="">Somewhere else — I’ll paste them</option>
+          <option value="">Somewhere else (I’ll paste them)</option>
           {presets.map((candidate) => (
             <option key={candidate.id} value={candidate.id}>
               {candidate.provider}
@@ -648,7 +648,7 @@ function NameserversPanel({ domainIds, presets, hasTwoFactor, returnTo, onCancel
       <Field
         id={`${id}-nameservers`}
         label="Nameservers"
-        hint="Two or more, one per line — exactly as your host gave them."
+        hint="Two or more, one per line, exactly as your host gave them."
       >
         <textarea
           ref={box}
@@ -665,9 +665,9 @@ function NameserversPanel({ domainIds, presets, hasTwoFactor, returnTo, onCancel
       <div className="flex gap-2.5 rounded-xl bg-muted/60 p-4 text-pretty text-sm/6 text-foreground">
         <TriangleAlert className="mt-0.5 size-4 shrink-0 text-destructive" aria-hidden="true" />
         <p>
-          Records each domain’s current DNS provider serves — its website, its email (MX) — stop
-          working unless the new host has them too. Check a domain’s Nameservers tab to see what it
-          serves now. {REGISTRY_NOTE}
+          Records each domain’s current DNS provider serves stop working unless the new host has
+          them too. That includes its website and its email (MX). Check a domain’s Nameservers tab
+          to see what it serves now. {REGISTRY_NOTE}
         </p>
       </div>
       <Problem problem={problemOf(save.result)} returnTo={returnTo} />

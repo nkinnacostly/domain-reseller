@@ -26,7 +26,7 @@ export function FinalCta({ hasFreePlan = false }: { hasFreePlan?: boolean } = {}
                 Send your first email
               </h2>
               <p className="mt-4 max-w-lg text-pretty text-brand-muted-foreground">
-                Create an account{hasFreePlan ? ' on the Free plan — no card needed' : ''}, verify
+                Create an account{hasFreePlan ? ' on the Free plan (no card needed)' : ''}, verify
                 your domain and make one call, or point your app’s SMTP settings at us. Questions
                 first? Email{' '}
                 <a

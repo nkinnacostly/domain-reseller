@@ -93,7 +93,7 @@ describe('RenewForm — choosing how long (FR-RN1)', () => {
       within(period())
         .getAllByRole('option')
         .map((option) => option.textContent),
-    ).toEqual(['1 year — ₦18,700', '2 years — ₦37,400'])
+    ).toEqual(['1 year: ₦18,700', '2 years: ₦37,400'])
   })
 
   it('offers a block-sold domain only its blocks, and never a price for one year (.ai)', () => {
@@ -120,7 +120,7 @@ describe('RenewForm — choosing how long (FR-RN1)', () => {
       within(period())
         .getAllByRole('option')
         .map((option) => option.textContent),
-    ).toEqual(['2 years — ₦273,000', '4 years — ₦546,000'])
+    ).toEqual(['2 years: ₦273,000', '4 years: ₦546,000'])
     expect(breakdown()[0]).toEqual(['Renewal (2 years, at ₦273,000 every 2)', '₦273,000'])
     expect(document.body).not.toHaveTextContent(/\/yr|1 year/)
   })

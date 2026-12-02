@@ -208,7 +208,7 @@ describe('placeOrder — a host that cannot work stops the order before payment 
     expect(result?.data).toEqual({
       error: 'Some nameservers need fixing before we can use them.',
       field: 'nameservers',
-      details: ["ns2.host.com doesn't exist — check the spelling."],
+      details: ["ns2.host.com doesn't exist. Check the spelling."],
     })
     expectNothingStarted()
   })

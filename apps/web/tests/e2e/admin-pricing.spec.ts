@@ -25,7 +25,7 @@ import { type AdminUser, expect, SIGN_IN_PROJECTS, signInAsAdmin, test } from '.
 
 const ROLE_WORDS = "Your admin role can't do this. Ask the owner."
 const VAT_WORDS = "VAT is a statutory rate; it's changed in the SQL editor."
-const TOO_OLD = 'Too old to activate — the daily job will fetch a fresh one.'
+const TOO_OLD = 'Too old to activate. The daily job will fetch a fresh one.'
 const OWNER_ONLY_RATES = 'Only the owner can activate or reject a rate.'
 const REASON = 'Checking the pricing pages as a test administrator'
 const PRICING_ACTIONS = ['pricing.update', 'fx.activate', 'fx.reject']

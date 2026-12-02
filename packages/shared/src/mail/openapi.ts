@@ -148,7 +148,7 @@ export const API_OPERATIONS: readonly ApiOperation[] = [
     path: '/emails',
     summary: 'Send an email',
     description:
-      'Queues one email and answers its id. Our worker then sends it — at `scheduled_at`, if you gave one. The answer means queued, not delivered: read the status back, or watch the log.',
+      'Queues one email and answers its id. Our worker then sends it, at `scheduled_at` if you gave one. The answer means queued, not delivered: read the status back, or watch the log.',
     access: 'sending',
     body: 'SendEmail',
     idempotent: true,
@@ -224,7 +224,7 @@ export const API_OPERATIONS: readonly ApiOperation[] = [
     path: '/emails/{id}/cancel',
     summary: 'Cancel an email',
     description:
-      'Cancels an email that is still waiting in the queue — scheduled, or not yet picked up. Its recipients are given back to your caps, and its body is deleted. Cancelling a canceled email answers the same again.',
+      'Cancels an email that is still waiting in the queue: scheduled, or not yet picked up. Its recipients are given back to your caps, and its body is deleted. Cancelling a canceled email answers the same again.',
     access: 'full',
     pathId: 'The email’s id.',
     response: 'EmailChanged',
@@ -515,7 +515,7 @@ export function buildOpenApi({ serverUrl }: { serverUrl: string }): OpenApiDocum
           type: 'http',
           scheme: 'bearer',
           description:
-            'Authorization: Bearer mdh_live_… — a key made in the dashboard, or with POST /api-keys.',
+            'Authorization: Bearer mdh_live_… (a key made in the dashboard, or with POST /api-keys).',
         },
       },
       headers: {

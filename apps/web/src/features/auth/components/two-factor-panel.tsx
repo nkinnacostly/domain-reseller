@@ -90,7 +90,7 @@ export function TwoFactorPanel({
         ) : (
           <p className="text-pretty text-sm/6 text-muted-foreground">
             <strong className="font-medium text-foreground">Off.</strong> Turn it on so that someone
-            with your password — or access to your email — still can't sign in or move your domains.
+            with your password, or access to your email, still can't sign in or move your domains.
           </p>
         )}
         {startError ? <FormMessage tone="error">{startError}</FormMessage> : null}
@@ -124,8 +124,8 @@ export function TwoFactorPanel({
       <div className="min-w-0 space-y-4">
         <ol className="list-decimal space-y-2 pl-5 text-pretty text-sm/6 text-muted-foreground">
           <li>
-            Open an authenticator app — Google Authenticator, Microsoft Authenticator, 1Password or
-            similar — and scan the code.
+            Open an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password or
+            similar) and scan the code.
           </li>
           <li>
             Can't scan? Enter this key instead:{' '}

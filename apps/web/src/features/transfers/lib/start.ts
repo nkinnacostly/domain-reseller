@@ -23,7 +23,7 @@ export function canStartTransfer(verdict: TransferVerdict): Startability {
     case 'not-registered':
       return {
         ok: false,
-        reason: `Nobody has registered ${verdict.domain}, so there is nothing to transfer — you can register it instead.`,
+        reason: `Nobody has registered ${verdict.domain}, so there is nothing to transfer. You can register it instead.`,
       }
     case 'unsupported-extension':
       return { ok: false, reason: `We don’t take transfers for .${verdict.tld} yet.` }
@@ -40,10 +40,10 @@ export function canStartTransfer(verdict: TransferVerdict): Startability {
 /** The supplier's reason, in words for the person holding the code (N10, UX-7). */
 export const TRANSFER_REFUSAL_MESSAGE: Record<TransferRefusal, string> = {
   AUTH_CODE_INVALID:
-    'Your current registrar didn’t accept that transfer code. Check it — codes are case-sensitive — or ask them for a new one.',
+    'Your current registrar didn’t accept that transfer code. Check it (codes are case-sensitive) or ask them for a new one.',
   TRANSFER_LOCKED:
     'The domain is locked at its current registrar. Turn off the transfer lock in their dashboard, then try again.',
-  NOT_TRANSFERABLE: `The registry won’t let this domain move right now — for example because it was registered or moved in the last ${TRANSFER_LOCK_DAYS} days, or has expired. The transfer check shows what is in the way.`,
+  NOT_TRANSFERABLE: `The registry won’t let this domain move right now, for example because it was registered or moved in the last ${TRANSFER_LOCK_DAYS} days, or has expired. The transfer check shows what is in the way.`,
 }
 
 /**

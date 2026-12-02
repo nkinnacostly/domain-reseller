@@ -11,7 +11,7 @@ const SHOWN = [
   {
     icon: Buildings,
     title: 'The registrar',
-    body: 'The company the domain is registered through — the one to contact about it.',
+    body: 'The company the domain is registered through, and the one to contact about it.',
   },
   {
     icon: CalendarBlank,
@@ -26,7 +26,7 @@ const SHOWN = [
   {
     icon: Compass,
     title: 'Nameservers',
-    body: 'Where the domain points — usually the company hosting its website or email.',
+    body: 'Where the domain points, usually the company hosting its website or email.',
   },
 ] as const
 
@@ -80,8 +80,8 @@ export function WhoisGuide() {
                 Where the answer comes from
               </h2>
               <p className="mt-4 text-pretty text-sm/6 text-muted-foreground">
-                Each lookup goes to the registry that runs the extension — Verisign for .com, for
-                example — found through IANA&apos;s public directory, using RDAP, the service that
+                Each lookup goes to the registry that runs the extension (Verisign for .com, for
+                example), found through IANA&apos;s public directory, using RDAP, the service that
                 has replaced WHOIS. Some country-code registries do not run it, and those we cannot
                 look up. We keep an answer for up to 15 minutes, so a change made in the last few
                 minutes may not show yet.

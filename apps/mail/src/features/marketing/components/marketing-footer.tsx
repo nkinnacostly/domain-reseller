@@ -42,7 +42,7 @@ export const LAUNCH_YEAR = 2026
 export async function CopyrightYear() {
   await connection()
   const year = new Date().getFullYear()
-  return <>{year > LAUNCH_YEAR ? `${LAUNCH_YEAR}–${year}` : LAUNCH_YEAR}</>
+  return <>{year > LAUNCH_YEAR ? `${LAUNCH_YEAR} to ${year}` : LAUNCH_YEAR}</>
 }
 
 /** Set rather than inherited: NavLink brings its own muted and hover colours. */

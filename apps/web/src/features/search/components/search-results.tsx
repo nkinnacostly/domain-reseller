@@ -143,7 +143,7 @@ export async function SearchResults({ searchParams }: { searchParams: SearchPara
           {parsed.problem
             ? describeProblem(parsed.problem)
             : q.trim()
-              ? 'Use letters, numbers and hyphens — for example getpaid or getpaid.com. Names in other scripts, like café.com, work too.'
+              ? 'Use letters, numbers and hyphens (for example getpaid or getpaid.com). Names in other scripts, like café.com, work too.'
               : 'Search any extension we sell, from .com to .africa.'}
         </p>
       </div>
@@ -174,7 +174,7 @@ export async function SearchResults({ searchParams }: { searchParams: SearchPara
         className="max-w-2xl"
       >
         This connection has searched a lot in the last few minutes. Cloudflare checks that you’re a
-        person — usually without a click — and then your results appear.
+        person (usually without a click), and then your results appear.
       </HumanCheck>
     )
   }

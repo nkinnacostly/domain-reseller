@@ -181,7 +181,7 @@ describe('AssistantSheet (AI phase 5)', () => {
     open()
     await say('How much is .com?')
     expect(
-      await screen.findByText('— ₦18,300 for the first year, then ₦18,700 a year', {
+      await screen.findByText(': ₦18,300 for the first year, then ₦18,700 a year', {
         exact: false,
       }),
     ).toBeVisible()

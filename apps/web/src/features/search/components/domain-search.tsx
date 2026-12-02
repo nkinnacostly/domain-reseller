@@ -68,7 +68,7 @@ export function DomainSearch({
         parsed.problem
           ? describeProblem(parsed.problem)
           : submitted.trim()
-            ? `Use letters, numbers and hyphens — for example ${extension ? 'getpaid' : 'getpaid.com'}`
+            ? `Use letters, numbers and hyphens (for example ${extension ? 'getpaid' : 'getpaid.com'})`
             : 'Type a name to search for',
       )
       return

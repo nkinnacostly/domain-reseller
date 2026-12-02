@@ -244,8 +244,8 @@ describe('the summary words', () => {
     expect(settingWords(true)).toBe('On')
     expect(settingWords(false, null)).toBe('Off')
     expect(settingWords(true, true)).toBe('On')
-    expect(settingWords(true, false)).toBe('On — turning off')
-    expect(settingWords(null, true)).toBe('Not known — turning on')
+    expect(settingWords(true, false)).toBe('On, turning off')
+    expect(settingWords(null, true)).toBe('Not known, turning on')
   })
 
   it('says when a domain expires, from now', () => {
@@ -269,7 +269,7 @@ describe('the summary words', () => {
     expect(statusLabel('pending')).toBe('Registering')
     expect(statusLabel('expired_grace')).toBe('Expired')
     expect(statusLabel('brand_new')).toBe('brand new')
-    expect(statusLabel(null)).toBe('—')
+    expect(statusLabel(null)).toBe('None')
     expect(NO_DOMAINS('test')).toBe('No domains on the Test side yet.')
   })
 

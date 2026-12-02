@@ -58,7 +58,7 @@ async function Onboarding() {
         <h3 className="mt-5 text-sm font-semibold">What takes it out</h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5 text-pretty text-sm/6 text-muted-foreground">
           <li>A verified domain to send from.</li>
-          <li>A complete profile — this form completes it.</li>
+          <li>A complete profile. This form completes it.</li>
           <li>Approval by our team, who read the profile.</li>
         </ol>
       </aside>

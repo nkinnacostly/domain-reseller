@@ -39,7 +39,7 @@ export default function IdempotencyPage() {
         <ul>
           <li>
             <strong>The same key and the same request within 24 hours</strong> answers what the
-            first one answered — the same id, or ids for a batch — and queues nothing more. Nothing
+            first one answered (the same id, or ids for a batch) and queues nothing more. Nothing
             more counts against your caps.
           </li>
           <li>

@@ -79,8 +79,8 @@ export async function CartContents() {
             className="mb-6 flex flex-col gap-3 rounded-2xl bg-muted/60 p-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <p className="text-pretty text-sm/6 text-foreground">
-              Prices are held for {view.lockMinutes} minutes. Some have changed since you added them
-              — the new prices are shown below.
+              Prices are held for {view.lockMinutes} minutes. Some have changed since you added
+              them. The new prices are shown below.
             </p>
             <AcceptPricesButton />
           </div>

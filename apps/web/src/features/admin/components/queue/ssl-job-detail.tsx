@@ -83,7 +83,7 @@ export function SslJobDetailBody({
     },
     { label: 'Attempts', value: job.attempts },
     { label: 'Made', value: formatWat(job.createdAt) },
-    { label: 'Next try', value: job.status === 'queued' ? formatWat(job.runAfter) : '—' },
+    { label: 'Next try', value: job.status === 'queued' ? formatWat(job.runAfter) : 'None' },
     { label: 'Finished', value: formatWat(job.finishedAt) },
   ]
   if (job.lockedBy) {

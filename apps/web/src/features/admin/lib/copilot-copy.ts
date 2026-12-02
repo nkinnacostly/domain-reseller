@@ -30,7 +30,7 @@ export const COPILOT = {
   copied: 'Copied',
   retry: 'Ask again',
   close: 'Close',
-  note: 'Written by an AI model from this alert’s words only — it has not checked anything. Domain names were kept from it and put back here. Check before you act.',
+  note: 'Written by an AI model from this alert’s words only. It has not checked anything. Domain names were kept from it and put back here. Check before you act.',
 } as const
 
 /** "Explain the alert “Supplier charge with no order”" — each row's buttons named apart. */

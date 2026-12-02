@@ -84,7 +84,7 @@ describe('toCustomerRow', () => {
         }),
       ),
     ).toMatchObject({
-      maskedEmail: '—',
+      maskedEmail: 'None',
       domainsHeld: 0,
       ordersPaid: 0,
       totalPaidKobo: 0,

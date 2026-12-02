@@ -88,7 +88,7 @@ test.describe('renewals', () => {
     expect((await axe(page)).violations).toEqual([])
 
     const orderId = await renewAndPay(page, 2)
-    await expect(page.getByText('Paid — renewal queued')).toBeVisible()
+    await expect(page.getByText('Paid, renewal queued')).toBeVisible()
     await expect(main.getByRole('heading', { name: 'Renewal', exact: true })).toBeVisible()
     await expect(main.getByText('About renewals')).toBeVisible()
     const line = main.locator('[data-line-status]')
@@ -109,7 +109,7 @@ test.describe('renewals', () => {
     await expect(main).toContainText(longDate(domain.expiresAt, 2))
     await page.goto(`/app/domains/${domain.name}/activity`)
     await expect(main).toContainText(
-      `Renewed for 2 years in the registrar’s test system — now expires ${longDate(domain.expiresAt, 2)}`,
+      `Renewed for 2 years in the registrar’s test system, now expires ${longDate(domain.expiresAt, 2)}`,
     )
     await expect(main).toContainText('Renewal for 2 years paid for in order')
 
@@ -134,7 +134,7 @@ test.describe('renewals', () => {
     )
     const refunds = main.getByRole('region', { name: 'Refunds' })
     await expect(refunds.getByText(`Renewal of ${domain.name}`)).toBeVisible()
-    await expect(refunds).toContainText('Test refund — no money moves.')
+    await expect(refunds).toContainText('Test refund. No money moves.')
     expect((await axe(page)).violations).toEqual([])
 
     // The expiry is untouched.

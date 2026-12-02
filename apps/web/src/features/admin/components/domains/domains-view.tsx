@@ -69,7 +69,7 @@ export function DemoBadge() {
 
 /** Nameservers in public DNS, in words with its tone. */
 export function DelegationPill({ state }: { state: string | null }) {
-  if (!state) return <span className="text-muted-foreground">—</span>
+  if (!state) return <span className="text-muted-foreground">None</span>
   const known = state as DelegationState
   return (
     <AdminStatusPill
@@ -84,7 +84,7 @@ export function DelegationPill({ state }: { state: string | null }) {
 
 /** The account that holds it, by id — never by email (N13). */
 export function AccountLink({ userId }: { userId: string | null }) {
-  if (!userId) return <span className="text-muted-foreground">—</span>
+  if (!userId) return <span className="text-muted-foreground">None</span>
   return (
     <Link href={adminHref.customer(userId)} className={LINK}>
       Account {shortId(userId)}
@@ -134,7 +134,7 @@ export function domainColumns(now: Date): Column<DomainListRow, DomainSort>[] {
             onHold={isRegistryHold(row.registryStatus)}
           />
         ) : (
-          '—'
+          'None'
         ),
     },
     {

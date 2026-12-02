@@ -77,7 +77,11 @@ export function OrderSummaryPanel({ detail }: { detail: OrderDetail }) {
           },
           {
             label: 'Payment reference',
-            value: order.txRef ? <CopyValue value={order.txRef} label="payment reference" /> : '—',
+            value: order.txRef ? (
+              <CopyValue value={order.txRef} label="payment reference" />
+            ) : (
+              'None'
+            ),
             wide: true,
           },
           {
