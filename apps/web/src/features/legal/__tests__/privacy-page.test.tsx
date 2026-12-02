@@ -102,3 +102,47 @@ describe('the privacy notice names DeepSeek only while the name finder is on (N9
     )
   })
 })
+
+describe('the privacy notice names Google Analytics only while it is on (N9b, CMP-14)', () => {
+  const ga = env as { NEXT_PUBLIC_GA_MEASUREMENT_ID?: string }
+  let id: string | undefined
+  beforeEach(() => {
+    id = ga.NEXT_PUBLIC_GA_MEASUREMENT_ID
+    settings.EMAIL_PROVIDER = 'ses'
+  })
+  afterEach(() => {
+    ga.NEXT_PUBLIC_GA_MEASUREMENT_ID = id
+  })
+
+  it('says there are no analytics while no measurement ID is set', () => {
+    ga.NEXT_PUBLIC_GA_MEASUREMENT_ID = undefined
+    render(<PrivacyPage />)
+    expect(screen.getByRole('main')).not.toHaveTextContent(/Google Analytics|_ga/)
+    expect(screen.getByRole('region', { name: 'Cookies' })).toHaveTextContent(
+      'none for analytics or advertising',
+    )
+    expect(screen.queryByRole('button', { name: 'Refuse analytics' })).toBeNull()
+  })
+
+  it('names it, its consent basis, cookies and retention, with a way to withdraw, once on', () => {
+    ga.NEXT_PUBLIC_GA_MEASUREMENT_ID = 'G-TEST123'
+    render(<PrivacyPage />)
+    const item = recipients().getByText('Google Analytics').closest('li')
+    expect(item).toHaveTextContent('only if you allow analytics')
+    expect(item).toHaveTextContent('Google signals and ad personalisation are switched off')
+    expect(
+      screen.getByRole('region', { name: 'Why we use it, and on what legal basis' }),
+    ).toHaveTextContent('your consent, which you can withdraw at any time')
+    expect(abroad()).toHaveTextContent('only if you allow analytics, on the basis of that consent')
+    const cookies = screen.getByRole('region', { name: 'Cookies' })
+    expect(cookies).toHaveTextContent('Last 13 months from your last visit')
+    expect(cookies).not.toHaveTextContent('none for analytics')
+    expect(within(cookies).getByRole('button', { name: 'Refuse analytics' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'How long we keep it' })).toHaveTextContent(
+      'record of each visit for 2 months',
+    )
+    expect(screen.getByRole('main')).toHaveTextContent(
+      'never runs on the cart, checkout, your account or the sign-in pages',
+    )
+  })
+})

@@ -4,6 +4,7 @@ import { Suspense } from 'react'
 import { BRAND_NAME, Brand } from '@/components/layout/brand'
 import { NavLink } from '@/components/layout/nav-link'
 import { Container } from '@/components/layout/site-shell'
+import { analyticsId } from '@/features/analytics/lib/consent'
 import { BUSINESS, SPONSORING_REGISTRAR } from '@/lib/business'
 
 /**
@@ -88,7 +89,17 @@ const LINK =
 const INLINE =
   'rounded-sm underline hover:text-footer-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-footer-foreground'
 
+/** While Google Analytics is on, where a visitor changes their answer to its banner. */
+const COOKIE_CHOICES = { href: '/legal/privacy#cookies', label: 'Cookie choices' } as const
+
 export function SiteFooter() {
+  const columns = COLUMNS.map((column) => ({
+    heading: column.heading,
+    links:
+      column.heading === 'Legal' && analyticsId()
+        ? [...column.links, COOKIE_CHOICES]
+        : [...column.links],
+  }))
   return (
     <footer className="bg-footer text-footer-foreground">
       <Container className="py-12 sm:py-16">
@@ -102,7 +113,7 @@ export function SiteFooter() {
           </div>
 
           <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
-            {COLUMNS.map((column) => (
+            {columns.map((column) => (
               <div key={column.heading}>
                 <h2 className="text-sm font-semibold text-footer-foreground">{column.heading}</h2>
                 <ul className="mt-4 space-y-3">

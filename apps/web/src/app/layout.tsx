@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next'
 import { Poppins } from 'next/font/google'
+import { Suspense } from 'react'
 import { BRAND_NAME } from '@/components/layout/brand'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { Toaster } from '@/components/ui/sonner'
+import { Analytics } from '@/features/analytics/components/analytics'
+import { analyticsId } from '@/features/analytics/lib/consent'
 import { INDEXABLE } from '@/features/seo/lib/metadata'
 import { env } from '@/lib/env'
 import './globals.css'
@@ -42,6 +45,8 @@ export const viewport: Viewport = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Google Analytics, while its ID is set: by consent, public pages only.
+  const gaId = analyticsId()
   return (
     <html lang="en-NG" suppressHydrationWarning>
       <body className={`${poppins.variable} bg-background font-sans antialiased`}>
@@ -59,6 +64,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </a>
           {children}
           <Toaster richColors closeButton />
+          {gaId ? (
+            <Suspense fallback={null}>
+              <Analytics measurementId={gaId} />
+            </Suspense>
+          ) : null}
         </ThemeProvider>
       </body>
     </html>

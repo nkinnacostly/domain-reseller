@@ -41,9 +41,9 @@ export const BUSINESS = {
    * are usually quicker (the owner's choice, 25 Sept 2026: follow Flutterwave).
    */
   cardRefundBusinessDays: 15,
-  lastUpdated: '25 November 2026',
+  lastUpdated: '2 December 2026',
   /** The same date for machines (the sitemap's lastmod). */
-  lastUpdatedOn: '2026-11-25',
+  lastUpdatedOn: '2026-12-02',
 } as const
 
 /**

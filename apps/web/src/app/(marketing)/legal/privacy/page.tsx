@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AnalyticsChoice } from '@/features/analytics/components/analytics-choice'
+import { analyticsId } from '@/features/analytics/lib/consent'
 import {
   EmailLink,
   LegalPage,
@@ -22,7 +24,14 @@ export const metadata: Metadata = pageMetadata({
  * Privacy notice (PRD CMP-14, §7.7; NDPA 2023). Every statement matches the
  * code as of the date shown: the cookies are the Supabase session and the two
  * cart cookies (features/cart/lib/token*.ts), searches are not stored by us
- * (FR-S7), and no analytics or advertising scripts are loaded.
+ * (FR-S7), and no advertising scripts are loaded.
+ *
+ * Google Analytics is listed only while it is switched on
+ * (NEXT_PUBLIC_GA_MEASUREMENT_ID, features/analytics): then, and only after a
+ * visitor allows it, it runs on the public pages, sees each page's address
+ * without its query, and sets `_ga` and `_ga_…` for 13 months from the last
+ * visit. The property keeps event data 2 months and user data 14 months (its
+ * Data retention settings, 2 Dec 2026). Off, the notice says no analytics.
  *
  * Cloudflare Turnstile and its search pass cookie (SEC-9) are listed only
  * while the check is switched on (both keys set, lib/turnstile.ts): with
@@ -49,6 +58,7 @@ export default function PrivacyPage() {
   const hasBotCheck = isTurnstileEnabled()
   const sendsWithSes = emailProvider() === 'ses'
   const usesAi = isAiEnabled()
+  const usesAnalytics = Boolean(analyticsId())
   // SES sends from London, already on the list; Brevo adds the European Union.
   const emailPlaces = sendsWithSes
     ? 'Türkiye, the United Kingdom, the United States'
@@ -129,12 +139,32 @@ export default function PrivacyPage() {
             in bulk search and the names it adds to a cart in one go, against a one-way hash of the
             IP address — never the address itself.
           </li>
+          {usesAnalytics ? (
+            <li>
+              <strong>If you allow analytics:</strong> Google Analytics records which of our public
+              pages you open — each page’s address without anything after a “?”, so never what you
+              searched for — the page that sent you, when, and what your browser reports: its type,
+              your device and screen, your language and a rough location, worked out from your IP
+              address, which Google says it does not store. Its cookies tell your visits apart. It
+              never runs on the cart, checkout, your account or the sign-in pages.
+            </li>
+          ) : null}
         </ul>
-        <p>
-          We do not keep a record of the domains you search for, and we do not use analytics or
-          advertising trackers. A CSV file you upload to bulk search is read on your device: only
-          the names in it are sent to us, to be checked, and the file itself never is.
-        </p>
+        {usesAnalytics ? (
+          <p>
+            We do not keep a record of the domains you search for, and we use no advertising
+            trackers. Google Analytics runs only if you allow it, only on our public pages, and is
+            never sent the domains you search for. A CSV file you upload to bulk search is read on
+            your device: only the names in it are sent to us, to be checked, and the file itself
+            never is.
+          </p>
+        ) : (
+          <p>
+            We do not keep a record of the domains you search for, and we do not use analytics or
+            advertising trackers. A CSV file you upload to bulk search is read on your device: only
+            the names in it are sent to us, to be checked, and the file itself never is.
+          </p>
+        )}
       </LegalSection>
 
       <LegalSection id="why" title="Why we use it, and on what legal basis">
@@ -169,6 +199,12 @@ export default function PrivacyPage() {
             necessary to perform our contract; the renewal reminders are also required by ICANN’s
             Expired Registration Recovery Policy.
           </li>
+          {usesAnalytics ? (
+            <li>
+              <strong>To see which of our public pages help people (Google Analytics)</strong> —
+              your consent, which you can withdraw at any time under Cookies below.
+            </li>
+          ) : null}
         </ul>
         <p>We do not sell your data or use it for advertising.</p>
       </LegalSection>
@@ -210,6 +246,13 @@ export default function PrivacyPage() {
           <li>
             <strong>Vercel</strong> — hosts this website (United States, with servers worldwide).
           </li>
+          {usesAnalytics ? (
+            <li>
+              <strong>Google Analytics</strong> — only if you allow analytics: the public pages you
+              open and what your browser reports, as above, to give us visit statistics (United
+              States). Google signals and ad personalisation are switched off.
+            </li>
+          ) : null}
           {sendsWithSes ? (
             <li>
               <strong>Amazon Web Services (Amazon SES)</strong> — sends our emails: your email
@@ -258,6 +301,9 @@ export default function PrivacyPage() {
           Registering a domain is international by nature, so your data goes to {destinations}. We
           transfer it because it is necessary to provide the registration you asked for, and rely on
           our providers’ data protection terms where they offer them.
+          {usesAnalytics
+            ? ' Google Analytics data goes to the United States only if you allow analytics, on the basis of that consent.'
+            : null}
         </p>
       </LegalSection>
 
@@ -287,6 +333,13 @@ export default function PrivacyPage() {
             is open. A private key made for you: not at all.
           </li>
           <li>The cart cookie: 60 days.</li>
+          {usesAnalytics ? (
+            <li>
+              Analytics, if you allow it: Google’s cookies last 13 months from your last visit.
+              Google keeps the record of each visit for 2 months, and what ties your visits together
+              for 14 months from your last one; our reports keep only totals.
+            </li>
+          ) : null}
           <li>
             Records of the emails we send: 90 days. Renewal reminders: three years, because we must
             be able to show they were sent. The devices you sign in from: while your account is
@@ -296,7 +349,14 @@ export default function PrivacyPage() {
       </LegalSection>
 
       <LegalSection id="cookies" title="Cookies">
-        <p>We only use cookies the site needs to work — none for analytics or advertising.</p>
+        {usesAnalytics ? (
+          <p>
+            We use the cookies the site needs to work and, only if you allow analytics, Google
+            Analytics’ cookies. None for advertising.
+          </p>
+        ) : (
+          <p>We only use cookies the site needs to work — none for analytics or advertising.</p>
+        )}
         <ul>
           <li>
             <strong>Sign-in cookies</strong> (starting <code>sb-</code>): keep you signed in until
@@ -324,8 +384,30 @@ export default function PrivacyPage() {
               passed. Lasts 2 hours.
             </li>
           ) : null}
+          {usesAnalytics ? (
+            <li>
+              <strong>
+                <code>_ga</code> and <code>_ga_…</code>
+              </strong>
+              : Google Analytics’ cookies, set only if you allow analytics, to tell your visits
+              apart. Last 13 months from your last visit.
+            </li>
+          ) : null}
         </ul>
-        <p>Your light or dark theme choice is kept in your browser’s own storage, not a cookie.</p>
+        {usesAnalytics ? (
+          <>
+            <p>
+              Your light or dark theme choice, and your answer about analytics, are kept in your
+              browser’s own storage, not a cookie. You can change that answer here at any time;
+              refusing removes Google’s cookies.
+            </p>
+            <AnalyticsChoice />
+          </>
+        ) : (
+          <p>
+            Your light or dark theme choice is kept in your browser’s own storage, not a cookie.
+          </p>
+        )}
       </LegalSection>
 
       <LegalSection id="security" title="How we protect it">
