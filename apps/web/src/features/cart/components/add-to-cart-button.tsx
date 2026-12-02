@@ -53,7 +53,7 @@ export function AddToCartButton({
         )}
       >
         <Check className="size-4 text-accent" aria-hidden="true" />
-        In your cart: view
+        In your cart
       </Link>
     )
   }
