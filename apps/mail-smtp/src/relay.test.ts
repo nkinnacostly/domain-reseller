@@ -212,7 +212,9 @@ describe('refused at the door', () => {
       }),
     ).rejects.toMatchObject({ responseCode: 552, response: expect.stringContaining('5.3.4') })
     expect(calls.enqueue).toHaveLength(0)
-  })
+    // A full-size message, encoded and sent over a real socket, took nearly
+    // seven seconds on a CI runner with coverage on: past the 5s default.
+  }, 30_000)
 })
 
 describe('refused as the API refuses', () => {
