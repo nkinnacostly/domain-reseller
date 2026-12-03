@@ -1,3 +1,5 @@
+import 'server-only'
+
 import { handleSesEvents } from '@/features/events/api/ses-events'
 import { createEventStore } from '@/features/events/api/store'
 import { env } from '@/lib/env'

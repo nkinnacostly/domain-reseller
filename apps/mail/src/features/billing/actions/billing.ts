@@ -1,5 +1,7 @@
 'use server'
 
+import 'server-only'
+
 import { revalidatePath } from 'next/cache'
 import { env } from '@/lib/env'
 import { logger } from '@/lib/logger'
