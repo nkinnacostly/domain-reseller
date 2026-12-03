@@ -1,5 +1,7 @@
 'use server'
 
+import 'server-only'
+
 import { createSesManager } from '@dr/shared/ses'
 import { revalidatePath } from 'next/cache'
 import { z } from 'zod'

@@ -43,11 +43,13 @@ jobs:
       # SEC-6 — the secret key must never be reachable from the browser. Any
       # module that reads it imports 'server-only', which turns a browser
       # import into a build error. (env.ts only declares it: t3-env refuses
-      # server variables on the client at runtime.)
+      # server variables on the client at runtime.) A read is env.KEY,
+      # env['KEY'] or a destructure; the name inside prose, such as the admin
+      # playbook telling an operator to rotate the key, is not a read.
       - name: Service-role key is server-only
         run: |
           bad=0
-          for file in $(grep -rl "SUPABASE_SECRET_KEY" apps/web/src --include='*.ts' --include='*.tsx' \
+          for file in $(grep -rlE "\.SUPABASE_SECRET_KEY\b|\[['\"]SUPABASE_SECRET_KEY['\"]\]|\{[^}]*\bSUPABASE_SECRET_KEY\b[^}]*\}[[:space:]]*=" apps/web/src --include='*.ts' --include='*.tsx' \
                         | grep -v "/__tests__/" | grep -v "apps/web/src/lib/env.ts"); do
             if ! grep -q "^import 'server-only'" "$file"; then
               echo "::error file=$file::reads SUPABASE_SECRET_KEY without import 'server-only'"
@@ -72,12 +74,15 @@ jobs:
 
       # MAIL-SPEC §4.3, N6 — in apps/mail the secret key, the API key pepper,
       # the SES manager key and the SES client are read only by modules that
-      # import 'server-only'.
+      # import 'server-only'. tenants/lib/sandbox.ts is left out: it is handed
+      # a manager rather than making one, and scripts/sandbox-identity.ts runs
+      # it under plain Node, where 'server-only' throws.
       - name: Mail's secrets are server-only
         run: |
           bad=0
           for file in $(grep -rlE "SUPABASE_SECRET_KEY|MAIL_API_KEY_PEPPER|MAIL_SES_MANAGER_|requireApiKeyPepper|requireSesManagerEnv|@dr/shared/ses|@/lib/supabase/service" apps/mail/src --include='*.ts' --include='*.tsx' \
-                        | grep -v "/__tests__/" | grep -v "\.test\.tsx\?$" | grep -v "apps/mail/src/lib/env.ts"); do
+                        | grep -v "/__tests__/" | grep -v "\.test\.tsx\?$" | grep -v "apps/mail/src/lib/env.ts" \
+                        | grep -v "apps/mail/src/features/tenants/lib/sandbox.ts"); do
             if ! grep -q "^import 'server-only'" "$file"; then
               echo "::error file=$file::reads a Mail secret without import 'server-only'"
               bad=1
@@ -132,10 +137,12 @@ jobs:
           fi
 
       # ADMIN-SPEC §4.1 — the admin gateway secret is read only on the server.
+      # As with the service key, a read is env.KEY, env['KEY'], a destructure
+      # or requireAdminGatewayEnv; the name in an error message is not.
       - name: Admin gateway secret is server-only
         run: |
           bad=0
-          for file in $(grep -rlE "GATEWAY_ADMIN_SECRET|requireAdminGatewayEnv" apps/web/src --include='*.ts' --include='*.tsx' \
+          for file in $(grep -rlE "\.GATEWAY_ADMIN_SECRET\b|\[['\"]GATEWAY_ADMIN_SECRET['\"]\]|\{[^}]*\bGATEWAY_ADMIN_SECRET\b[^}]*\}[[:space:]]*=|requireAdminGatewayEnv" apps/web/src --include='*.ts' --include='*.tsx' \
                         | grep -v "/__tests__/" | grep -v "apps/web/src/lib/env.ts"); do
             if ! grep -q "^import 'server-only'" "$file"; then
               echo "::error file=$file::reads the admin gateway secret without import 'server-only'"

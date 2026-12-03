@@ -1,5 +1,7 @@
 'use server'
 
+import 'server-only'
+
 import { type ApiKeyPermission, hashApiKey, newApiKey } from '@dr/shared/mail'
 import { revalidatePath } from 'next/cache'
 import { requireApiKeyPepper } from '@/lib/env'

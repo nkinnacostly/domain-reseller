@@ -1,3 +1,5 @@
+import 'server-only'
+
 import type { MailServiceClient } from '@/lib/supabase/service'
 import type { MailSendEvent } from '../lib/ses-event'
 import type { TenantEvent } from '../lib/tenant-event'
